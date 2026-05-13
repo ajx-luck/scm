@@ -120,7 +120,7 @@ void KeyServer()
 		{
 			//确定状态改变的按键
 			KeyOldFlag ^= KeyFlag[0];
-			if ((KeyOldFlag & 0x1) && (KeyFlag[0] & 0x1) && firstLock == 0 ) 
+			if ((KeyOldFlag & 0x1) && (KeyFlag[0] & 0x1) && firstLock == 0 && powerFlag) 
 			{
 				//KEY1被按下
 				if(lowBatLock == 1)
@@ -141,7 +141,7 @@ void KeyServer()
 					shanshuoTime2 = 0;
 				}
 			}
-			if ((KeyOldFlag & 0x2) && (KeyFlag[0] & 0x2) && firstLock == 0) 
+			if ((KeyOldFlag & 0x2) && (KeyFlag[0] & 0x2) && firstLock == 0 && powerFlag) 
 			{
 				//KEY2被按下
 				if(lowBatLock == 1)
@@ -163,16 +163,16 @@ void KeyServer()
 				}
 				
 			}
-			if ((KeyOldFlag & 0x4) && (KeyFlag[0] & 0x4) && firstLock == 0 && workStep > 0 ) 
+			if ((KeyOldFlag & 0x4) && (KeyFlag[0] & 0x4) && firstLock == 0 && workStep > 0 && powerFlag) 
 			{
 				//KEY3被按下
-				if(bujinFlag > 0)
+				if(++bujinFlag > 3)
 				{
 					bujinFlag = 0;
 				}
 				else
 				{
-					bujinFlag = 3;
+					shanshuoTime3 = 450;
 				}
 				bujinStartFlag = 1;
 
@@ -180,7 +180,7 @@ void KeyServer()
 
 			KeyOldFlag = KeyFlag[0];
 		}
-		/*
+	
 		if(firstLock == 0 && KeyOldFlag & 0x4)
 		{
 			if(++keyCount >= 400)
@@ -206,7 +206,7 @@ void KeyServer()
 				}
 			}
 		}
-		*/
+	
 	} 
 	else 
 	{
@@ -576,13 +576,16 @@ void fanCtr()
 		{
 			fanOverTime = 0;
 		}
-		if(fanDuty < maxFanValue)
+		if(count1s % 5 == 0)
 		{
-			fanDuty++;
-		}
-		else if(fanDuty > maxFanValue)
-		{
-			fanDuty--;
+			if(fanDuty < maxFanValue)
+			{
+				fanDuty++;
+			}
+			else if(fanDuty > maxFanValue)
+			{
+				fanDuty--;
+			}
 		}
 		fanInit();
 	}
@@ -663,17 +666,17 @@ void bujinCtr()
 			bujinStartFlag = 0;
 			if(bujinFlag == 1)
 			{
-				maxMotorStep = 512;
+				maxMotorStep = 704*2;
 				motorStopFlag = 1;
 			}
 			else if(bujinFlag == 2)
 			{
-				maxMotorStep = 1024;
+				maxMotorStep = 1024*2;
 				motorStopFlag = 1;
 			}
 			else if(bujinFlag == 3)
 			{
-				maxMotorStep = 1696;		//1360 120度
+				maxMotorStep = 1696*2;		//1360 120度
 				motorStopFlag = 1;
 			}
 			motorStep = maxMotorStep/2;

@@ -622,6 +622,7 @@ unsigned char lowFanTime = 0;
 unsigned char ledCnt = 0;
 unsigned char showNumShi = 0x7F;
 unsigned char showNumGe = 0x7F;
+unsigned char showNumBai = 0;
 unsigned char fanKeyFlag = 0;
 unsigned char wuhuaKeyFlag = 0;
 unsigned char showBatStep = 0;
@@ -669,7 +670,7 @@ ADON = 1;
 ADCON1 = 0x00;
 }
 
-# 117
+# 118
 void Refurbish_Sfr()
 {
 
@@ -680,7 +681,7 @@ if (4 != T2CON)
 T2CON = 4;
 }
 
-# 131
+# 132
 void KeyServer()
 {
 static unsigned char KeyOldFlag = 0;
@@ -698,15 +699,15 @@ if(lowBatLock == 1)
 {
 shanshuoTime = 225;
 }
-else if(++workStep > 2)
+else if(++workStep > 3)
 {
 workStep = 0;
 }
-if(power_ad < 3200 && workStep == 2)
+if(power_ad < 3200 && workStep == 3)
 {
 workStep = 0;
 }
-if(workStep == 2)
+if(workStep >= 2)
 {
 shanshuoTime = 225;
 }
@@ -747,7 +748,7 @@ KeyOldFlag = 0;
 }
 }
 
-# 201
+# 202
 void interrupt Isr_Timer()
 {
 if(TMR2IF)
@@ -810,7 +811,7 @@ RBIE = 1;
 IOCB0= 1;
 PORTB;
 
-# 273
+# 274
 SystemEnterSleep();
 if(RAIF)
 {
@@ -826,7 +827,7 @@ ADCON1 = 0x00;
 
 }
 
-# 307
+# 308
 unsigned char ADC_Sample(unsigned char adch, unsigned char adldo)
 {
 volatile unsigned long adsum = 0;
@@ -1024,7 +1025,7 @@ RA4 = 1;
 }
 break;
 case 15:
-if(firstTime || showNumGe || showNumShi)
+if(firstTime > 0 || showNumBai > 0)
 {
 TRISA &= 0xFD;
 TRISA &= 0xF7;
@@ -1032,7 +1033,7 @@ RA3 = 1;
 }
 break;
 case 16:
-if(firstTime > 0 || wuhuaFlag > 0)
+if(firstTime > 0 || showNumBai > 0)
 {
 TRISA &= 0xFD;
 TRISB &= 0xEF;
@@ -1040,7 +1041,7 @@ RB4 = 1;
 }
 break;
 case 17:
-if(firstTime > 0 ||workStep > 0)
+if(firstTime > 0 ||fanKeyFlag > 0)
 {
 TRISB &= 0xEF;
 TRISA &= 0xFE;
@@ -1056,7 +1057,7 @@ RA4 = 1;
 }
 break;
 case 19:
-if(firstTime > 0 ||fanKeyFlag > 0)
+if(firstTime > 0 ||workStep > 0 || chrgFlag > 0 || wuhuaFlag > 0)
 {
 TRISB &= 0xEF;
 TRISA &= 0xFD;
@@ -1071,8 +1072,18 @@ break;
 
 void showBatLed()
 {
+if(showBatStep >= 100)
+{
+showNumBai = 1;
+showNumShi = numArray[0];
+showNumGe = numArray[0];
+}
+else
+{
+showNumBai = 0;
 showNumShi = numArray[showBatStep/10];
 showNumGe = numArray[showBatStep%10];
+}
 }
 
 void setBatStep()
@@ -1109,14 +1120,14 @@ else
 {
 curBatStep = 20 + ((power_ad - 3600)/5);
 }
-if(curBatStep > 99)
+if(curBatStep > 100)
 {
-curBatStep = 99;
+curBatStep = 100;
 }
 
 if(chrgFlag)
 {
-if(chrgFullFlag && showBatStep < 99)
+if(chrgFullFlag && showBatStep < 100)
 {
 if(++count15s >= 7500)
 {
@@ -1130,7 +1141,7 @@ count15s = 0;
 }
 if(curBatStep > showBatStep)
 {
-if(++count30s >= 15000 && showBatStep < 99)
+if(++count30s >= 15000 && showBatStep < 100)
 {
 count30s = 0;
 showBatStep++;
@@ -1270,7 +1281,7 @@ void pwmInit()
 PWMTH = 0x00;
 PWMTL = 73;
 PWMD01H = 0x00;
-PWMD0L = 32;
+PWMD0L = 26;
 PWMCON1 = 0x40;
 PWMCON2 = 0x00;
 PWMCON0 |= 0x21;
@@ -1308,7 +1319,11 @@ if(workStep > 0)
 {
 PORTA |= 0x04;
 unsigned char maxFanValue = 52;
-if(workStep == 1 || power_ad < 3350)
+if(workStep == 1)
+{
+maxFanValue = 20;
+}
+else if(workStep == 2 || power_ad < 3350)
 {
 maxFanValue = 34;
 }
@@ -1366,7 +1381,7 @@ if(wuhuaFlag == 1 || (wuhuaFlag == 2 && count10s < 5))
 {
 pwmInit();
 
-# 859
+# 874
 }
 else
 {
@@ -1385,7 +1400,7 @@ volatile unsigned long power_temp;
 power_temp = (unsigned long)(((4096UL*1.2*1000))/adresult);
 power_ad = (unsigned int)(power_temp);
 }
-if(workStep == 2 && power_ad < 3500)
+if(workStep == 3 && power_ad < 3500)
 {
 if(++lowFanTime > 2000)
 {
@@ -1425,7 +1440,7 @@ wuhuaCtr();
 
 }
 
-# 920
+# 935
 void main()
 {
 Init_System();

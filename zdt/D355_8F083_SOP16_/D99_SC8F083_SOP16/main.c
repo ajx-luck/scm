@@ -59,6 +59,7 @@ u8t		lowFanTime = 0;//风扇降低为1档的时间
 u8t		ledCnt = 0;	
 u8t		showNumShi = 0x7F;
 u8t		showNumGe = 0x7F;
+u8t		showNumBai = 0;
 u8t		fanKeyFlag = 0;
 u8t		wuhuaKeyFlag = 0;
 u8t		showBatStep = 0;
@@ -145,15 +146,15 @@ void KeyServer()
 				{
 					shanshuoTime = 225;
 				}
-				else if(++workStep > 2)
+				else if(++workStep > 3)
 				{
 					workStep = 0;
 				}
-				if(power_ad < 3200 && workStep == 2)
+				if(power_ad < 3200 && workStep == 3)
 				{
 					workStep = 0;
 				}
-				if(workStep == 2)
+				if(workStep >= 2)
 				{
 					shanshuoTime = 225;
 				}
@@ -501,7 +502,7 @@ void ledShow()
 		}
 		break;
 		case 15:
-		if(firstTime || showNumGe || showNumShi)
+		if(firstTime > 0 || showNumBai > 0)
 		{
 			LED4_OUT;
 			LED3_OUT;
@@ -509,7 +510,7 @@ void ledShow()
 		}
 		break;
 		case 16:
-		if(firstTime > 0 || wuhuaFlag > 0)
+		if(firstTime > 0 || showNumBai > 0)
 		{
 			LED4_OUT;
 			LED5_OUT;
@@ -517,7 +518,7 @@ void ledShow()
 		}
 		break;
 		case 17:
-		if(firstTime > 0 ||workStep > 0)
+		if(firstTime > 0 ||fanKeyFlag > 0)
 		{
 			LED5_OUT;
 			LED1_OUT;
@@ -533,7 +534,7 @@ void ledShow()
 		}
 		break;
 		case 19:
-		if(firstTime > 0 ||fanKeyFlag > 0)
+		if(firstTime > 0 ||workStep > 0 || chrgFlag > 0 || wuhuaFlag > 0)
 		{
 			LED5_OUT;
 			LED4_OUT;
@@ -548,8 +549,18 @@ void ledShow()
 
 void showBatLed()
 {
-	showNumShi = numArray[showBatStep/10];
-	showNumGe = numArray[showBatStep%10];
+	if(showBatStep >= 100)
+	{
+		showNumBai = 1;
+		showNumShi = numArray[0];
+		showNumGe = numArray[0];
+	}
+	else
+	{
+		showNumBai = 0;
+		showNumShi = numArray[showBatStep/10];
+		showNumGe = numArray[showBatStep%10];
+	}
 }
 
 void setBatStep()
@@ -586,14 +597,14 @@ void setBatStep()
 		{
 			curBatStep = 20 + ((power_ad - 3600)/5);
 		}
-		if(curBatStep > 99)
+		if(curBatStep > 100)
 		{
-			curBatStep = 99;
+			curBatStep = 100;
 		}
 
 		if(chrgFlag)
 		{
-			if(chrgFullFlag && showBatStep < 99)
+			if(chrgFullFlag && showBatStep < 100)
 			{
 				if(++count15s >= 7500)
 				{
@@ -607,7 +618,7 @@ void setBatStep()
 			}
 			if(curBatStep > showBatStep)
 			{
-				if(++count30s >= 15000 && showBatStep < 99)	//60s
+				if(++count30s >= 15000 && showBatStep < 100)	//60s
 				{	
 					count30s = 0;
 					showBatStep++;
@@ -747,7 +758,7 @@ void pwmInit()
 	PWMTH = 0x00;
 	PWMTL = 73;
 	PWMD01H = 0x00;
-	PWMD0L = 32;
+	PWMD0L = 26;
 	PWMCON1 = 0x40;
 	PWMCON2 = 0x00;
 	PWMCON0 |= 0x21;
@@ -785,7 +796,11 @@ void fanCtr()
 	{
 		PORTA |= 0x04;
 		u8t maxFanValue = 52;
-		if(workStep == 1 || power_ad < 3350)
+		if(workStep == 1)
+		{
+			maxFanValue = 20;
+		}
+		else if(workStep == 2 || power_ad < 3350)
 		{	
 			maxFanValue = 34;
 		}
@@ -874,7 +889,7 @@ void workCtr()
 		power_temp = (unsigned long)((POWER_RATIO)/adresult);		//1.2*4096/AD=VDD，参数放大1000倍 
 		power_ad = (unsigned int)(power_temp);		//通过内部基准电压推出芯片VDD电压
 	}
-	if(workStep == 2 && power_ad < 3500)
+	if(workStep == 3 && power_ad < 3500)
 	{
 		if(++lowFanTime > 2000)
 		{

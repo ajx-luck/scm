@@ -1,0 +1,1936 @@
+---- C:\mcuproject\scm\zdt\D303_SC8F073AD720NPR_\D303_SC8F073AD720NPR_\main.c ----------------------------------------------------------------------
+1:                #include <sc.h>
+2:                
+3:                
+4:                #ifndef _XTAL_FREQ
+5:                #define _XTAL_FREQ 8000000			//8MHz,使用内置延时函数必须定义主频，
+6:                									//如用16M需改此参数为16000000
+7:                #endif
+8:                #define     POWER_RATIO  	(4096UL*1.2*1000)
+9:                #define		uchar		unsigned char
+10:               #define		u8t		unsigned char
+11:               #define		uint			unsigned int
+12:               #define		u16t			unsigned int
+13:               #define		ulong		unsigned long
+14:               
+15:               #define		IO1 	RB6
+16:               #define		IO2		RB7
+17:               
+18:               
+19:               volatile unsigned char MainTime;
+20:               volatile bit	B_MainLoop,B_OnOff;
+21:               const static unsigned int modeParams[8][3]=
+22:               {
+23:               	{300,150,100},   // 妯″紡1: 1000姣鍛ㄦ湡, PWM 100ms
+24:               	{4200,2100,200},    // 妯″紡2: 900姣鍛ㄦ湡, PWM 150ms
+25:               	{1700,850,150},    // 妯″紡3: 800姣鍛ㄦ湡, PWM 200ms
+26:               	{1300,650,210},    // 妯″紡4: 700姣鍛ㄦ湡, PWM 250ms
+27:               	{500,250,210},    // 妯″紡5: 600姣鍛ㄦ湡, PWM 300ms
+28:               	{360,180,150},    // 妯″紡6: 500姣鍛ㄦ湡, PWM 350ms
+29:               	{280,140,110},    // 妯″紡7: 400姣鍛ㄦ湡, PWM 400ms
+30:               	{1600,810,140},    // 妯″紡8: 300姣鍛ㄦ湡, PWM 450ms
+31:               };
+32:               
+33:               u8t IntFlag = 0;
+34:               u8t	chrgFlag = 0;
+35:               u16t  R_AIN2_DATA;	
+36:               u8t R_AIN2_DATA_LB;
+37:               u8t intCount = 0;
+38:               u8t	intCount3 = 0;
+39:               u16t sleepTime = 0;
+40:               u8t count200ms = 0;
+41:               u8t count1s = 0;
+42:               u16t count5s = 0;
+43:               u16t count900s = 0;
+44:               u8t workStep = 0;
+45:               u8t	longPressFlag = 0;
+46:               u8t keyCount = 0;
+47:               u8t keyCount2 = 0;
+48:               u8t keyCount3 = 0;
+49:               
+50:               u8t batValue = 0;
+51:               u8t workDuty = 0;
+52:               u8t preBatValue = 0;
+53:               u16t closeCount = 0;
+54:               u16t firstShowCount = 0;
+55:               u8t maxduty = 0;
+56:               u8t chrgFullFlag = 0;
+57:               u8t fullTime = 0;
+58:               u8t subTime = 0;
+59:               u8t addMax = 0;
+60:               u8t addTime = 0;
+61:               u8t lowATime = 0;
+62:               u8t highATime = 0;
+63:               u8t chrgWaitTime = 0;
+64:               u8t checkTime = 0;
+65:               u16t	count10s = 0;
+66:               u8t		countHalfFull = 0;
+67:               u16t tempData = 0;
+68:               u8t	intCount10 = 0;
+69:               u8t chrgMode = 0;	//0为0.15A 恒流 1为0.8A恒流 2为8.3V恒压
+70:               u8t	chrgBatCount = 0;
+71:               u8t	lockCount = 0;
+72:               u8t	reChrgCount = 0;
+73:               u8t chrgMaxAD = 0;
+74:               u8t chrgMaxDuty = 0;
+75:               u8t	fullCount = 0;
+76:               u8t protectFlag = 0;
+77:               u16t	chrgAD = 0;
+78:               u8t	firstCheckTime = 0;
+79:               u8t	closeTime = 0;
+80:               u16t			sumBatValue = 0;
+81:               u8t	beepTime = 0;
+82:               u8t	modelStep = 0;
+83:               u8t	showWorkFlag = 0;
+84:               u8t	shanshuoTime = 0;
+85:               u8t	showWorkTime = 0;
+86:               u16t	workTime = 0;
+87:               u8t	motorPWMFlag = 0;
+88:               u8t	chrgPWMFlag = 0;
+89:               u8t lowBatTime = 0;
+90:               u8t	lowBatFlag = 0;
+91:               u8t	keyNum = 0;
+92:               u8t	count500ms = 0;
+93:               u8t	motorStep = 0;
+94:               u8t	dlStep = 0;
+95:               u8t	hotStep = 0;
+96:               u8t	motorDuty = 0;
+97:               u16t	zqTime = 0;
+98:               u8t		stopFlag = 0;
+99:               u8t		stopTime = 0;
+100:              u16t		xdTime = 0;		//一小段次数
+101:              u16t		waitTime = 0;
+102:              u16t	hotData = 0;
+103:              u8t	count100us = 0;
+104:              u8t	workMode = 0;
+105:              u8t		intensity = 1;      
+106:              u16t		pwmTime = 100;
+107:              u16t zqMaxTime = 0;
+108:              u16t halfTime = 0;     
+109:              
+110:              #define  C_ONOFF  0x01
+111:              #define  C_Timer1  0x02
+112:              #define  C_RXOK   0x04
+113:              
+114:              
+115:              
+116:              volatile unsigned int adresult;
+117:              volatile unsigned int result;
+118:              volatile unsigned char test_adc;
+119:              volatile unsigned int power_ad;
+120:              
+121:              void Sleep_Mode();
+122:              unsigned char ADC_Sample(unsigned char adch, unsigned char adldo);
+123:              void pwmOff();
+124:              void pwmOn();
+125:              
+126:              
+127:              
+128:              void delay(int);
+129:              void gotoSleep();
+130:              void pwm1Stop();
+131:              void pwm1Init();
+132:              void initSys();
+133:              void checkBatAD();
+134:              void checkKeyAD();
+135:              void pwm2Init();
+136:              void chrgCtr();
+137:              void keyCtr();
+138:              char keyRead(char keyStatus);
+139:              char keyRead2(char keyStatus);
+140:              void pwm2Stop();
+141:              void workCtr();
+142:              void refreshNub();
+143:              void ledCtr();
+144:              void fRxDecoed(void);
+145:              void fRxFun(void);
+146:              void keyAdd();
+147:              void keySub();
+148:              void checkHotAD();
+149:              void setMode(u16t zqMaxTime,u16t halfTime,u8t pwmTime);
+150:              
+151:              
+152:              //系统初始化
+153:              void Init_System()
+  02B7    0000    NOP
+  02B8    0064    CLRWDT
+154:              {
+155:              	asm("nop");
+156:              	asm("clrwdt");
+157:              	INTCON = 0;				//禁止中断
+  02B9    018B    CLR	0xB
+158:              	OSCCON = 0X72;			//配置振荡为8M
+  02BA    3072    LDIA	0x72
+  02BB    1283    CLRB	0x3,5
+  02BC    1303    CLRB	0x3,6
+  02BD    0094    LD	0x14,A
+159:              	OPTION_REG = 0;
+160:              	
+161:              	
+162:              	//延时等待电源电压稳定
+163:              	//DelayXms(200);
+164:              	TRISA = 0xC0;
+165:              	PORTA = 0x00;
+166:              	WPUA = 0x00;
+  02BE    22DA    CALL	0x2DA
+  02BF    118A    CLRB	0xA,3
+167:              	TRISB = 0x5C;
+  02C0    305C    LDIA	0x5C
+168:              	PORTB = 0;
+169:              	WPUB = 0x40;
+170:              	TRISC = 0x00;
+  02C1    22D2    CALL	0x2D2
+171:              	PORTC = 0x02;
+  02C2    3002    LDIA	0x2
+  02C3    0086    LD	0x6,A
+172:              
+173:              	PIE1 = 2;
+  02C4    1303    CLRB	0x3,6
+  02C5    008E    LD	0xE,A
+174:              	PR2 = 100;				//8M下将TMR2设置为125us中断
+  02C6    3064    LDIA	0x64
+  02C7    0091    LD	0x11,A
+175:              	//T2CON = 5;				//使能定时器2
+176:              	T2CON = 5;
+  02C8    3005    LDIA	0x5
+  02C9    0093    LD	0x13,A
+177:              	INTCON = 0XC0;			//使能中断
+  02CA    30C0    LDIA	0xC0
+  02CB    008B    LD	0xB,A
+178:              	ADCON0 = 0X41;
+  02CC    3041    LDIA	0x41
+  02CD    1683    SETB	0x3,5
+  02CE    0095    LD	0x15,A
+179:              	ADON = 1;
+  02CF    1415    SETB	0x15,0
+180:              	ADCON1 = 0x00;
+  02D0    0196    CLR	0x16
+  02D1    0008    RET
+181:              }
+182:              
+183:              
+184:              /**********************************************************
+185:              函数名称：Refurbish_Sfr
+186:              函数功能：刷新一些特殊功能寄存器
+187:              入口参数：无
+188:              出口参数：无
+189:              备    注：每隔一定时间刷新一次SFR可增强抗干扰能力
+190:              **********************************************************/
+191:              void Refurbish_Sfr() 
+192:              {
+193:              	//刷新中断相关控制寄存器
+194:              	PIE1 = 2;
+195:              	PR2 = 100;
+196:              	INTCON = 0XC0;
+197:              	if (5 != T2CON)
+198:              		T2CON = 5;
+199:              }
+200:              
+201:              
+202:              /***********************************************************
+203:              中断服务函数
+204:              ***********************************************************/
+205:              void interrupt Isr_Timer()
+206:              {
+207:              	if(TMR2IF)				//若只使能了一个中断源,可以略去判断
+  0369    1283    CLRB	0x3,5
+  036A    1303    CLRB	0x3,6
+  036B    1C8D    SNZB	0xD,1
+  036C    2B8B    JP	0x38B
+208:              	{
+209:              		TMR2IF = 0;
+  036D    108D    CLRB	0xD,1
+  036E    3003    LDIA	0x3
+210:              		count100us = 1;
+  036F    01B3    CLR	0x33
+  0370    0AB3    INCR	0x33
+211:              		if(++intCount10 >= 3)
+  0371    0ABA    INCR	0x3A
+  0372    023A    SUBA	0x3A
+  0373    1C03    SNZB	0x3,0
+  0374    2B7D    JP	0x37D
+212:              		{
+213:              			intCount10 = 0;
+  0375    01BA    CLR	0x3A
+214:              			
+215:              			if(beepTime > 0)
+  0376    0839    LD	A,0x39
+  0377    1903    SZB	0x3,2
+  0378    2B7C    JP	0x37C
+216:              			{
+217:              				PORTB ^= 0x20;
+  0379    3020    LDIA	0x20
+  037A    0686    XORR	0x6
+218:              			}
+  037B    2B7D    JP	0x37D
+219:              			else
+220:              			{
+221:              				PORTB &= 0xDF;
+  037C    1286    CLRB	0x6,5
+222:              			}
+223:              		}
+224:              		
+225:              		if(++MainTime >= 100)	//需根据你选择的触摸路数和触摸电容选择扫描一次按键的时间
+  037D    3064    LDIA	0x64
+  037E    0AF9    INCR	0x79
+  037F    0279    SUBA	0x79
+  0380    1C03    SNZB	0x3,0
+  0381    2B8C    JP	0x38C
+226:              		{						//一般103电容，8路触摸，8M主频检测时间约4ms，故扫描一次的时间可选5ms
+227:              			MainTime = 0;
+  0382    01F9    CLR	0x79
+228:              			B_MainLoop = 1;
+  0383    14F8    SETB	0x78,1
+229:              			if(++count1s >= 100)
+  0384    3064    LDIA	0x64
+  0385    0ABF    INCR	0x3F
+  0386    023F    SUBA	0x3F
+  0387    1C03    SNZB	0x3,0
+  0388    2B8C    JP	0x38C
+230:              			{
+231:              				count1s = 0;
+  0389    01BF    CLR	0x3F
+  038A    2B8C    JP	0x38C
+232:              			}
+233:              		}
+234:              
+235:              		
+236:              	}
+237:              	else
+238:              	{
+239:              		PIR1 = 0;
+  038B    018D    CLR	0xD
+  038C    0871    LD	A,0x71
+  038D    008A    LD	0xA,A
+  038E    0E70    SWAPA	0x70
+  038F    0083    LD	0x3,A
+  0390    0EFE    SWAPR	0x7E
+  0391    0E7E    SWAPA	0x7E
+  0392    0009    RETI
+240:              	}
+241:              	
+242:              }
+243:              
+244:              /***********************************************
+245:              函数名称：Sleep_Mode
+246:              函数功能：进入休眠模式
+247:              入口参数：无
+248:              出口参数：无
+249:              备注：
+250:              ************************************************/
+251:              void Sleep_Mode()
+252:              {
+253:              	INTCON = 0;		
+  028F    018B    CLR	0xB
+254:              	
+255:              	OPTION_REG = 0;
+256:              
+257:              	TRISA = 0xC0;
+258:              	PORTA = 0x00;
+259:              	WPUA = 0x00;
+  0290    22DA    CALL	0x2DA
+  0291    118A    CLRB	0xA,3
+260:              	TRISB = 0x54;
+  0292    3054    LDIA	0x54
+261:              	PORTB = 0;
+262:              	WPUB = 0x40;
+263:              	TRISC = 0x00;
+  0293    22D2    CALL	0x2D2
+  0294    118A    CLRB	0xA,3
+264:              	PORTC = 0;
+  0295    0186    CLR	0x6
+265:              	
+266:                 	ADCON0 = 0;					//关闭所有模块
+  0296    1683    SETB	0x3,5
+  0297    1303    CLRB	0x3,6
+  0298    0195    CLR	0x15
+267:              	ADCON1 = 0;
+  0299    0196    CLR	0x16
+268:              	
+269:              	PWMCON0 = 0;
+  029A    1283    CLRB	0x3,5
+  029B    0195    CLR	0x15
+270:              		
+271:              	OSCCON = 0X70;				//配置振荡为8M,关闭WDT，需注意芯片工程选项里WDT必须选为DISABLE,否则无法软件关掉WDT
+  029C    3070    LDIA	0x70
+  029D    0094    LD	0x14,A
+272:              	T2CON = 0;					//关闭定时器2
+  029E    0193    CLR	0x13
+273:              	IOCA = 0B00000000;			//允许RA0的IO电平变化中断
+  029F    1683    SETB	0x3,5
+  02A0    0189    CLR	0x9
+274:              	IOCB = 0B01000100;			//允许RB3的IO口电平变化中断
+  02A1    3044    LDIA	0x44
+  02A2    1283    CLRB	0x3,5
+  02A3    0089    LD	0x9,A
+275:              	
+276:              	RAIE = 0;					//允许PORTA的IO电平变化中断
+  02A4    118E    CLRB	0xE,3
+277:              	RBIE = 1;
+  02A5    158B    SETB	0xB,3
+278:              	PEIE = 1;					//要用RORTA中断唤醒，则PEIE必须设为1
+  02A6    170B    SETB	0xB,6
+279:              	//RBIE = 1;					//允许PORTB电平变化中断
+280:              	GIE = 0;					//唤醒后执行SLEEP后程序;
+  02A7    138B    CLRB	0xB,7
+281:              	
+282:              
+283:              	PORTA;						//读PORTA值并锁存,用电平变化中断必须执行这一步
+  02A8    1683    SETB	0x3,5
+  02A9    0806    LD	A,0x6
+284:              	RAIF = 0;					//清PORTA中断标志位
+  02AA    1283    CLRB	0x3,5
+  02AB    118D    CLRB	0xD,3
+285:              	RBIF = 0;
+  02AC    100B    CLRB	0xB,0
+286:              	PORTB;						//读PORTB值并锁存	
+  02AD    0806    LD	A,0x6
+  02AE    0064    CLRWDT
+  02AF    0063    STOP
+  02B0    0000    NOP
+  02B1    0064    CLRWDT
+287:              	//RBIF = 0;					//清PORTB中断标志位		
+288:              	asm("clrwdt");
+289:              
+290:              	asm("sleep");				//进入休眠模式
+291:              	
+292:              	asm("nop");
+293:              	asm("clrwdt");
+294:              	if(RAIF)  RAIF = 0;			//清中断标志
+  02B2    1283    CLRB	0x3,5
+  02B3    1303    CLRB	0x3,6
+  02B4    198D    SZB	0xD,3
+  02B5    118D    CLRB	0xD,3
+295:              	//if(RBIF)  RBIF = 0;			//清中断标志
+296:              	Init_System();
+  02B6    2AB7    JP	0x2B7
+297:              }
+298:              
+299:              
+300:              
+301:              /**********************************************************
+302:              函数名称：AD_Sample
+303:              函数功能：AD检测
+304:              入口参数：adch - 检测通道
+305:              出口参数：无
+306:              备    注：采样通道需自行设置为输入口
+307:              	      采样10次,取中间八次的平均值为采样结果存于adresult中
+308:              
+309:              	      adch 为输入AD通道 0-15，31
+310:                           31  检测内部1.2V
+311:              	
+312:               		  adldo =5,开启内部LDO 2V 作为ADC 参考
+313:               		  adldo =6,开启内部LDO 2.4V 作为ADC 参考
+314:              		  adldo =7,开启内部LDO 3V 作为ADC 参考
+315:               		  adldo =0,VDD 作为ADC 参考
+316:               		  AD转换结果左对齐
+317:               		  ADC参考电压从VDD切换到LDO时需要延时100us以上，才能进行AD转换
+318:              **********************************************************/
+319:              unsigned char ADC_Sample(unsigned char adch, unsigned char adldo) 
+  002A    00C2    LD	0x42,A
+320:              {
+321:              	volatile unsigned long adsum = 0;
+322:              	volatile unsigned int admin = 0, admax = 0;
+  002B    2109    CALL	0x109
+  002C    118A    CLRB	0xA,3
+323:              	volatile unsigned int ad_temp = 0;
+  002D    01CC    CLR	0x4C
+  002E    01CD    CLR	0x4D
+324:              
+325:              	if ((!LDO_EN) && (adldo & 0x04) ) 
+  002F    1683    SETB	0x3,5
+  0030    1D16    SNZB	0x16,2
+  0031    1D72    SNZB	0x72,2
+  0032    283B    JP	0x3B
+326:              	{
+327:              								//如果AD参考从VDD换到内部LDO，需要延时100US以上
+328:              		ADCON1 = adldo;			//左对齐,AD值取12位
+  0033    0872    LD	A,0x72
+  0034    0096    LD	0x16,A
+329:              		__delay_us(100);		//IDE内置延时函数，延时100us
+  0035    3042    LDIA	0x42
+  0036    00F3    LD	0x73,A
+  0037    0BF3    SZDECR	0x73
+  0038    2837    JP	0x37
+  0039    0000    NOP
+330:              	} 
+  003A    283D    JP	0x3D
+331:              	else
+332:              		ADCON1 = adldo;			//如果ADCON1.7(ADFM)=1为右对齐，,AD值取10位
+  003B    0872    LD	A,0x72
+  003C    0096    LD	0x16,A
+333:              
+334:              	if(adch & 0x10) 
+  003D    1283    CLRB	0x3,5
+  003E    1303    CLRB	0x3,6
+  003F    1E42    SNZB	0x42,4
+  0040    2846    JP	0x46
+335:              	{
+336:              		CHS4 = 1;
+  0041    1683    SETB	0x3,5
+  0042    1716    SETB	0x16,6
+337:              		adch &= 0x0f;
+  0043    300F    LDIA	0xF
+  0044    1283    CLRB	0x3,5
+  0045    05C2    ANDR	0x42
+338:              	}
+339:              	unsigned char i = 0;
+340:              	for (i = 0; i < 10; i++) 
+  0046    01C3    CLR	0x43
+341:              	{
+342:              		ADCON0 = (unsigned char)(0X41 | (adch << 2));	//16分频，如果主频为16M，则必须选16分频或以上
+  0047    0842    LD	A,0x42
+  0048    00F3    LD	0x73,A
+  0049    3001    LDIA	0x1
+  004A    1003    CLRB	0x3,0
+  004B    0DF3    RLCR	0x73
+  004C    3EFF    ADDIA	0xFF
+  004D    1003    CLRB	0x3,0
+  004E    1D03    SNZB	0x3,2
+  004F    284B    JP	0x4B
+  0050    0D73    RLCA	0x73
+  0051    3841    ORIA	0x41
+  0052    1683    SETB	0x3,5
+  0053    0095    LD	0x15,A
+  0054    0000    NOP
+  0055    0000    NOP
+  0056    0000    NOP
+  0057    0000    NOP
+343:              		asm("nop");
+344:              		asm("nop");
+345:              		asm("nop");
+346:              		asm("nop");				//选择通道后需延时1uS以上
+347:              		GODONE = 1;				//开始转换
+  0058    1683    SETB	0x3,5
+  0059    1303    CLRB	0x3,6
+  005A    1495    SETB	0x15,1
+348:              
+349:              		unsigned char j = 0;
+  005B    1283    CLRB	0x3,5
+  005C    01C1    CLR	0x41
+350:              		while (GODONE) 
+  005D    1683    SETB	0x3,5
+  005E    1C95    SNZB	0x15,1
+  005F    2867    JP	0x67
+351:              		{
+352:              			__delay_us(2);		//延时2us(编译器内置函数)
+  0060    2861    JP	0x61
+  0061    2862    JP	0x62
+353:              			
+354:              			if (0 == (--j))		//延时0.5ms仍没有AD转换结束，跳出程序
+  0062    1283    CLRB	0x3,5
+  0063    1303    CLRB	0x3,6
+  0064    0BC1    SZDECR	0x41
+  0065    285D    JP	0x5D
+355:              			return 0;
+  0066    3400    RET	0x0
+356:              		}
+357:              
+358:              		ad_temp = (unsigned int)((ADRESH << 4) + (ADRESL >> 4));	//计算12位AD值
+  0067    0819    LD	A,0x19
+  0068    1283    CLRB	0x3,5
+  0069    00CC    LD	0x4C,A
+  006A    01CD    CLR	0x4D
+  006B    0ECC    SWAPR	0x4C
+  006C    0ECD    SWAPR	0x4D
+  006D    30F0    LDIA	0xF0
+  006E    05CD    ANDR	0x4D
+  006F    084C    LD	A,0x4C
+  0070    390F    ANDIA	0xF
+  0071    04CD    ORR	0x4D
+  0072    30F0    LDIA	0xF0
+  0073    05CC    ANDR	0x4C
+  0074    1683    SETB	0x3,5
+  0075    0E18    SWAPA	0x18
+  0076    390F    ANDIA	0xF
+  0077    1283    CLRB	0x3,5
+  0078    07CC    ADDR	0x4C
+  0079    1803    SZB	0x3,0
+  007A    0ACD    INCR	0x4D
+359:              
+360:              		if (0 == admax) 
+  007B    084A    LD	A,0x4A
+  007C    044B    ORA	0x4B
+  007D    1D03    SNZB	0x3,2
+  007E    2882    JP	0x82
+361:              		{
+362:              			admax = ad_temp;
+  007F    2112    CALL	0x112
+  0080    118A    CLRB	0xA,3
+  0081    2895    JP	0x95
+363:              			admin = ad_temp;
+364:              		} 
+365:              		else if (ad_temp > admax)
+  0082    084D    LD	A,0x4D
+  0083    024B    SUBA	0x4B
+  0084    1D03    SNZB	0x3,2
+  0085    2888    JP	0x88
+  0086    084C    LD	A,0x4C
+  0087    024A    SUBA	0x4A
+  0088    1803    SZB	0x3,0
+  0089    288D    JP	0x8D
+366:              			admax = ad_temp;				//AD采样最大值
+  008A    2112    CALL	0x112
+  008B    118A    CLRB	0xA,3
+  008C    2899    JP	0x99
+367:              		else if (ad_temp < admin)
+  008D    0849    LD	A,0x49
+  008E    024D    SUBA	0x4D
+  008F    1D03    SNZB	0x3,2
+  0090    2893    JP	0x93
+  0091    0848    LD	A,0x48
+  0092    024C    SUBA	0x4C
+  0093    1803    SZB	0x3,0
+  0094    2899    JP	0x99
+368:              			admin = ad_temp;				//AD采样最小值
+  0095    084D    LD	A,0x4D
+  0096    00C9    LD	0x49,A
+  0097    084C    LD	A,0x4C
+  0098    00C8    LD	0x48,A
+369:              
+370:              		adsum += ad_temp;
+  0099    084C    LD	A,0x4C
+  009A    00F3    LD	0x73,A
+  009B    084D    LD	A,0x4D
+  009C    00F4    LD	0x74,A
+  009D    01F5    CLR	0x75
+  009E    01F6    CLR	0x76
+  009F    0873    LD	A,0x73
+  00A0    07C4    ADDR	0x44
+  00A1    0874    LD	A,0x74
+  00A2    1103    CLRB	0x3,2
+  00A3    1803    SZB	0x3,0
+  00A4    3E01    ADDIA	0x1
+  00A5    1D03    SNZB	0x3,2
+  00A6    07C5    ADDR	0x45
+  00A7    0875    LD	A,0x75
+  00A8    1103    CLRB	0x3,2
+  00A9    1803    SZB	0x3,0
+  00AA    3E01    ADDIA	0x1
+  00AB    1D03    SNZB	0x3,2
+  00AC    07C6    ADDR	0x46
+  00AD    0876    LD	A,0x76
+  00AE    1103    CLRB	0x3,2
+  00AF    1803    SZB	0x3,0
+  00B0    3E01    ADDIA	0x1
+  00B1    1D03    SNZB	0x3,2
+  00B2    07C7    ADDR	0x47
+  00B3    300A    LDIA	0xA
+  00B4    0AC3    INCR	0x43
+  00B5    0243    SUBA	0x43
+  00B6    1C03    SNZB	0x3,0
+  00B7    2847    JP	0x47
+371:              	}
+372:              		adsum -= admax;
+  00B8    084A    LD	A,0x4A
+  00B9    00F3    LD	0x73,A
+  00BA    084B    LD	A,0x4B
+  00BB    20FA    CALL	0xFA
+  00BC    118A    CLRB	0xA,3
+  00BD    1C03    SNZB	0x3,0
+  00BE    0F76    SZINCA	0x76
+  00BF    02C7    SUBR	0x47
+373:              		if (adsum >= admin)
+  00C0    0848    LD	A,0x48
+  00C1    00F3    LD	0x73,A
+  00C2    0849    LD	A,0x49
+  00C3    00F4    LD	0x74,A
+  00C4    01F5    CLR	0x75
+  00C5    01F6    CLR	0x76
+  00C6    0876    LD	A,0x76
+  00C7    0247    SUBA	0x47
+  00C8    1D03    SNZB	0x3,2
+  00C9    28D4    JP	0xD4
+  00CA    0875    LD	A,0x75
+  00CB    0246    SUBA	0x46
+  00CC    1D03    SNZB	0x3,2
+  00CD    28D4    JP	0xD4
+  00CE    0874    LD	A,0x74
+  00CF    0245    SUBA	0x45
+  00D0    1D03    SNZB	0x3,2
+  00D1    28D4    JP	0xD4
+  00D2    0873    LD	A,0x73
+  00D3    0244    SUBA	0x44
+  00D4    1C03    SNZB	0x3,0
+  00D5    28DF    JP	0xDF
+374:              			adsum -= admin;
+  00D6    0848    LD	A,0x48
+  00D7    00F3    LD	0x73,A
+  00D8    0849    LD	A,0x49
+  00D9    20FA    CALL	0xFA
+  00DA    118A    CLRB	0xA,3
+  00DB    1C03    SNZB	0x3,0
+  00DC    0F76    SZINCA	0x76
+  00DD    02C7    SUBR	0x47
+  00DE    28E3    JP	0xE3
+375:              		else
+376:              			adsum = 0;
+  00DF    01C4    CLR	0x44
+  00E0    01C5    CLR	0x45
+  00E1    01C6    CLR	0x46
+  00E2    01C7    CLR	0x47
+377:              
+378:              		adresult = adsum >> 3;		//8次平均值作为最终结果
+  00E3    0844    LD	A,0x44
+  00E4    00F3    LD	0x73,A
+  00E5    0845    LD	A,0x45
+  00E6    00F4    LD	0x74,A
+  00E7    0846    LD	A,0x46
+  00E8    00F5    LD	0x75,A
+  00E9    0847    LD	A,0x47
+  00EA    00F6    LD	0x76,A
+  00EB    3003    LDIA	0x3
+  00EC    1003    CLRB	0x3,0
+  00ED    0CF6    RRCR	0x76
+  00EE    0CF5    RRCR	0x75
+  00EF    0CF4    RRCR	0x74
+  00F0    0CF3    RRCR	0x73
+  00F1    3EFF    ADDIA	0xFF
+  00F2    1D03    SNZB	0x3,2
+  00F3    28EC    JP	0xEC
+  00F4    0874    LD	A,0x74
+  00F5    00A5    LD	0x25,A
+  00F6    0873    LD	A,0x73
+  00F7    00A4    LD	0x24,A
+379:              
+380:              		adsum = 0;
+381:              		admin = 0;
+382:              		admax = 0;
+  00F8    2109    CALL	0x109
+383:              		return 0xA5;
+  00F9    34A5    RET	0xA5
+384:              		
+385:              }
+386:              
+387:              
+388:              
+389:              
+390:              void checkKeyAD()
+391:              {
+392:              
+393:              	test_adc = ADC_Sample(12, 0);
+394:              	if (0xA5 == test_adc)
+395:              	{
+396:              		 if(adresult < 150)
+397:              		 {
+398:              			keyNum = 1;
+399:              		 }
+400:              		 else
+401:              		 {
+402:              			keyNum = 2;
+403:              		 }
+404:              		
+405:              
+406:              	}
+407:              	
+408:              }
+409:              
+410:              
+411:              
+412:              void checkBatAD()
+  001C    301F    LDIA	0x1F
+413:              {
+414:              
+415:              	test_adc = ADC_Sample(31, 0);
+  001D    01F2    CLR	0x72
+  001E    202A    CALL	0x2A
+  001F    118A    CLRB	0xA,3
+  0020    00B2    LD	0x32,A
+416:              	if (0xA5 == test_adc)
+  0021    30A5    LDIA	0xA5
+  0022    0632    XORA	0x32
+  0023    1D03    SNZB	0x3,2
+  0024    0008    RET
+417:              	{
+418:              		tempData = adresult;
+  0025    0825    LD	A,0x25
+  0026    00AD    LD	0x2D,A
+  0027    0824    LD	A,0x24
+  0028    00AC    LD	0x2C,A
+  0029    0008    RET
+419:              		
+420:              
+421:              	}
+422:              	
+423:              }
+424:              
+425:              void checkHotAD()
+426:              {
+427:              	test_adc = ADC_Sample(6, 0);
+428:              	if (0xA5 == test_adc)
+429:              	{
+430:              		hotData = adresult;
+431:              		
+432:              
+433:              	}
+434:              }
+435:              
+436:              
+437:              
+438:              //电极片充电
+439:              void pwmOn()
+440:              {
+441:              	if(chrgPWMFlag)
+  0190    0838    LD	A,0x38
+  0191    1D03    SNZB	0x3,2
+  0192    0008    RET
+442:              	{
+443:              		return;
+444:              	}
+445:              	chrgPWMFlag = 1; 
+  0193    01B8    CLR	0x38
+  0194    0AB8    INCR	0x38
+446:              	PWMTH = 0x00;
+  0195    0198    CLR	0x18
+447:              	PWMTL = 90;
+  0196    305A    LDIA	0x5A
+  0197    0097    LD	0x17,A
+448:              	PWMD01H = 0x00;
+  0198    019E    CLR	0x1E
+449:              	PWMD0L = 9 + (workStep - 1) * 3;
+  0199    087A    LD	A,0x7A
+  019A    077A    ADDA	0x7A
+  019B    077A    ADDA	0x7A
+  019C    3E06    ADDIA	0x6
+  019D    0099    LD	0x19,A
+450:              	PWMCON1 = 0x40;
+  019E    3040    LDIA	0x40
+  019F    0096    LD	0x16,A
+451:              	PWMCON2 = 0x00;
+  01A0    019D    CLR	0x1D
+452:              	PWMCON0 |= 0x81;
+  01A1    3081    LDIA	0x81
+  01A2    0495    ORR	0x15
+  01A3    0008    RET
+453:              }
+454:              
+455:              void pwmOff()
+456:              {
+457:              	PWMD0L = 0;
+  0189    0199    CLR	0x19
+458:              	PWMCON0 &= 0xFE;
+  018A    1015    CLRB	0x15,0
+459:              	PORTA &= 0xDF;
+  018B    1683    SETB	0x3,5
+  018C    1286    CLRB	0x6,5
+460:              	chrgPWMFlag = 0;
+  018D    1283    CLRB	0x3,5
+  018E    01B8    CLR	0x38
+  018F    0008    RET
+461:              }
+462:              
+463:              
+464:              void chrgCtr()
+465:              {
+466:              	if(0x04 & PORTB)
+  03B9    1D06    SNZB	0x6,2
+  03BA    2BCD    JP	0x3CD
+  03BB    3004    LDIA	0x4
+467:              	{
+468:              		//充电中
+469:              		chrgFlag = 1;
+  03BC    01C0    CLR	0x40
+  03BD    0AC0    INCR	0x40
+470:              		workStep = 0;
+  03BE    01FA    CLR	0x7A
+471:              		lowBatTime = 0;
+472:              		lowBatFlag = 0;
+  03BF    01B7    CLR	0x37
+473:              		if(tempData < 1181)
+  03C0    022D    SUBA	0x2D
+  03C1    309D    LDIA	0x9D
+  03C2    1903    SZB	0x3,2
+  03C3    022C    SUBA	0x2C
+  03C4    1803    SZB	0x3,0
+  03C5    2BCB    JP	0x3CB
+474:              		{
+475:              			if(++chrgWaitTime > 200)
+  03C6    30C9    LDIA	0xC9
+  03C7    0ABB    INCR	0x3B
+  03C8    023B    SUBA	0x3B
+  03C9    1C03    SNZB	0x3,0
+  03CA    0008    RET
+476:              			{
+477:              				chrgWaitTime = 0;
+478:              				chrgFullFlag = 1;
+  03CB    01BB    CLR	0x3B
+  03CC    0008    RET
+  03CD    3006    LDIA	0x6
+479:              			}
+480:              		}
+481:              		else
+482:              		{
+483:              			chrgWaitTime = 0;
+484:              		}
+485:              		
+486:              		
+487:              	}
+488:              	else 
+489:              	{
+490:              
+491:              		chrgWaitTime = 0;
+492:              		chrgFullFlag = 0;
+  03CE    01BB    CLR	0x3B
+493:              		chrgFlag = 0;
+  03CF    01C0    CLR	0x40
+494:              		//未充电
+495:              		if(tempData > 1755)
+  03D0    022D    SUBA	0x2D
+  03D1    30DC    LDIA	0xDC
+  03D2    1903    SZB	0x3,2
+  03D3    022C    SUBA	0x2C
+  03D4    1C03    SNZB	0x3,0
+  03D5    2BDB    JP	0x3DB
+496:              		{
+497:              			if(++lowBatTime > 200)
+  03D6    30C9    LDIA	0xC9
+  03D7    0AB7    INCR	0x37
+  03D8    0237    SUBA	0x37
+  03D9    1C03    SNZB	0x3,0
+  03DA    0008    RET
+498:              			{
+499:              				lowBatTime = 0;
+500:              				lowBatFlag = 1;
+  03DB    01B7    CLR	0x37
+  03DC    0008    RET
+501:              			}
+502:              		}
+503:              		else
+504:              		{
+505:              			lowBatTime = 0;
+506:              		}
+507:              		
+508:              		
+509:              	}
+510:              }
+511:              
+512:              
+513:              void setMode(u16t zqMaxTime,u16t halfTime,u8t pwmTime)
+514:              {
+515:              
+516:              	if(zqTime < pwmTime)
+  0117    0876    LD	A,0x76
+  0118    00C1    LD	0x41,A
+  0119    01C2    CLR	0x42
+  011A    0842    LD	A,0x42
+  011B    022B    SUBA	0x2B
+  011C    1D03    SNZB	0x3,2
+  011D    2920    JP	0x120
+  011E    0841    LD	A,0x41
+  011F    022A    SUBA	0x2A
+  0120    1803    SZB	0x3,0
+  0121    2925    JP	0x125
+517:              	{
+518:              		pwmOn();
+  0122    2190    CALL	0x190
+  0123    118A    CLRB	0xA,3
+  0124    294D    JP	0x14D
+519:              		IO1 = 0;
+520:              		IO2 = 0;
+521:              	}
+522:              	else if(zqTime == pwmTime)
+  0125    0876    LD	A,0x76
+  0126    00C1    LD	0x41,A
+  0127    01C2    CLR	0x42
+  0128    082B    LD	A,0x2B
+  0129    0642    XORA	0x42
+  012A    1D03    SNZB	0x3,2
+  012B    292E    JP	0x12E
+  012C    082A    LD	A,0x2A
+  012D    0641    XORA	0x41
+  012E    1D03    SNZB	0x3,2
+  012F    2933    JP	0x133
+523:              	{
+524:              		pwmOff();
+  0130    2189    CALL	0x189
+  0131    118A    CLRB	0xA,3
+  0132    2979    JP	0x179
+525:              		IO1 = 1;
+526:              		IO2 = 0;
+527:              	}
+528:              	else if(zqTime == (pwmTime+1))
+  0133    0876    LD	A,0x76
+  0134    3E01    ADDIA	0x1
+  0135    00C1    LD	0x41,A
+  0136    3000    LDIA	0x0
+  0137    1803    SZB	0x3,0
+  0138    3001    LDIA	0x1
+  0139    00C2    LD	0x42,A
+  013A    062B    XORA	0x2B
+  013B    1D03    SNZB	0x3,2
+  013C    293F    JP	0x13F
+  013D    082A    LD	A,0x2A
+  013E    0641    XORA	0x41
+  013F    1D03    SNZB	0x3,2
+  0140    2945    JP	0x145
+529:              	{
+530:              		if(0x08 & PORTA)
+531:              		{
+532:              			stopFlag = 0;
+  0141    1683    SETB	0x3,5
+  0142    0806    LD	A,0x6
+533:              		}
+534:              		else
+535:              		{
+536:              			stopFlag = 1;
+537:              		}
+538:              		IO1 = 0;
+  0143    1283    CLRB	0x3,5
+  0144    2963    JP	0x163
+539:              		IO2 = 1;
+540:              	}
+541:              	else if(zqTime < halfTime)
+  0145    0875    LD	A,0x75
+  0146    022B    SUBA	0x2B
+  0147    1D03    SNZB	0x3,2
+  0148    294B    JP	0x14B
+  0149    0874    LD	A,0x74
+  014A    022A    SUBA	0x2A
+  014B    1803    SZB	0x3,0
+  014C    294F    JP	0x14F
+542:              	{
+543:              		IO1 = 0;
+  014D    1306    CLRB	0x6,6
+  014E    297A    JP	0x17A
+544:              		IO2 = 0;
+545:              	}
+546:              	else if(zqTime < halfTime+pwmTime)
+  014F    21A4    CALL	0x1A4
+  0150    118A    CLRB	0xA,3
+  0151    022B    SUBA	0x2B
+  0152    1D03    SNZB	0x3,2
+  0153    2956    JP	0x156
+  0154    0841    LD	A,0x41
+  0155    022A    SUBA	0x2A
+  0156    1C03    SNZB	0x3,0
+  0157    2922    JP	0x122
+547:              	{
+548:              		pwmOn();
+549:              		IO1 = 0;
+550:              		IO2 = 0;
+551:              	}
+552:              	else if(zqTime == (halfTime + pwmTime))
+  0158    21A4    CALL	0x1A4
+  0159    118A    CLRB	0xA,3
+  015A    062B    XORA	0x2B
+  015B    1D03    SNZB	0x3,2
+  015C    295F    JP	0x15F
+  015D    082A    LD	A,0x2A
+  015E    0641    XORA	0x41
+  015F    1D03    SNZB	0x3,2
+  0160    2966    JP	0x166
+553:              	{
+554:              		pwmOff();
+  0161    2189    CALL	0x189
+  0162    118A    CLRB	0xA,3
+555:              		IO1 = 0;
+  0163    1306    CLRB	0x6,6
+556:              		IO2 = 1;
+  0164    1786    SETB	0x6,7
+557:              	}
+  0165    297B    JP	0x17B
+558:              	else if(zqTime == (halfTime + (pwmTime + 1)))
+  0166    21A4    CALL	0x1A4
+  0167    118A    CLRB	0xA,3
+  0168    0841    LD	A,0x41
+  0169    3E01    ADDIA	0x1
+  016A    00C3    LD	0x43,A
+  016B    0842    LD	A,0x42
+  016C    1803    SZB	0x3,0
+  016D    3E01    ADDIA	0x1
+  016E    00C4    LD	0x44,A
+  016F    062B    XORA	0x2B
+  0170    1D03    SNZB	0x3,2
+  0171    2974    JP	0x174
+  0172    082A    LD	A,0x2A
+  0173    0643    XORA	0x43
+  0174    1D03    SNZB	0x3,2
+  0175    294D    JP	0x14D
+559:              	{
+560:              		if(0x08 & PORTA)
+561:              		{
+562:              			stopFlag = 0;
+  0176    1683    SETB	0x3,5
+  0177    0806    LD	A,0x6
+563:              		}
+564:              		else
+565:              		{
+566:              			stopFlag = 1;
+567:              		}
+568:              		IO1 = 1;
+  0178    1283    CLRB	0x3,5
+  0179    1706    SETB	0x6,6
+569:              		IO2 = 0;
+  017A    1386    CLRB	0x6,7
+570:              	}
+571:              	else
+572:              	{
+573:              		IO1 = 0;
+574:              		IO2 = 0;
+575:              	}
+576:              
+577:              	if(++zqTime >= zqMaxTime)
+  017B    0AAA    INCR	0x2A
+  017C    1903    SZB	0x3,2
+  017D    0AAB    INCR	0x2B
+  017E    0873    LD	A,0x73
+  017F    022B    SUBA	0x2B
+  0180    1D03    SNZB	0x3,2
+  0181    2984    JP	0x184
+  0182    0872    LD	A,0x72
+  0183    022A    SUBA	0x2A
+  0184    1C03    SNZB	0x3,0
+  0185    0008    RET
+578:              	{
+579:              		zqTime = 0;
+580:              		xdTime++;
+  0186    01AA    CLR	0x2A
+  0187    01AB    CLR	0x2B
+  0188    0008    RET
+581:              	}
+582:              }
+583:              
+584:              
+585:              
+586:              
+587:              void workCtr()
+588:              {
+589:              		if(beepTime > 0)
+  0336    0839    LD	A,0x39
+  0337    1903    SZB	0x3,2
+  0338    2B3B    JP	0x33B
+590:                  	{
+591:                  		beepTime--;
+  0339    03B9    DECR	0x39
+592:                  	}
+  033A    2B3D    JP	0x33D
+593:                  	else
+594:                  	{
+595:                  		PORTA &= 0xDF;
+  033B    1683    SETB	0x3,5
+  033C    1286    CLRB	0x6,5
+596:                  	}
+597:                  	if(firstShowCount > 0)
+  033D    1283    CLRB	0x3,5
+  033E    0850    LD	A,0x50
+  033F    0451    ORA	0x51
+  0340    1903    SZB	0x3,2
+  0341    2B48    JP	0x348
+598:                  	{
+599:                  		firstShowCount--;
+  0342    3001    LDIA	0x1
+  0343    02D0    SUBR	0x50
+  0344    3000    LDIA	0x0
+  0345    1C03    SNZB	0x3,0
+  0346    03D1    DECR	0x51
+  0347    02D1    SUBR	0x51
+600:                  	}
+601:              		
+602:                  
+603:              		
+604:              		if(workStep == 0)
+  0348    087A    LD	A,0x7A
+  0349    1D03    SNZB	0x3,2
+  034A    2B51    JP	0x351
+  034B    30E0    LDIA	0xE0
+605:              		{
+606:              			motorStep = 0;
+  034C    01B6    CLR	0x36
+607:              			dlStep = 0;
+  034D    01B5    CLR	0x35
+608:              			hotStep = 0;
+609:              			motorDuty = 0;
+  034E    01B4    CLR	0x34
+610:              			PORTA &= 0xE0;
+  034F    1683    SETB	0x3,5
+  0350    0586    ANDR	0x6
+611:              		}
+612:              		if(count1s == 0)
+  0351    1283    CLRB	0x3,5
+  0352    083F    LD	A,0x3F
+  0353    1D03    SNZB	0x3,2
+  0354    0008    RET
+613:              		{
+614:              			if(workStep)
+  0355    087A    LD	A,0x7A
+  0356    1903    SZB	0x3,2
+  0357    2B66    JP	0x366
+615:              			{
+616:              				if(++count900s >= 1800)
+  0358    0AAE    INCR	0x2E
+  0359    1903    SZB	0x3,2
+  035A    0AAF    INCR	0x2F
+  035B    3007    LDIA	0x7
+  035C    022F    SUBA	0x2F
+  035D    3008    LDIA	0x8
+  035E    1903    SZB	0x3,2
+  035F    022E    SUBA	0x2E
+  0360    1C03    SNZB	0x3,0
+  0361    0008    RET
+617:              				{
+618:              					count900s = 0;
+  0362    01AE    CLR	0x2E
+  0363    01AF    CLR	0x2F
+619:              					workStep = 0;
+  0364    01FA    CLR	0x7A
+  0365    0008    RET
+620:              				}
+621:              			}
+622:              			else
+623:              			{
+624:              				count900s = 0;
+  0366    01AE    CLR	0x2E
+  0367    01AF    CLR	0x2F
+  0368    0008    RET
+625:              			}
+626:              		}
+627:              		
+628:              }
+629:              
+630:              
+631:              char keyRead(char keyStatus)	
+  025F    00F2    LD	0x72,A
+632:              { 
+633:              	if(keyStatus)
+  0260    0872    LD	A,0x72
+  0261    3078    LDIA	0x78
+  0262    1903    SZB	0x3,2
+  0263    2A71    JP	0x271
+634:              	{
+635:              		keyCount++;
+  0264    0ABD    INCR	0x3D
+636:              		if(keyCount >= 120)
+  0265    023D    SUBA	0x3D
+  0266    1C03    SNZB	0x3,0
+  0267    3400    RET	0x0
+637:              		{
+638:              			keyCount = 120;
+  0268    3078    LDIA	0x78
+  0269    00BD    LD	0x3D,A
+639:              			if(longPressFlag == 0)
+  026A    083E    LD	A,0x3E
+  026B    1D03    SNZB	0x3,2
+  026C    3400    RET	0x0
+  026D    3002    LDIA	0x2
+640:              			{
+641:              				longPressFlag = 1;
+  026E    01BE    CLR	0x3E
+  026F    0ABE    INCR	0x3E
+642:              				return 2;
+  0270    0008    RET
+643:              			}
+644:              		}
+645:              	}
+646:              	else
+647:              	{
+648:              		if(keyCount >= 120)
+  0271    023D    SUBA	0x3D
+  0272    1C03    SNZB	0x3,0
+  0273    2A77    JP	0x277
+649:              		{
+650:              			keyCount = 0;
+  0274    01BD    CLR	0x3D
+651:              			longPressFlag = 0;
+  0275    01BE    CLR	0x3E
+652:              			return	0;
+  0276    3400    RET	0x0
+653:              		}
+654:              		else if(keyCount >= 5)
+  0277    3005    LDIA	0x5
+  0278    023D    SUBA	0x3D
+655:              		{
+656:              			keyCount = 0;
+  0279    01BD    CLR	0x3D
+  027A    1803    SZB	0x3,0
+657:              			return	1;
+  027B    3401    RET	0x1
+  027C    2A75    JP	0x275
+658:              		}
+659:              		keyCount = 0;
+660:              		longPressFlag = 0;
+661:              	}
+662:              	return 0;
+663:              }
+664:              
+665:              char keyRead2(char keyStatus)	
+  027D    00F2    LD	0x72,A
+666:              { 
+667:              	if(keyStatus)
+  027E    0872    LD	A,0x72
+  027F    1903    SZB	0x3,2
+  0280    2A89    JP	0x289
+  0281    3078    LDIA	0x78
+668:              	{
+669:              		keyCount2++;
+  0282    0ABC    INCR	0x3C
+670:              		if(keyCount2 >= 120)
+  0283    023C    SUBA	0x3C
+  0284    1C03    SNZB	0x3,0
+  0285    3400    RET	0x0
+671:              		{
+672:              			keyCount2 = 120;
+  0286    3078    LDIA	0x78
+  0287    00BC    LD	0x3C,A
+  0288    3400    RET	0x0
+673:              		}
+674:              	}
+675:              	else
+676:              	{
+677:              		if(keyCount2 >= 5)
+  0289    3005    LDIA	0x5
+  028A    023C    SUBA	0x3C
+678:              		{
+679:              			keyCount2 = 0;
+  028B    01BC    CLR	0x3C
+  028C    1803    SZB	0x3,0
+680:              			return	1;
+  028D    3401    RET	0x1
+  028E    3400    RET	0x0
+681:              		}
+682:              		keyCount2 = 0;
+683:              	}
+684:              	return 0;
+685:              }
+686:              
+687:              char keyRead3(char keyStatus)	
+688:              { 
+689:              	if(keyStatus)
+690:              	{
+691:              		keyCount3++;
+692:              		if(keyCount3 >= 120)
+693:              		{
+694:              			keyCount3 = 120;
+695:              		}
+696:              	}
+697:              	else
+698:              	{
+699:              		if(keyCount3 >= 5)
+700:              		{
+701:              			keyCount3 = 0;
+702:              			return	1;
+703:              		}
+704:              		keyCount3 = 0;
+705:              	}
+706:              	return 0;
+707:              }
+708:              
+709:              void keyAdd()
+710:              {
+711:              	beepTime = 30;
+  0393    301E    LDIA	0x1E
+  0394    1283    CLRB	0x3,5
+  0395    1303    CLRB	0x3,6
+  0396    00B9    LD	0x39,A
+712:              	if(workStep == 1)
+  0397    0B7A    SZDECA	0x7A
+  0398    2BA1    JP	0x3A1
+713:              	{
+714:              		if(++dlStep > 6)
+  0399    3007    LDIA	0x7
+  039A    0AB5    INCR	0x35
+  039B    0235    SUBA	0x35
+  039C    1C03    SNZB	0x3,0
+  039D    0008    RET
+715:              		{
+716:              			dlStep = 6;
+  039E    3006    LDIA	0x6
+  039F    00B5    LD	0x35,A
+  03A0    0008    RET
+717:              		}
+718:              	}
+719:              	else if(workStep == 2)
+  03A1    3002    LDIA	0x2
+  03A2    067A    XORA	0x7A
+  03A3    1D03    SNZB	0x3,2
+  03A4    2BAD    JP	0x3AD
+720:              	{
+721:              		if(++hotStep > 3)
+  03A5    3004    LDIA	0x4
+  03A6    0AB4    INCR	0x34
+  03A7    0234    SUBA	0x34
+  03A8    1C03    SNZB	0x3,0
+  03A9    0008    RET
+722:              		{
+723:              			hotStep = 3;
+  03AA    3003    LDIA	0x3
+  03AB    00B4    LD	0x34,A
+  03AC    0008    RET
+724:              		}
+725:              	}
+726:              	else if(workStep == 3)
+  03AD    3003    LDIA	0x3
+  03AE    067A    XORA	0x7A
+  03AF    1D03    SNZB	0x3,2
+  03B0    0008    RET
+727:              	{
+728:              		if(++motorStep > 3)
+  03B1    3004    LDIA	0x4
+  03B2    0AB6    INCR	0x36
+  03B3    0236    SUBA	0x36
+  03B4    1C03    SNZB	0x3,0
+  03B5    0008    RET
+729:              		{
+730:              			motorStep = 3;
+  03B6    3003    LDIA	0x3
+  03B7    00B6    LD	0x36,A
+  03B8    0008    RET
+731:              		}
+732:              	}
+733:              }
+734:              
+735:              void keySub()
+736:              {
+737:              	beepTime = 30;
+  03DD    301E    LDIA	0x1E
+  03DE    1283    CLRB	0x3,5
+  03DF    1303    CLRB	0x3,6
+  03E0    00B9    LD	0x39,A
+738:              	if(workStep == 1)
+  03E1    0B7A    SZDECA	0x7A
+  03E2    2BE7    JP	0x3E7
+739:              	{
+740:              		if(dlStep > 0)
+  03E3    0835    LD	A,0x35
+  03E4    1D03    SNZB	0x3,2
+741:              		{
+742:              			dlStep--;
+  03E5    03B5    DECR	0x35
+  03E6    0008    RET
+743:              		}
+744:              	}
+745:              	else if(workStep == 2)
+  03E7    3002    LDIA	0x2
+  03E8    067A    XORA	0x7A
+  03E9    1D03    SNZB	0x3,2
+  03EA    2BEF    JP	0x3EF
+746:              	{
+747:              		if(hotStep > 0)
+  03EB    0834    LD	A,0x34
+  03EC    1D03    SNZB	0x3,2
+748:              		{
+749:              			hotStep--;
+  03ED    03B4    DECR	0x34
+  03EE    0008    RET
+750:              		}
+751:              	}
+752:              	else if(workStep == 3)
+  03EF    3003    LDIA	0x3
+  03F0    067A    XORA	0x7A
+  03F1    1D03    SNZB	0x3,2
+  03F2    0008    RET
+753:              	{
+754:              		if(motorStep > 0)
+  03F3    0836    LD	A,0x36
+  03F4    1D03    SNZB	0x3,2
+755:              		{
+756:              			motorStep--;
+  03F5    03B6    DECR	0x36
+  03F6    0008    RET
+757:              		}
+758:              	}
+759:              }
+760:              
+761:              
+762:              void keyCtr()
+763:              {
+764:              	char kclick = keyRead(0x40 & (~PORTB));
+  023C    0906    COMA	0x6
+  023D    3940    ANDIA	0x40
+  023E    225F    CALL	0x25F
+  023F    118A    CLRB	0xA,3
+  0240    00F3    LD	0x73,A
+765:              	if(kclick == 2)
+  0241    3A02    XORIA	0x2
+  0242    1D03    SNZB	0x3,2
+  0243    2A4E    JP	0x24E
+766:              	{
+767:              		beepTime = 50;
+  0244    3032    LDIA	0x32
+  0245    00B9    LD	0x39,A
+768:              		if(workStep > 0)
+  0246    087A    LD	A,0x7A
+  0247    1903    SZB	0x3,2
+  0248    2A4B    JP	0x24B
+769:              		{
+770:              			workStep = 0;
+  0249    01FA    CLR	0x7A
+771:              		}
+  024A    2A5C    JP	0x25C
+772:              		else
+773:              		{
+774:              			workStep = 3;
+  024B    3003    LDIA	0x3
+  024C    00FA    LD	0x7A,A
+  024D    2A5C    JP	0x25C
+775:              		}
+776:              	}
+777:              	else if(kclick == 1 && workStep > 0)
+  024E    0B73    SZDECA	0x73
+  024F    2A5C    JP	0x25C
+  0250    087A    LD	A,0x7A
+  0251    1903    SZB	0x3,2
+  0252    2A5C    JP	0x25C
+778:              	{
+779:              		beepTime = 50;
+  0253    3032    LDIA	0x32
+  0254    00B9    LD	0x39,A
+780:              		if(++workStep > 3)
+  0255    3004    LDIA	0x4
+  0256    0AFA    INCR	0x7A
+  0257    027A    SUBA	0x7A
+  0258    1C03    SNZB	0x3,0
+  0259    2A5C    JP	0x25C
+781:              		{
+782:              			workStep = 1;
+  025A    01FA    CLR	0x7A
+  025B    0AFA    INCR	0x7A
+  025C    0906    COMA	0x6
+  025D    3910    ANDIA	0x10
+  025E    2A7D    JP	0x27D
+783:              		}
+784:              	}
+785:              	kclick = keyRead2(0x10 & (~PORTB));
+786:              	if(kclick == 1 && workStep > 0)
+787:              	{
+788:              
+789:              		if(keyNum == 2)
+790:              		{
+791:              			keyAdd();
+792:              		}
+793:              		else if(keyNum == 1)
+794:              		{
+795:              			keySub();
+796:              		}
+797:              	}
+798:              }
+799:              
+800:              
+801:              
+802:              /***********************************************************
+803:              主循环
+804:              ***********************************************************/
+805:              void main()
+806:              {
+807:              
+808:              	Init_System();
+  01AC    118A    CLRB	0xA,3
+  01AD    22B7    CALL	0x2B7
+  01AE    118A    CLRB	0xA,3
+809:              	beepTime = 0;
+  01AF    1283    CLRB	0x3,5
+  01B0    30C8    LDIA	0xC8
+  01B1    01B9    CLR	0x39
+810:              	firstShowCount = 200;
+  01B2    00D0    LD	0x50,A
+  01B3    01D1    CLR	0x51
+811:              	while(1)
+812:              	{
+813:              
+814:              		if(count100us)
+  01B4    1283    CLRB	0x3,5
+  01B5    0833    LD	A,0x33
+  01B6    1903    SZB	0x3,2
+  01B7    2A05    JP	0x205
+815:              		{
+816:              			count100us = 0;
+  01B8    01B3    CLR	0x33
+817:              			if(workStep > 0)
+  01B9    087A    LD	A,0x7A
+  01BA    1903    SZB	0x3,2
+  01BB    2A00    JP	0x200
+818:                          {
+819:              				zqMaxTime = modeParams[workMode - 1][0];
+  01BC    30FB    LDIA	0xFB
+  01BD    0084    LD	0x4,A
+  01BE    118A    CLRB	0xA,3
+  01BF    2300    CALL	0x300
+  01C0    118A    CLRB	0xA,3
+  01C1    00A8    LD	0x28,A
+  01C2    118A    CLRB	0xA,3
+  01C3    2300    CALL	0x300
+  01C4    118A    CLRB	0xA,3
+  01C5    00A9    LD	0x29,A
+820:                              halfTime = modeParams[workMode - 1][1];
+  01C6    30FD    LDIA	0xFD
+  01C7    0084    LD	0x4,A
+  01C8    118A    CLRB	0xA,3
+  01C9    2300    CALL	0x300
+  01CA    118A    CLRB	0xA,3
+  01CB    00A6    LD	0x26,A
+  01CC    118A    CLRB	0xA,3
+  01CD    2300    CALL	0x300
+  01CE    118A    CLRB	0xA,3
+  01CF    00A7    LD	0x27,A
+821:                              u16t basePwmTime = modeParams[workMode - 1][2]; 
+  01D0    30FF    LDIA	0xFF
+  01D1    0084    LD	0x4,A
+  01D2    118A    CLRB	0xA,3
+  01D3    2300    CALL	0x300
+  01D4    118A    CLRB	0xA,3
+  01D5    00CE    LD	0x4E,A
+  01D6    118A    CLRB	0xA,3
+  01D7    2300    CALL	0x300
+  01D8    118A    CLRB	0xA,3
+  01D9    00CF    LD	0x4F,A
+822:                              pwmTime = basePwmTime + (workStep - 1) * 5; 
+  01DA    087A    LD	A,0x7A
+  01DB    00F2    LD	0x72,A
+  01DC    30FF    LDIA	0xFF
+  01DD    01F3    CLR	0x73
+  01DE    07F2    ADDR	0x72
+  01DF    1803    SZB	0x3,0
+  01E0    0AF3    INCR	0x73
+  01E1    07F3    ADDR	0x73
+  01E2    3005    LDIA	0x5
+  01E3    00F4    LD	0x74,A
+  01E4    01F5    CLR	0x75
+  01E5    118A    CLRB	0xA,3
+  01E6    23F7    CALL	0x3F7
+  01E7    118A    CLRB	0xA,3
+  01E8    0873    LD	A,0x73
+  01E9    00D3    LD	0x53,A
+  01EA    0872    LD	A,0x72
+  01EB    00D2    LD	0x52,A
+  01EC    084E    LD	A,0x4E
+  01ED    07D2    ADDR	0x52
+  01EE    1803    SZB	0x3,0
+  01EF    0AD3    INCR	0x53
+  01F0    084F    LD	A,0x4F
+  01F1    07D3    ADDR	0x53
+823:                              setMode(zqMaxTime, halfTime, pwmTime);
+  01F2    0829    LD	A,0x29
+  01F3    00F3    LD	0x73,A
+  01F4    0828    LD	A,0x28
+  01F5    00F2    LD	0x72,A
+  01F6    0827    LD	A,0x27
+  01F7    00F5    LD	0x75,A
+  01F8    0826    LD	A,0x26
+  01F9    00F4    LD	0x74,A
+  01FA    0852    LD	A,0x52
+  01FB    00F6    LD	0x76,A
+  01FC    118A    CLRB	0xA,3
+  01FD    2117    CALL	0x117
+  01FE    118A    CLRB	0xA,3
+824:                          }
+  01FF    2A05    JP	0x205
+825:                          else
+826:                          {
+827:                              pwmOff();
+  0200    118A    CLRB	0xA,3
+  0201    2189    CALL	0x189
+  0202    118A    CLRB	0xA,3
+828:                              IO1 = 0;
+  0203    1306    CLRB	0x6,6
+829:                              IO2 = 0;
+  0204    1386    CLRB	0x6,7
+830:                          }
+831:              		}
+832:              		if(B_MainLoop)
+  0205    1CF8    SNZB	0x78,1
+  0206    29B4    JP	0x1B4
+833:              		{
+834:              			B_MainLoop = 0;
+  0207    10F8    CLRB	0x78,1
+  0208    0064    CLRWDT
+835:              			CLRWDT();
+836:              			if(chrgFlag == 0)
+  0209    1283    CLRB	0x3,5
+  020A    1303    CLRB	0x3,6
+  020B    0840    LD	A,0x40
+  020C    1D03    SNZB	0x3,2
+  020D    2A11    JP	0x211
+837:              				keyCtr();
+  020E    118A    CLRB	0xA,3
+  020F    223C    CALL	0x23C
+  0210    118A    CLRB	0xA,3
+838:              			workCtr();
+  0211    118A    CLRB	0xA,3
+  0212    2336    CALL	0x336
+  0213    118A    CLRB	0xA,3
+839:              			chrgCtr();
+  0214    118A    CLRB	0xA,3
+  0215    23B9    CALL	0x3B9
+  0216    118A    CLRB	0xA,3
+840:              			if(PORTB & 0x10)
+  0217    1E06    SNZB	0x6,4
+  0218    2A1C    JP	0x21C
+841:              			{
+842:              				checkBatAD();
+  0219    118A    CLRB	0xA,3
+  021A    201C    CALL	0x1C
+  021B    118A    CLRB	0xA,3
+843:              			}
+844:              			if(workStep == 0 && keyCount == 0 && chrgFlag == 0 && firstShowCount == 0)
+  021C    087A    LD	A,0x7A
+  021D    1D03    SNZB	0x3,2
+  021E    2A39    JP	0x239
+  021F    083D    LD	A,0x3D
+  0220    1D03    SNZB	0x3,2
+  0221    2A39    JP	0x239
+  0222    0840    LD	A,0x40
+  0223    1D03    SNZB	0x3,2
+  0224    2A39    JP	0x239
+  0225    0850    LD	A,0x50
+  0226    0451    ORA	0x51
+  0227    1D03    SNZB	0x3,2
+  0228    2A39    JP	0x239
+845:              			{
+846:              				
+847:              				if(++sleepTime > 250)
+  0229    0AB0    INCR	0x30
+  022A    1903    SZB	0x3,2
+  022B    0AB1    INCR	0x31
+  022C    3000    LDIA	0x0
+  022D    0231    SUBA	0x31
+  022E    30FB    LDIA	0xFB
+  022F    1903    SZB	0x3,2
+  0230    0230    SUBA	0x30
+  0231    1C03    SNZB	0x3,0
+  0232    29B4    JP	0x1B4
+848:              				{
+849:              					sleepTime = 0;
+  0233    01B0    CLR	0x30
+  0234    01B1    CLR	0x31
+850:              					Sleep_Mode();
+  0235    118A    CLRB	0xA,3
+  0236    228F    CALL	0x28F
+  0237    118A    CLRB	0xA,3
+  0238    29B4    JP	0x1B4
+851:              				}
+852:              			}
+853:              			else
+854:              			{
+855:              				sleepTime = 0;
+  0239    01B0    CLR	0x30
+  023A    01B1    CLR	0x31
+  023B    29B4    JP	0x1B4
+856:              			}
+857:              			
+858:              			
+859:              		}
+860:              	}
+861:              }
+---- C:\mcuproject\scm\SCMCU_IDE_V2.00.16_Beta5\SCMCU_IDE_V2.00.16_Beta5\data\sources\common\Umul16.c ----------------------------------------------------------------------
+1:                // 16 x 16 bit multiplication with 16 bit result
+2:                #ifdef _PIC18
+3:                #define _Has_hardware_multiply 1
+4:                #else
+5:                #define _Has_hardware_multiply 0
+6:                #endif
+7:                
+8:                #if defined(_PIC14E) || defined(_PIC14EX) || defined(_PIC18)
+9:                #define _Has_large_call_stack 1
+10:               #else
+11:               #define _Has_large_call_stack 0
+12:               #endif
+13:               
+14:               unsigned int
+15:               __wmul(unsigned int multiplier, unsigned int multiplicand)
+  03F7    01F6    CLR	0x76
+  03F8    01F7    CLR	0x77
+  03F9    1C72    SNZB	0x72,0
+  03FA    2C01    JP	0x401
+  03FB    0874    LD	A,0x74
+  03FC    07F6    ADDR	0x76
+  03FD    1803    SZB	0x3,0
+  03FE    0AF7    INCR	0x77
+  03FF    0875    LD	A,0x75
+  0400    07F7    ADDR	0x77
+  0401    1003    CLRB	0x3,0
+  0402    0DF4    RLCR	0x74
+  0403    0DF5    RLCR	0x75
+  0404    1003    CLRB	0x3,0
+  0405    0CF3    RRCR	0x73
+  0406    0CF2    RRCR	0x72
+  0407    0872    LD	A,0x72
+  0408    0473    ORA	0x73
+  0409    1D03    SNZB	0x3,2
+  040A    2BF9    JP	0x3F9
+  040B    0877    LD	A,0x77
+  040C    00F3    LD	0x73,A
+  040D    0876    LD	A,0x76
+  040E    00F2    LD	0x72,A
+  040F    0008    RET
+16:               {
+17:                       unsigned int product;
+18:               
+19:               #if _Has_hardware_multiply || _Has_large_call_stack
+20:               
+21:               #define LOWBYTE(x)  (*(unsigned char *)(&x))
+22:               #define HIGHBYTE(x) (*(((unsigned char *)(&x))+1))
+23:               
+24:               	// optimized to allow use of the 8 x 8 bit hardware multiply instruction
+25:               /*
+26:               a 16-bit multiply can be decomposed into the sum of three 8-bit multiplies
+27:                      a  b
+28:               *      c  d
+29:               -----------
+30:                    |   bd
+31:                    |ad  0
+32:                    |bc  0
+33:               +  ac| 0  0 (we ignore this intermediate product
+34:                            because it does not affect the low 16 bits of the result)
+35:               ===========
+36:                */
+37:                       product =  LOWBYTE(multiplier) * LOWBYTE(multiplicand);
+38:                       product += (LOWBYTE(multiplier) * HIGHBYTE(multiplicand)) << 8;
+39:                       product += (HIGHBYTE(multiplier) * LOWBYTE(multiplicand)) << 8;
+40:               
+41:               #else
+42:               
+43:               	product = 0;
+44:               	do {
+45:               		if(multiplier & 1)
+46:               			product += multiplicand;
+47:               		multiplicand <<= 1;
+48:               		multiplier >>= 1;
+49:               	} while(multiplier != 0);
+50:               
+51:               #endif
+52:                       return product;
+53:               }
+---- stringtab ------------------------------------------------------------------
+  0300    3003    LDIA	0x3
+  0301    008A    LD	0xA,A
+  0302    0804    LD	A,0x4
+  0303    0A84    INCR	0x4
+  0304    0782    ADDR	0x2
+  0305    3400    RET	0x0
+---- reset_enter ------------------------------------------------------------------
+  0000    118A    CLRB	0xA,3
+  0001    280B    JP	0xB
+  000B    118A    CLRB	0xA,3
+  000C    280D    JP	0xD
+---- start_initialization ------------------------------------------------------------------
+  000D    3064    LDIA	0x64
+  000E    00D2    LD	0x52,A
+  000F    3020    LDIA	0x20
+  0010    01D3    CLR	0x53
+  0011    1383    CLRB	0x3,7
+  0012    0084    LD	0x4,A
+  0013    3041    LDIA	0x41
+  0014    118A    CLRB	0xA,3
+  0015    2410    CALL	0x410
+  0016    01F9    CLR	0x79
+  0017    01FA    CLR	0x7A
+  0018    01F8    CLR	0x78
+---- interrupt_function_enter ----------------------------------------------------------
+  0004    00FE    LD	0x7E,A
+  0005    0E03    SWAPA	0x3
+  0006    00F0    LD	0x70,A
+  0007    080A    LD	A,0xA
+  0008    00F1    LD	0x71,A
+  0009    118A    CLRB	0xA,3
+  000A    2B69    JP	0x369
+---- common_function ------------------------------------------------------------------
+  0019    0183    CLR	0x3
+  001A    118A    CLRB	0xA,3
+  001B    29AC    JP	0x1AC
+  00FA    00F4    LD	0x74,A
+  00FB    01F5    CLR	0x75
+  00FC    01F6    CLR	0x76
+  00FD    0873    LD	A,0x73
+  00FE    02C4    SUBR	0x44
+  00FF    0874    LD	A,0x74
+  0100    1C03    SNZB	0x3,0
+  0101    0F74    SZINCA	0x74
+  0102    02C5    SUBR	0x45
+  0103    0875    LD	A,0x75
+  0104    1C03    SNZB	0x3,0
+  0105    0F75    SZINCA	0x75
+  0106    02C6    SUBR	0x46
+  0107    0876    LD	A,0x76
+  0108    0008    RET
+  0109    01C4    CLR	0x44
+  010A    01C5    CLR	0x45
+  010B    01C6    CLR	0x46
+  010C    01C7    CLR	0x47
+  010D    01C8    CLR	0x48
+  010E    01C9    CLR	0x49
+  010F    01CA    CLR	0x4A
+  0110    01CB    CLR	0x4B
+  0111    0008    RET
+  0112    084D    LD	A,0x4D
+  0113    00CB    LD	0x4B,A
+  0114    084C    LD	A,0x4C
+  0115    00CA    LD	0x4A,A
+  0116    0008    RET
+  01A4    0876    LD	A,0x76
+  01A5    0774    ADDA	0x74
+  01A6    00C1    LD	0x41,A
+  01A7    0875    LD	A,0x75
+  01A8    1803    SZB	0x3,0
+  01A9    0A75    INCA	0x75
+  01AA    00C2    LD	0x42,A
+  01AB    0008    RET
+  02D2    1283    CLRB	0x3,5
+  02D3    0085    LD	0x5,A
+  02D4    0186    CLR	0x6
+  02D5    3040    LDIA	0x40
+  02D6    0088    LD	0x8,A
+  02D7    1703    SETB	0x3,6
+  02D8    0185    CLR	0x5
+  02D9    0008    RET
+  02DA    0181    CLR	0x1
+  02DB    30C0    LDIA	0xC0
+  02DC    1683    SETB	0x3,5
+  02DD    0085    LD	0x5,A
+  02DE    0186    CLR	0x6
+  02DF    0188    CLR	0x8
+  02E0    0008    RET
+  0306    342C    RET	0x2C
+  0307    3401    RET	0x1
+  0308    3496    RET	0x96
+  0309    3400    RET	0x0
+  030A    3464    RET	0x64
+  030B    3400    RET	0x0
+  030C    3468    RET	0x68
+  030D    3410    RET	0x10
+  030E    3434    RET	0x34
+  030F    3408    RET	0x8
+  0310    34C8    RET	0xC8
+  0311    3400    RET	0x0
+  0312    34A4    RET	0xA4
+  0313    3406    RET	0x6
+  0314    3452    RET	0x52
+  0315    3403    RET	0x3
+  0316    3496    RET	0x96
+  0317    3400    RET	0x0
+  0318    3414    RET	0x14
+  0319    3405    RET	0x5
+  031A    348A    RET	0x8A
+  031B    3402    RET	0x2
+  031C    34D2    RET	0xD2
+  031D    3400    RET	0x0
+  031E    34F4    RET	0xF4
+  031F    3401    RET	0x1
+  0320    34FA    RET	0xFA
+  0321    3400    RET	0x0
+  0322    34D2    RET	0xD2
+  0323    3400    RET	0x0
+  0324    3468    RET	0x68
+  0325    3401    RET	0x1
+  0326    34B4    RET	0xB4
+  0327    3400    RET	0x0
+  0328    3496    RET	0x96
+  0329    3400    RET	0x0
+  032A    3418    RET	0x18
+  032B    3401    RET	0x1
+  032C    348C    RET	0x8C
+  032D    3400    RET	0x0
+  032E    346E    RET	0x6E
+  032F    3400    RET	0x0
+  0330    3440    RET	0x40
+  0331    3406    RET	0x6
+  0332    342A    RET	0x2A
+  0333    3403    RET	0x3
+  0334    348C    RET	0x8C
+  0335    3400    RET	0x0
+  0410    0064    CLRWDT
+  0411    0180    CLR	0x0
+  0412    0A84    INCR	0x4
+  0413    0604    XORA	0x4
+  0414    1903    SZB	0x3,2
+  0415    3400    RET	0x0
+  0416    0604    XORA	0x4
+  0417    2C11    JP	0x411

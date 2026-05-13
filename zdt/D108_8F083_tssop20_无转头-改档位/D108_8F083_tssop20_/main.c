@@ -554,15 +554,18 @@ void fanCtr()
 		{
 			fanOverTime = 0;
 		}
-		if(fanDuty < maxFanValue)
+		if(count1s % 5 == 0)
 		{
-			fanDuty++;
+			if(fanDuty < maxFanValue)
+			{
+				fanDuty++;
+			}
+			else if(fanDuty > maxFanValue)
+			{
+				fanDuty--;
+			}
+			fanInit();
 		}
-		else if(fanDuty > maxFanValue)
-		{
-			fanDuty--;
-		}
-		fanInit();
 	}
 	else
 	{

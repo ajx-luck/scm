@@ -1,0 +1,1 @@
+ main.d  main.p1:  C:/mcuproject/scm/zdt/HS980_8F083_tssop20_/HS980_8F083_tssop20_/main.c C:/mcuproject/scm/zdt/HS980_8F083_tssop20_/HS980_8F083_tssop20_/TouchKeyConst.h C:/mcuproject/scm/zdt/HS980_8F083_tssop20_/HS980_8F083_tssop20_/number.h C:/mcuproject/scm/zdt/HS980_8F083_tssop20_/HS980_8F083_tssop20_/Touch_Kscan_Library.h
