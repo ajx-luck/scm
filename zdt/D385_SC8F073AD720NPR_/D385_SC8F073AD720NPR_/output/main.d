@@ -1,0 +1,1 @@
+ main.d  main.p1:  C:/mcuproject/scm/zdt/D385_SC8F073AD720NPR_/D385_SC8F073AD720NPR_/main.c

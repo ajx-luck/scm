@@ -758,7 +758,7 @@ void pwmInit()
 	PWMTH = 0x00;
 	PWMTL = 73;
 	PWMD01H = 0x00;
-	PWMD0L = 26;
+	PWMD0L = 32;
 	PWMCON1 = 0x40;
 	PWMCON2 = 0x00;
 	PWMCON0 |= 0x21;
@@ -800,9 +800,9 @@ void fanCtr()
 		{
 			maxFanValue = 20;
 		}
-		else if(workStep == 2 || power_ad < 3350)
+		else if(workStep == 2 || power_ad < 3370)
 		{	
-			maxFanValue = 34;
+			maxFanValue = 30;
 		}
 		test_adc = ADC_Sample(13, 0);
 		if (0xA5 == test_adc)
@@ -901,7 +901,7 @@ void workCtr()
 	{
 		lowFanTime = 0;
 	}	
-	if(power_ad < 2900)
+	if(power_ad < 3000)
 	{
 		if(++lowBatTime > 1000)
 		{

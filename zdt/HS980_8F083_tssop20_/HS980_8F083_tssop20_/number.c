@@ -89,6 +89,8 @@ void refreshLed()
         {
 			ledOpen(2,1);	//LED6
         }
+		break;
+		case 12:
 		if(showNumAShi & 0x08)
         {
 			ledOpen(3,1);	//LED11
@@ -99,10 +101,14 @@ void refreshLed()
         {
 			ledOpen(4,1);	//LED16
         }
+		break;
+		case 13:
 		if(showNumAge & 0x40)
         {
 			ledOpen(5,1);	//LED21
         }
+		break;
+		case 14:
 		if(showNumOpt & 0x10)
         {
 			ledOpen(6,1);	//LED26
@@ -113,6 +119,8 @@ void refreshLed()
         {
 			ledOpen(1,2);	//LED1
         }
+		break;
+		case 15:
 		if(showNumAShi & 0x10)
         {
 			ledOpen(3,2);	//LED12
@@ -123,10 +131,14 @@ void refreshLed()
         {
 			ledOpen(4,2);		//LED17
         }
+		break;
+		case 16:
 		if(showNumOpt & 0x01)
         {
 			ledOpen(5,2);	//LED22
         }
+		break;
+		case 17:
 		if(showNumOpt & 0x20)
         {
 			ledOpen(6,2);	//LED27
@@ -137,6 +149,8 @@ void refreshLed()
         {
 			ledOpen(1,3);	//LED2
         }
+		break;
+		case 18:
 		 if(showNumBai & 0x40)
         {
 			ledOpen(2,3);	//LED7
@@ -147,10 +161,14 @@ void refreshLed()
         {
 			ledOpen(4,3);		//LED18
         }
+		break;
+		case 19:
 		if(showNumOpt & 0x02)
         {
 			ledOpen(5,3);	//LED23
         }
+		break;
+		case 20:
 		if(showNumOpt & 0x40)
         {
 			ledOpen(6,3);	//LED28
@@ -161,6 +179,8 @@ void refreshLed()
         {
 			ledOpen(1,4);	//LED3
         }
+		break;
+		case 21:
 		if(showNumAShi & 0x01)
         {
 			ledOpen(2,4);	//LED8
@@ -171,6 +191,8 @@ void refreshLed()
         {
 			ledOpen(3,4);	//LED13
         }
+		break;
+		case 22:
 		if(showNumOpt & 0x04)
         {
 			ledOpen(5,4);	//LED24
@@ -181,6 +203,8 @@ void refreshLed()
         {
 			ledOpen(1,5);	//LED4
         }
+		break;
+		case 23:
 		if(showNumAShi & 0x02)
         {
 			ledOpen(2,5);	//LED9
@@ -191,6 +215,8 @@ void refreshLed()
         {
 			ledOpen(3,5);	//LED14
         }
+		break;
+		case 24:
 		if(showNumAge & 0x10)
         {
 			ledOpen(4,5);		//LED19
@@ -201,6 +227,8 @@ void refreshLed()
         {
 			ledOpen(1,6);	//LED5
         }
+		break;
+		case 25:
 		if(showNumAShi & 0x04)
         {
 			ledOpen(2,6);	//LED10
@@ -211,10 +239,14 @@ void refreshLed()
         {
 			ledOpen(3,6);	//LED15
         }
+		break;
+		case 26:
 		if(showNumAge & 0x20)
         {
 			ledOpen(4,6);		//LED20
         }
+		break;
+		case 27:
 		if(showNumOpt & 0x08)
         {
 			ledOpen(5,6);		//LED25
@@ -223,7 +255,7 @@ void refreshLed()
         default:
         break;
     }
-    if(++ledCnt > 11)
+    if(++ledCnt > 27)
     {
 		ledCnt = 0;
     }

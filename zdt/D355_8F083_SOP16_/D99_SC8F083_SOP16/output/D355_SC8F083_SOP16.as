@@ -1576,10 +1576,10 @@ l5011:
 	
 l5019:	
 ;main.c: 903: }
-;main.c: 904: if(power_ad < 2900)
+;main.c: 904: if(power_ad < 3000)
 	movlw	0Bh
 	subwf	(_power_ad+1),w	;volatile
-	movlw	054h
+	movlw	0B8h
 	skipnz
 	subwf	(_power_ad),w	;volatile
 	skipnc
@@ -1950,8 +1950,8 @@ l4399:
 ;main.c: 760: PWMD01H = 0x00;
 	clrf	(30)	;volatile
 	line	761
-;main.c: 761: PWMD0L = 26;
-	movlw	low(01Ah)
+;main.c: 761: PWMD0L = 32;
+	movlw	low(020h)
 	movwf	(25)	;volatile
 	line	762
 ;main.c: 762: PWMCON1 = 0x40;
@@ -2420,7 +2420,7 @@ l4647:
 	line	803
 	
 l4649:	
-;main.c: 803: else if(workStep == 2 || power_ad < 3350)
+;main.c: 803: else if(workStep == 2 || power_ad < 3370)
 		movlw	2
 	xorwf	((_workStep)),w
 	btfsc	status,2
@@ -2433,7 +2433,7 @@ u4950:
 l4651:	
 	movlw	0Dh
 	subwf	(_power_ad+1),w	;volatile
-	movlw	016h
+	movlw	02Ah
 	skipnz
 	subwf	(_power_ad),w	;volatile
 	skipnc
@@ -2446,8 +2446,8 @@ u4960:
 	
 l4653:	
 ;main.c: 804: {
-;main.c: 805: maxFanValue = 34;
-	movlw	low(022h)
+;main.c: 805: maxFanValue = 30;
+	movlw	low(01Eh)
 	movwf	(fanCtr@maxFanValue)
 	line	807
 	

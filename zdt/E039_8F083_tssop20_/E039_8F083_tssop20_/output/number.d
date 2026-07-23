@@ -1,0 +1,1 @@
+ number.d  number.p1:  C:/mcuproject/scm/zdt/E039_8F083_tssop20_/E039_8F083_tssop20_/number.c C:/mcuproject/scm/zdt/E039_8F083_tssop20_/E039_8F083_tssop20_/number.h
