@@ -594,39 +594,64 @@ void setMode(u16t zqMaxTime,u16t halfTime,u8t pwmTime)
 
 void ledCtr()
 {
-	if(ledStep >= 3)
-	{
-		LED3 = 0;
-	}
-	else
-	{
-		LED3 = 1;
-	}
-	if(ledStep >= 2)
-	{
-		LED2 = 0;
-	}
-	else
-	{
-		LED2 = 1;
-	}
-	if(ledStep >= 1)
-	{
-		LED1 = 0;
-	}
-	else
-	{
-		LED1 = 1;
-	}
 	
 	if(dlStep > 0)
 	{
 		LED4 = 0;
 		LED5 = 0;
 		LED6 = 0;
+		if(ledStep == 3)
+		{
+			LED3 = 0;
+		}
+		else
+		{
+			LED3 = 1;
+		}
+		if(ledStep == 2)
+		{
+			LED2 = 0;
+		}
+		else
+		{
+			LED2 = 1;
+		}
+		if(ledStep == 1)
+		{
+			LED1 = 0;
+		}
+		else
+		{
+			LED1 = 1;
+		}
 	}
 	else
 	{
+		if(ledStep >= 3)
+		{
+			LED3 = 0;
+		}
+		else
+		{
+			LED3 = 1;
+		}
+		if(ledStep >= 2)
+		{
+			LED2 = 0;
+		}
+		else
+		{
+			LED2 = 1;
+		}
+		if(ledStep >= 1)
+		{
+			LED1 = 0;
+		}
+		else
+		{
+			LED1 = 1;
+		}
+		
 		LED4 = 1;
 		LED5 = 1;
 		LED6 = 1;

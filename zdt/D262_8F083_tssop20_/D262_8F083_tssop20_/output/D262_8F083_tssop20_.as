@@ -1451,7 +1451,7 @@ l4626:
 l1164:	
 	line	830
 ;main.c: 829: }
-;main.c: 830: if(hotStep == 2 && hotData > 650)
+;main.c: 830: if(hotStep == 2 && hotData > 660)
 		movlw	2
 	xorwf	((_hotStep)),w
 	btfss	status,2
@@ -1465,7 +1465,7 @@ l4628:
 	movlw	02h
 	bcf	status, 5	;RP0=0, select bank0
 	subwf	(_hotData+1),w
-	movlw	08Bh
+	movlw	095h
 	skipnz
 	subwf	(_hotData),w
 	skipc
@@ -1487,7 +1487,7 @@ l4630:
 l1165:	
 	line	834
 ;main.c: 833: }
-;main.c: 834: if(hotStep == 3 && hotData > 600)
+;main.c: 834: if(hotStep == 3 && hotData > 630)
 		movlw	3
 	xorwf	((_hotStep)),w
 	btfss	status,2
@@ -1501,7 +1501,7 @@ l4632:
 	movlw	02h
 	bcf	status, 5	;RP0=0, select bank0
 	subwf	(_hotData+1),w
-	movlw	059h
+	movlw	077h
 	skipnz
 	subwf	(_hotData),w
 	skipc

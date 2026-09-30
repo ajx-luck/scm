@@ -1,0 +1,400 @@
+#ifndef _HTC_H_
+#warning Header file SC8P051.h included directly. Use #include <sc.h> instead.
+#endif
+
+#ifndef __SC8P051_H
+#define __SC8P051_H
+
+
+//Register:INDF
+#define INDF INDF
+volatile    unsigned char   INDF            @   0x00;
+#ifndef _LIB_BUILD
+asm("INDF EQU 00H");
+#endif
+
+//Register:OPTION_REG
+#define OPTION_REG OPTION_REG
+volatile    unsigned char   OPTION_REG      @   0x01;
+#ifndef _LIB_BUILD
+asm("OPTION_REG EQU 01H");
+#endif
+
+//Register:PCL
+#define PCL PCL
+volatile    unsigned char   PCL             @   0x02;
+#ifndef _LIB_BUILD
+asm("PCL EQU 02H");
+#endif
+
+//Register:STATUS
+#define STATUS STATUS
+volatile    unsigned char   STATUS          @   0x03;
+#ifndef _LIB_BUILD
+asm("STATUS EQU 03H");
+#endif
+
+//Register:FSR
+#define FSR FSR
+volatile    unsigned char   FSR             @   0x04;
+#ifndef _LIB_BUILD
+asm("FSR EQU 04H");
+#endif
+
+//Register:TRISB
+#define TRISB TRISB
+volatile    unsigned char   TRISB           @   0x05;
+#ifndef _LIB_BUILD
+asm("TRISB EQU 05H");
+#endif
+
+//Register:PORTB
+#define PORTB PORTB
+volatile    unsigned char   PORTB           @   0x06;
+#ifndef _LIB_BUILD
+asm("PORTB EQU 06H");
+#endif
+
+//Register:WPDB
+#define WPDB WPDB
+volatile    unsigned char   WPDB            @   0x07;
+#ifndef _LIB_BUILD
+asm("WPDB EQU 07H");
+#endif
+
+//Register:WPUB
+#define WPUB WPUB
+volatile    unsigned char   WPUB            @   0x08;
+#ifndef _LIB_BUILD
+asm("WPUB EQU 08H");
+#endif
+
+//Register:IOCB
+#define IOCB IOCB
+volatile    unsigned char   IOCB            @   0x09;
+#ifndef _LIB_BUILD
+asm("IOCB EQU 09H");
+#endif
+
+//Register:PCLATH
+#define PCLATH PCLATH
+volatile    unsigned char   PCLATH          @   0x0A;
+#ifndef _LIB_BUILD
+asm("PCLATH EQU 0AH");
+#endif
+
+//Register:INTCON
+#define INTCON INTCON
+volatile    unsigned char   INTCON          @   0x0B;
+#ifndef _LIB_BUILD
+asm("INTCON EQU 0BH");
+#endif
+
+//Register:ODCONB
+#define ODCONB ODCONB
+volatile    unsigned char   ODCONB          @   0x0C;
+#ifndef _LIB_BUILD
+asm("ODCONB EQU 0CH");
+#endif
+
+//Register:PIR1
+#define PIR1 PIR1
+volatile    unsigned char   PIR1            @   0x0D;
+#ifndef _LIB_BUILD
+asm("PIR1 EQU 0DH");
+#endif
+
+//Register:PIE1
+#define PIE1 PIE1
+volatile    unsigned char   PIE1            @   0x0E;
+#ifndef _LIB_BUILD
+asm("PIE1 EQU 0EH");
+#endif
+
+//Register:CMPCON0
+#define CMPCON0 CMPCON0
+volatile    unsigned char   CMPCON0         @   0x0F;
+#ifndef _LIB_BUILD
+asm("CMPCON0 EQU 0FH");
+#endif
+
+//Register:CMPCON1
+#define CMPCON1 CMPCON1
+volatile    unsigned char   CMPCON1         @   0x10;
+#ifndef _LIB_BUILD
+asm("CMPCON1 EQU 10H");
+#endif
+
+//Register:PR2
+#define PR2 PR2
+volatile    unsigned char   PR2             @   0x11;
+#ifndef _LIB_BUILD
+asm("PR2 EQU 11H");
+#endif
+
+//Register:TMR2
+#define TMR2 TMR2
+volatile    unsigned char   TMR2            @   0x12;
+#ifndef _LIB_BUILD
+asm("TMR2 EQU 12H");
+#endif
+
+//Register:T2CON
+#define T2CON T2CON
+volatile    unsigned char   T2CON           @   0x13;
+#ifndef _LIB_BUILD
+asm("T2CON EQU 13H");
+#endif
+
+//Register:OSCCON
+#define OSCCON OSCCON
+volatile    unsigned char   OSCCON          @   0x14;
+#ifndef _LIB_BUILD
+asm("OSCCON EQU 14H");
+#endif
+
+//Register:PWMCON0
+#define PWMCON0 PWMCON0
+volatile    unsigned char   PWMCON0         @   0x15;
+#ifndef _LIB_BUILD
+asm("PWMCON0 EQU 15H");
+#endif
+
+//Register:PWMCON1
+#define PWMCON1 PWMCON1
+volatile    unsigned char   PWMCON1         @   0x16;
+#ifndef _LIB_BUILD
+asm("PWMCON1 EQU 16H");
+#endif
+
+//Register:PWMTL
+#define PWMTL PWMTL
+volatile    unsigned char   PWMTL           @   0x17;
+#ifndef _LIB_BUILD
+asm("PWMTL EQU 17H");
+#endif
+
+//Register:PWMTH
+#define PWMTH PWMTH
+volatile    unsigned char   PWMTH           @   0x18;
+#ifndef _LIB_BUILD
+asm("PWMTH EQU 18H");
+#endif
+
+//Register:PWMD0L
+#define PWMD0L PWMD0L
+volatile    unsigned char   PWMD0L          @   0x19;
+#ifndef _LIB_BUILD
+asm("PWMD0L EQU 19H");
+#endif
+
+//Register:PWMD1L
+#define PWMD1L PWMD1L
+volatile    unsigned char   PWMD1L          @   0x1A;
+#ifndef _LIB_BUILD
+asm("PWMD1L EQU 1AH");
+#endif
+
+//Register:PWMD4L
+#define PWMD4L PWMD4L
+volatile    unsigned char   PWMD4L          @   0x1B;
+#ifndef _LIB_BUILD
+asm("PWMD4L EQU 1BH");
+#endif
+
+//Register:PWMT4L
+#define PWMT4L PWMT4L
+volatile    unsigned char   PWMT4L          @   0x1C;
+#ifndef _LIB_BUILD
+asm("PWMT4L EQU 1CH");
+#endif
+
+//Register:PWMCON2
+#define PWMCON2 PWMCON2
+volatile    unsigned char   PWMCON2         @   0x1D;
+#ifndef _LIB_BUILD
+asm("PWMCON2 EQU 1DH");
+#endif
+
+//Register:PWMD01H
+#define PWMD01H PWMD01H
+volatile    unsigned char   PWMD01H         @   0x1E;
+#ifndef _LIB_BUILD
+asm("PWMD01H EQU 1EH");
+#endif
+
+//Register:PWM01DT
+#define PWM01DT PWM01DT
+volatile    unsigned char   PWM01DT         @   0x1F;
+#ifndef _LIB_BUILD
+asm("PWM01DT EQU 1FH");
+#endif
+
+//Register:TMR0
+#define TMR0 TMR0
+volatile    unsigned char   TMR0            @   0x81;
+#ifndef _LIB_BUILD
+asm("TMR0 EQU 81H");
+#endif
+
+/* Definitions for OPTION_REG  register */
+extern volatile    bit       T0LSE_REG       @ ((unsigned)&OPTION_REG*8)+7;
+extern volatile    bit       INTEDG          @ ((unsigned)&OPTION_REG*8)+6;
+extern volatile    bit       T0CS            @ ((unsigned)&OPTION_REG*8)+5;
+extern volatile    bit       T0SE            @ ((unsigned)&OPTION_REG*8)+4;
+extern volatile    bit       PSA             @ ((unsigned)&OPTION_REG*8)+3;
+extern volatile    bit       PS2             @ ((unsigned)&OPTION_REG*8)+2;
+extern volatile    bit       PS1             @ ((unsigned)&OPTION_REG*8)+1;
+extern volatile    bit       PS0             @ ((unsigned)&OPTION_REG*8)+0;
+
+/* Definitions for STATUS  register */
+extern volatile    bit       RP0             @ ((unsigned)&STATUS*8)+5;
+extern volatile    bit       TO              @ ((unsigned)&STATUS*8)+4;
+extern volatile    bit       PD              @ ((unsigned)&STATUS*8)+3;
+extern volatile    bit       Z               @ ((unsigned)&STATUS*8)+2;
+extern volatile    bit       DC              @ ((unsigned)&STATUS*8)+1;
+extern volatile    bit       C               @ ((unsigned)&STATUS*8)+0;
+
+/* Definitions for TRISB  register */
+extern volatile    bit       TRISB5          @ ((unsigned)&TRISB*8)+5;
+extern volatile    bit       TRISB4          @ ((unsigned)&TRISB*8)+4;
+extern volatile    bit       TRISB3          @ ((unsigned)&TRISB*8)+3;
+extern volatile    bit       TRISB2          @ ((unsigned)&TRISB*8)+2;
+extern volatile    bit       TRISB1          @ ((unsigned)&TRISB*8)+1;
+extern volatile    bit       TRISB0          @ ((unsigned)&TRISB*8)+0;
+
+/* Definitions for PORTB  register */
+extern volatile    bit       RB5             @ ((unsigned)&PORTB*8)+5;
+extern volatile    bit       RB4             @ ((unsigned)&PORTB*8)+4;
+extern volatile    bit       RB3             @ ((unsigned)&PORTB*8)+3;
+extern volatile    bit       RB2             @ ((unsigned)&PORTB*8)+2;
+extern volatile    bit       RB1             @ ((unsigned)&PORTB*8)+1;
+extern volatile    bit       RB0             @ ((unsigned)&PORTB*8)+0;
+
+/* Definitions for WPDB  register */
+extern volatile    bit       WPDB5           @ ((unsigned)&WPDB*8)+5;
+extern volatile    bit       WPDB4           @ ((unsigned)&WPDB*8)+4;
+extern volatile    bit       WPDB2           @ ((unsigned)&WPDB*8)+2;
+extern volatile    bit       WPDB1           @ ((unsigned)&WPDB*8)+1;
+extern volatile    bit       WPDB0           @ ((unsigned)&WPDB*8)+0;
+
+/* Definitions for WPUB  register */
+extern volatile    bit       WPUB5           @ ((unsigned)&WPUB*8)+5;
+extern volatile    bit       WPUB4           @ ((unsigned)&WPUB*8)+4;
+extern volatile    bit       WPUB3           @ ((unsigned)&WPUB*8)+3;
+extern volatile    bit       WPUB2           @ ((unsigned)&WPUB*8)+2;
+extern volatile    bit       WPUB1           @ ((unsigned)&WPUB*8)+1;
+extern volatile    bit       WPUB0           @ ((unsigned)&WPUB*8)+0;
+
+/* Definitions for IOCB  register */
+extern volatile    bit       IOCB5           @ ((unsigned)&IOCB*8)+5;
+extern volatile    bit       IOCB4           @ ((unsigned)&IOCB*8)+4;
+extern volatile    bit       IOCB3           @ ((unsigned)&IOCB*8)+3;
+extern volatile    bit       IOCB2           @ ((unsigned)&IOCB*8)+2;
+extern volatile    bit       IOCB1           @ ((unsigned)&IOCB*8)+1;
+extern volatile    bit       IOCB0           @ ((unsigned)&IOCB*8)+0;
+
+/* Definitions for INTCON  register */
+extern volatile    bit       GIE             @ ((unsigned)&INTCON*8)+7;
+extern volatile    bit       PEIE            @ ((unsigned)&INTCON*8)+6;
+extern volatile    bit       T0IE            @ ((unsigned)&INTCON*8)+5;
+extern volatile    bit       INTE            @ ((unsigned)&INTCON*8)+4;
+extern volatile    bit       RBIE            @ ((unsigned)&INTCON*8)+3;
+extern volatile    bit       T0IF            @ ((unsigned)&INTCON*8)+2;
+extern volatile    bit       INTF            @ ((unsigned)&INTCON*8)+1;
+extern volatile    bit       RBIF            @ ((unsigned)&INTCON*8)+0;
+
+/* Definitions for ODCONB  register */
+extern volatile    bit       ODCONB5         @ ((unsigned)&ODCONB*8)+5;
+extern volatile    bit       ODCONB4         @ ((unsigned)&ODCONB*8)+4;
+extern volatile    bit       ODCONB2         @ ((unsigned)&ODCONB*8)+2;
+extern volatile    bit       ODCONB1         @ ((unsigned)&ODCONB*8)+1;
+extern volatile    bit       ODCONB0         @ ((unsigned)&ODCONB*8)+0;
+
+/* Definitions for PIR1  register */
+extern volatile    bit       CMPIF           @ ((unsigned)&PIR1*8)+5;
+extern volatile    bit       PWMIF           @ ((unsigned)&PIR1*8)+4;
+extern volatile    bit       TMR2IF          @ ((unsigned)&PIR1*8)+1;
+
+/* Definitions for PIE1  register */
+extern volatile    bit       CMPIE           @ ((unsigned)&PIE1*8)+5;
+extern volatile    bit       PWMIE           @ ((unsigned)&PIE1*8)+4;
+extern volatile    bit       TMR2IE          @ ((unsigned)&PIE1*8)+1;
+
+/* Definitions for CMPCON0  register */
+extern volatile    bit       CMPEN           @ ((unsigned)&CMPCON0*8)+7;
+extern volatile    bit       CMPPS           @ ((unsigned)&CMPCON0*8)+6;
+extern volatile    bit       CMPNS2          @ ((unsigned)&CMPCON0*8)+5;
+extern volatile    bit       CMPNS1          @ ((unsigned)&CMPCON0*8)+4;
+extern volatile    bit       CMPNS0          @ ((unsigned)&CMPCON0*8)+3;
+extern volatile    bit       CMPNV           @ ((unsigned)&CMPCON0*8)+2;
+extern volatile    bit       CMPOUT          @ ((unsigned)&CMPCON0*8)+1;
+extern volatile    bit       CMPOEN          @ ((unsigned)&CMPCON0*8)+0;
+
+/* Definitions for CMPCON1  register */
+extern volatile    bit       CMPIM           @ ((unsigned)&CMPCON1*8)+7;
+extern volatile    bit       ANSEL           @ ((unsigned)&CMPCON1*8)+6;
+extern volatile    bit       RBIAS_H         @ ((unsigned)&CMPCON1*8)+5;
+extern volatile    bit       RBIAS_L         @ ((unsigned)&CMPCON1*8)+4;
+extern volatile    bit       LVDS3           @ ((unsigned)&CMPCON1*8)+3;
+extern volatile    bit       LVDS2           @ ((unsigned)&CMPCON1*8)+2;
+extern volatile    bit       LVDS1           @ ((unsigned)&CMPCON1*8)+1;
+extern volatile    bit       LVDS0           @ ((unsigned)&CMPCON1*8)+0;
+
+/* Definitions for T2CON  register */
+extern volatile    bit       CLK_SEL         @ ((unsigned)&T2CON*8)+7;
+extern volatile    bit       TOUTPS3         @ ((unsigned)&T2CON*8)+6;
+extern volatile    bit       TOUTPS2         @ ((unsigned)&T2CON*8)+5;
+extern volatile    bit       TOUTPS1         @ ((unsigned)&T2CON*8)+4;
+extern volatile    bit       TOUTPS0         @ ((unsigned)&T2CON*8)+3;
+extern volatile    bit       TMR2ON          @ ((unsigned)&T2CON*8)+2;
+extern volatile    bit       T2CKPS1         @ ((unsigned)&T2CON*8)+1;
+extern volatile    bit       T2CKPS0         @ ((unsigned)&T2CON*8)+0;
+
+/* Definitions for OSCCON  register */
+extern volatile    bit       IRCF2           @ ((unsigned)&OSCCON*8)+6;
+extern volatile    bit       IRCF1           @ ((unsigned)&OSCCON*8)+5;
+extern volatile    bit       IRCF0           @ ((unsigned)&OSCCON*8)+4;
+extern volatile    bit       SWDTEN          @ ((unsigned)&OSCCON*8)+1;
+
+/* Definitions for PWMCON0  register */
+extern volatile    bit       CLKDIV2         @ ((unsigned)&PWMCON0*8)+7;
+extern volatile    bit       CLKDIV1         @ ((unsigned)&PWMCON0*8)+6;
+extern volatile    bit       CLKDIV0         @ ((unsigned)&PWMCON0*8)+5;
+extern volatile    bit       PWM4EN          @ ((unsigned)&PWMCON0*8)+4;
+extern volatile    bit       PWM1EN          @ ((unsigned)&PWMCON0*8)+1;
+extern volatile    bit       PWM0EN          @ ((unsigned)&PWMCON0*8)+0;
+
+/* Definitions for PWMCON1  register */
+extern volatile    bit       PWM0DTEN        @ ((unsigned)&PWMCON1*8)+4;
+extern volatile    bit       DT_DIV1         @ ((unsigned)&PWMCON1*8)+1;
+extern volatile    bit       DT_DIV0         @ ((unsigned)&PWMCON1*8)+0;
+
+/* Definitions for PWMTH  register */
+extern volatile    bit       PWM4D9          @ ((unsigned)&PWMTH*8)+5;
+extern volatile    bit       PWM4D8          @ ((unsigned)&PWMTH*8)+4;
+extern volatile    bit       PWM4T9          @ ((unsigned)&PWMTH*8)+3;
+extern volatile    bit       PWM4T8          @ ((unsigned)&PWMTH*8)+2;
+extern volatile    bit       PWMT9           @ ((unsigned)&PWMTH*8)+1;
+extern volatile    bit       PWMT8           @ ((unsigned)&PWMTH*8)+0;
+
+/* Definitions for PWMCON2  register */
+extern volatile    bit       PWM4DIR         @ ((unsigned)&PWMCON2*8)+4;
+extern volatile    bit       PWM1DIR         @ ((unsigned)&PWMCON2*8)+1;
+extern volatile    bit       PWM0DIR         @ ((unsigned)&PWMCON2*8)+0;
+
+/* Definitions for PWMD01H  register */
+extern volatile    bit       PWMD19          @ ((unsigned)&PWMD01H*8)+5;
+extern volatile    bit       PWMD18          @ ((unsigned)&PWMD01H*8)+4;
+extern volatile    bit       PWMD09          @ ((unsigned)&PWMD01H*8)+1;
+extern volatile    bit       PWMD08          @ ((unsigned)&PWMD01H*8)+0;
+
+/* Definitions for PWM01DT  register */
+extern volatile    bit       PWM01DT5        @ ((unsigned)&PWM01DT*8)+5;
+extern volatile    bit       PWM01DT4        @ ((unsigned)&PWM01DT*8)+4;
+extern volatile    bit       PWM01DT3        @ ((unsigned)&PWM01DT*8)+3;
+extern volatile    bit       PWM01DT2        @ ((unsigned)&PWM01DT*8)+2;
+extern volatile    bit       PWM01DT1        @ ((unsigned)&PWM01DT*8)+1;
+extern volatile    bit       PWM01DT0        @ ((unsigned)&PWM01DT*8)+0;
+
+#endif

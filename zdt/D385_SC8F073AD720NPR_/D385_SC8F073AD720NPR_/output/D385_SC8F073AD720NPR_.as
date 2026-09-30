@@ -5,7 +5,7 @@ opt pagewidth 120
 	opt pm
 
 	processor	SC8F073
-opt include "C:\mcuproject\scm\SCMCU_IDE_V2.00.16_Beta5\SCMCU_IDE_V2.00.16_Beta5\data\include\sc8f073.cgen.inc"
+opt include "C:\mcuproject\scm\SCMCU_IDE_V2.00.18_Beta3\data\include\sc8f073.cgen.inc"
 clrc	macro
 	bcf	3,0
 	endm
@@ -706,7 +706,7 @@ main@basePwmTime:	; 2 bytes @ 0xF
 
 ;; *************** function _main *****************
 ;; Defined at:
-;;		line 797 in file "C:\mcuproject\scm\zdt\D385_SC8F073AD720NPR_\D385_SC8F073AD720NPR_\main.c"
+;;		line 822 in file "C:\mcuproject\scm\zdt\D385_SC8F073AD720NPR_\D385_SC8F073AD720NPR_\main.c"
 ;; Parameters:    Size  Location     Type
 ;;		None
 ;; Auto vars:     Size  Location     Type
@@ -742,12 +742,12 @@ main@basePwmTime:	; 2 bytes @ 0xF
 ;;
 psect	maintext,global,class=CODE,delta=2,split=1,group=0
 	file	"C:\mcuproject\scm\zdt\D385_SC8F073AD720NPR_\D385_SC8F073AD720NPR_\main.c"
-	line	797
+	line	822
 global __pmaintext
 __pmaintext:	;psect for function _main
 psect	maintext
 	file	"C:\mcuproject\scm\zdt\D385_SC8F073AD720NPR_\D385_SC8F073AD720NPR_\main.c"
-	line	797
+	line	822
 	global	__size_of_main
 	__size_of_main	equ	__end_of_main-_main
 	
@@ -755,94 +755,94 @@ _main:
 ;incstack = 0
 	opt	stack 4
 ; Regs used in _main: [wreg-fsr0h+status,2+status,0+pclath+cstack]
-	line	800
+	line	825
 	
-l3342:	
-;main.c: 800: Init_System();
+l3376:	
+;main.c: 825: Init_System();
 	fcall	_Init_System
-	line	801
+	line	826
 	
-l3344:	
-;main.c: 801: beepTime = 50;
+l3378:	
+;main.c: 826: beepTime = 50;
 	movlw	low(032h)
 	bcf	status, 5	;RP0=0, select bank0
 	movwf	(_beepTime)
-	line	802
+	line	827
 	
-l3346:	
-;main.c: 802: firstShowCount = 200;
+l3380:	
+;main.c: 827: firstShowCount = 200;
 	movlw	0C8h
 	movwf	(_firstShowCount)
 	clrf	(_firstShowCount+1)
-	line	806
+	line	831
 	
-l3348:	
-;main.c: 804: {
-;main.c: 806: if(count100us)
+l3382:	
+;main.c: 829: {
+;main.c: 831: if(count100us)
 	bcf	status, 5	;RP0=0, select bank0
 	movf	((_count100us)),w
 	btfsc	status,2
-	goto	u1721
-	goto	u1720
-u1721:
-	goto	l3366
-u1720:
-	line	808
+	goto	u1781
+	goto	u1780
+u1781:
+	goto	l3400
+u1780:
+	line	833
 	
-l3350:	
-;main.c: 807: {
-;main.c: 808: count100us = 0;
+l3384:	
+;main.c: 832: {
+;main.c: 833: count100us = 0;
 	clrf	(_count100us)
-	line	809
+	line	834
 	
-l3352:	
-;main.c: 809: if(dlStep > 0)
+l3386:	
+;main.c: 834: if(dlStep > 0)
 	movf	((_dlStep)),w
 	btfsc	status,2
-	goto	u1731
-	goto	u1730
-u1731:
-	goto	l3360
-u1730:
-	line	811
+	goto	u1791
+	goto	u1790
+u1791:
+	goto	l3394
+u1790:
+	line	836
 	
-l3354:	
-;main.c: 810: {
-;main.c: 811: zqMaxTime = modeParams[0][0];
+l3388:	
+;main.c: 835: {
+;main.c: 836: zqMaxTime = modeParams[0][0];
 	movlw	low((_modeParams-__stringbase))
 	movwf	fsr0
 	fcall	stringdir
 	movwf	(_zqMaxTime)
 	fcall	stringdir
 	movwf	(_zqMaxTime+1)
-	line	812
-;main.c: 812: halfTime = modeParams[0][1];
+	line	837
+;main.c: 837: halfTime = modeParams[0][1];
 	movlw	low((((_modeParams+02h)-__stringbase)|8000h))
 	movwf	fsr0
 	fcall	stringdir
 	movwf	(_halfTime)
 	fcall	stringdir
 	movwf	(_halfTime+1)
-	line	813
-;main.c: 813: unsigned int basePwmTime = modeParams[0][2];
+	line	838
+;main.c: 838: unsigned int basePwmTime = modeParams[0][2];
 	movlw	low((((_modeParams+04h)-__stringbase)|8000h))
 	movwf	fsr0
 	fcall	stringdir
 	movwf	(main@basePwmTime)
 	fcall	stringdir
 	movwf	(main@basePwmTime+1)
-	line	814
+	line	839
 	
-l3356:	
-;main.c: 814: pwmTime = basePwmTime;
+l3390:	
+;main.c: 839: pwmTime = basePwmTime;
 	movf	(main@basePwmTime+1),w
 	movwf	(_pwmTime+1)
 	movf	(main@basePwmTime),w
 	movwf	(_pwmTime)
-	line	815
+	line	840
 	
-l3358:	
-;main.c: 815: setMode(zqMaxTime, halfTime, pwmTime);
+l3392:	
+;main.c: 840: setMode(zqMaxTime, halfTime, pwmTime);
 	movf	(_zqMaxTime+1),w
 	movwf	(setMode@zqMaxTime+1)
 	movf	(_zqMaxTime),w
@@ -854,155 +854,155 @@ l3358:
 	movf	(_pwmTime),w
 	movwf	(setMode@pwmTime)
 	fcall	_setMode
-	line	816
-;main.c: 816: }
-	goto	l3366
-	line	819
+	line	841
+;main.c: 841: }
+	goto	l3400
+	line	844
 	
-l3360:	
-;main.c: 817: else
-;main.c: 818: {
-;main.c: 819: pwmOff();
+l3394:	
+;main.c: 842: else
+;main.c: 843: {
+;main.c: 844: pwmOff();
 	fcall	_pwmOff
-	line	820
+	line	845
 	
-l3362:	
-;main.c: 820: RB3 = 0;
+l3396:	
+;main.c: 845: RB3 = 0;
 	bcf	(51/8),(51)&7	;volatile
-	line	821
+	line	846
 	
-l3364:	
-;main.c: 821: RB4 = 0;
+l3398:	
+;main.c: 846: RB4 = 0;
 	bcf	(52/8),(52)&7	;volatile
-	line	824
+	line	849
 	
-l3366:	
-;main.c: 822: }
-;main.c: 823: }
-;main.c: 824: if(B_MainLoop)
+l3400:	
+;main.c: 847: }
+;main.c: 848: }
+;main.c: 849: if(B_MainLoop)
 	btfss	(_B_MainLoop/8),(_B_MainLoop)&7	;volatile
-	goto	u1741
-	goto	u1740
-u1741:
-	goto	l3348
-u1740:
-	line	826
+	goto	u1801
+	goto	u1800
+u1801:
+	goto	l3382
+u1800:
+	line	851
 	
-l3368:	
-;main.c: 825: {
-;main.c: 826: B_MainLoop = 0;
+l3402:	
+;main.c: 850: {
+;main.c: 851: B_MainLoop = 0;
 	bcf	(_B_MainLoop/8),(_B_MainLoop)&7	;volatile
-	line	827
-# 827 "C:\mcuproject\scm\zdt\D385_SC8F073AD720NPR_\D385_SC8F073AD720NPR_\main.c"
+	line	852
+# 852 "C:\mcuproject\scm\zdt\D385_SC8F073AD720NPR_\D385_SC8F073AD720NPR_\main.c"
 clrwdt ;# 
 psect	maintext
-	line	828
+	line	853
 	
-l3370:	
-;main.c: 828: if(chrgFlag == 0)
+l3404:	
+;main.c: 853: if(chrgFlag == 0)
 	bcf	status, 5	;RP0=0, select bank0
 	bcf	status, 6	;RP1=0, select bank0
 	movf	((_chrgFlag)),w
 	btfss	status,2
-	goto	u1751
-	goto	u1750
-u1751:
-	goto	l1106
-u1750:
-	line	829
-	
-l3372:	
-;main.c: 829: keyCtr();
-	fcall	_keyCtr
-	
-l1106:	
-	line	830
-;main.c: 830: workCtr();
-	fcall	_workCtr
-	line	831
-;main.c: 831: chrgCtr();
-	fcall	_chrgCtr
-	line	832
-	
-l3374:	
-;main.c: 832: if(firstShowCount == 0)
-	movf	((_firstShowCount)),w
-iorwf	((_firstShowCount+1)),w
-	btfss	status,2
-	goto	u1761
-	goto	u1760
-u1761:
-	goto	l3378
-u1760:
-	line	834
-	
-l3376:	
-;main.c: 833: {
-;main.c: 834: ledCtr();
-	fcall	_ledCtr
-	line	836
-	
-l3378:	
-;main.c: 835: }
-;main.c: 836: if(PORTB & 0x10)
-	bcf	status, 5	;RP0=0, select bank0
-	btfss	(6),(4)&7	;volatile
-	goto	u1771
-	goto	u1770
-u1771:
-	goto	l3382
-u1770:
-	line	838
-	
-l3380:	
-;main.c: 837: {
-;main.c: 838: checkBatAD();
-	fcall	_checkBatAD
-	line	840
-	
-l3382:	
-;main.c: 839: }
-;main.c: 840: if(dlStep == 0 && keyCount == 0 && chrgFlag == 0 && firstShowCount == 0)
-	movf	((_dlStep)),w
-	btfss	status,2
-	goto	u1781
-	goto	u1780
-u1781:
-	goto	l3396
-u1780:
-	
-l3384:	
-	movf	((_keyCount)),w
-	btfss	status,2
-	goto	u1791
-	goto	u1790
-u1791:
-	goto	l3396
-u1790:
-	
-l3386:	
-	movf	((_chrgFlag)),w
-	btfss	status,2
-	goto	u1801
-	goto	u1800
-u1801:
-	goto	l3396
-u1800:
-	
-l3388:	
-	movf	((_firstShowCount)),w
-iorwf	((_firstShowCount+1)),w
-	btfss	status,2
 	goto	u1811
 	goto	u1810
 u1811:
-	goto	l3396
+	goto	l1114
 u1810:
-	line	843
+	line	854
 	
-l3390:	
-;main.c: 841: {
-;main.c: 843: if(++sleepTime > 250)
+l3406:	
+;main.c: 854: keyCtr();
+	fcall	_keyCtr
+	
+l1114:	
+	line	855
+;main.c: 855: workCtr();
+	fcall	_workCtr
+	line	856
+;main.c: 856: chrgCtr();
+	fcall	_chrgCtr
+	line	857
+	
+l3408:	
+;main.c: 857: if(firstShowCount == 0)
+	movf	((_firstShowCount)),w
+iorwf	((_firstShowCount+1)),w
+	btfss	status,2
+	goto	u1821
+	goto	u1820
+u1821:
+	goto	l3412
+u1820:
+	line	859
+	
+l3410:	
+;main.c: 858: {
+;main.c: 859: ledCtr();
+	fcall	_ledCtr
+	line	861
+	
+l3412:	
+;main.c: 860: }
+;main.c: 861: if(PORTB & 0x10)
+	bcf	status, 5	;RP0=0, select bank0
+	btfss	(6),(4)&7	;volatile
+	goto	u1831
+	goto	u1830
+u1831:
+	goto	l3416
+u1830:
+	line	863
+	
+l3414:	
+;main.c: 862: {
+;main.c: 863: checkBatAD();
+	fcall	_checkBatAD
+	line	865
+	
+l3416:	
+;main.c: 864: }
+;main.c: 865: if(dlStep == 0 && keyCount == 0 && chrgFlag == 0 && firstShowCount == 0)
+	movf	((_dlStep)),w
+	btfss	status,2
+	goto	u1841
+	goto	u1840
+u1841:
+	goto	l3430
+u1840:
+	
+l3418:	
+	movf	((_keyCount)),w
+	btfss	status,2
+	goto	u1851
+	goto	u1850
+u1851:
+	goto	l3430
+u1850:
+	
+l3420:	
+	movf	((_chrgFlag)),w
+	btfss	status,2
+	goto	u1861
+	goto	u1860
+u1861:
+	goto	l3430
+u1860:
+	
+l3422:	
+	movf	((_firstShowCount)),w
+iorwf	((_firstShowCount+1)),w
+	btfss	status,2
+	goto	u1871
+	goto	u1870
+u1871:
+	goto	l3430
+u1870:
+	line	868
+	
+l3424:	
+;main.c: 866: {
+;main.c: 868: if(++sleepTime > 250)
 	incf	(_sleepTime),f
 	skipnz
 	incf	(_sleepTime+1),f
@@ -1012,41 +1012,41 @@ l3390:
 	skipnz
 	subwf	((_sleepTime)),w
 	skipc
-	goto	u1821
-	goto	u1820
-u1821:
-	goto	l1105
-u1820:
-	line	845
+	goto	u1881
+	goto	u1880
+u1881:
+	goto	l1113
+u1880:
+	line	870
 	
-l3392:	
-;main.c: 844: {
-;main.c: 845: sleepTime = 0;
+l3426:	
+;main.c: 869: {
+;main.c: 870: sleepTime = 0;
 	clrf	(_sleepTime)
 	clrf	(_sleepTime+1)
-	line	846
+	line	871
 	
-l3394:	
-;main.c: 846: Sleep_Mode();
+l3428:	
+;main.c: 871: Sleep_Mode();
 	fcall	_Sleep_Mode
-	goto	l3348
-	line	851
+	goto	l3382
+	line	876
 	
-l3396:	
-;main.c: 849: else
-;main.c: 850: {
-;main.c: 851: sleepTime = 0;
+l3430:	
+;main.c: 874: else
+;main.c: 875: {
+;main.c: 876: sleepTime = 0;
 	clrf	(_sleepTime)
 	clrf	(_sleepTime+1)
-	goto	l3348
-	line	855
+	goto	l3382
+	line	880
 	
-l1105:	
-	goto	l3348
+l1113:	
+	goto	l3382
 	global	start
 	ljmp	start
 	opt stack 0
-	line	857
+	line	882
 GLOBAL	__end_of_main
 	__end_of_main:
 	signat	_main,89
@@ -1054,7 +1054,7 @@ GLOBAL	__end_of_main
 
 ;; *************** function _workCtr *****************
 ;; Defined at:
-;;		line 637 in file "C:\mcuproject\scm\zdt\D385_SC8F073AD720NPR_\D385_SC8F073AD720NPR_\main.c"
+;;		line 662 in file "C:\mcuproject\scm\zdt\D385_SC8F073AD720NPR_\D385_SC8F073AD720NPR_\main.c"
 ;; Parameters:    Size  Location     Type
 ;;		None
 ;; Auto vars:     Size  Location     Type
@@ -1085,12 +1085,12 @@ GLOBAL	__end_of_main
 ;; This function uses a non-reentrant model
 ;;
 psect	text1,local,class=CODE,delta=2,merge=1,group=0
-	line	637
+	line	662
 global __ptext1
 __ptext1:	;psect for function _workCtr
 psect	text1
 	file	"C:\mcuproject\scm\zdt\D385_SC8F073AD720NPR_\D385_SC8F073AD720NPR_\main.c"
-	line	637
+	line	662
 	global	__size_of_workCtr
 	__size_of_workCtr	equ	__end_of_workCtr-_workCtr
 	
@@ -1098,99 +1098,99 @@ _workCtr:
 ;incstack = 0
 	opt	stack 4
 ; Regs used in _workCtr: [wreg+status,2+status,0+pclath+cstack]
-	line	639
+	line	664
 	
-l3308:	
-;main.c: 639: if(beepTime > 0)
+l3342:	
+;main.c: 664: if(beepTime > 0)
 	movf	((_beepTime)),w
 	btfsc	status,2
-	goto	u1651
-	goto	u1650
-u1651:
-	goto	l1053
-u1650:
-	line	641
+	goto	u1711
+	goto	u1710
+u1711:
+	goto	l1061
+u1710:
+	line	666
 	
-l3310:	
-;main.c: 640: {
-;main.c: 641: beepTime--;
+l3344:	
+;main.c: 665: {
+;main.c: 666: beepTime--;
 	decf	(_beepTime),f
-	line	642
-;main.c: 642: }
-	goto	l3312
-	line	643
+	line	667
+;main.c: 667: }
+	goto	l3346
+	line	668
 	
-l1053:	
-	line	645
-;main.c: 643: else
-;main.c: 644: {
-;main.c: 645: PORTA &= 0xF7;
+l1061:	
+	line	670
+;main.c: 668: else
+;main.c: 669: {
+;main.c: 670: PORTA &= 0xF7;
 	bsf	status, 5	;RP0=1, select bank1
 	bcf	(134)^080h+(3/8),(3)&7	;volatile
-	line	647
+	line	672
 	
-l3312:	
-;main.c: 646: }
-;main.c: 647: if(firstShowCount > 0)
+l3346:	
+;main.c: 671: }
+;main.c: 672: if(firstShowCount > 0)
 	bcf	status, 5	;RP0=0, select bank0
 	movf	((_firstShowCount)),w
 iorwf	((_firstShowCount+1)),w
 	btfsc	status,2
-	goto	u1661
-	goto	u1660
-u1661:
-	goto	l3322
-u1660:
-	line	649
+	goto	u1721
+	goto	u1720
+u1721:
+	goto	l3356
+u1720:
+	line	674
 	
-l3314:	
-;main.c: 648: {
-;main.c: 649: firstShowCount--;
+l3348:	
+;main.c: 673: {
+;main.c: 674: firstShowCount--;
 	movlw	01h
 	subwf	(_firstShowCount),f
 	movlw	0
 	skipc
 	decf	(_firstShowCount+1),f
 	subwf	(_firstShowCount+1),f
-	line	650
+	line	675
 	
-l3316:	
-;main.c: 650: PORTA &= 0x08;
+l3350:	
+;main.c: 675: PORTA &= 0x08;
 	movlw	low(08h)
 	bsf	status, 5	;RP0=1, select bank1
 	andwf	(134)^080h,f	;volatile
-	line	651
+	line	676
 	
-l3318:	
-;main.c: 651: PORTB = 0x00;
+l3352:	
+;main.c: 676: PORTB = 0x00;
 	bcf	status, 5	;RP0=0, select bank0
 	clrf	(6)	;volatile
-	line	652
+	line	677
 	
-l3320:	
-;main.c: 652: PORTC = 0x00;
+l3354:	
+;main.c: 677: PORTC = 0x00;
 	bsf	status, 6	;RP1=1, select bank2
 	clrf	(262)^0100h	;volatile
-	line	655
+	line	680
 	
-l3322:	
-;main.c: 653: }
-;main.c: 655: if(dlStep > 0)
+l3356:	
+;main.c: 678: }
+;main.c: 680: if(dlStep > 0)
 	movf	((_dlStep)),w
 	btfsc	status,2
-	goto	u1671
-	goto	u1670
-u1671:
-	goto	l3330
-u1670:
-	line	657
+	goto	u1731
+	goto	u1730
+u1731:
+	goto	l3364
+u1730:
+	line	682
 	
-l3324:	
-;main.c: 656: {
-;main.c: 657: checkJiecuAD();
+l3358:	
+;main.c: 681: {
+;main.c: 682: checkJiecuAD();
 	fcall	_checkJiecuAD
-	line	658
-;main.c: 658: if(hotData > 550 + (dlStep*60))
+	line	683
+;main.c: 683: if(hotData > 550 + (dlStep*60))
 	movf	(_dlStep),w
 	movwf	(___wmul@multiplier)
 	clrf	(___wmul@multiplier+1)
@@ -1209,63 +1209,63 @@ l3324:
 	movf	(_hotData+1),w
 	subwf	1+(??_workCtr+0)+0,w
 	skipz
-	goto	u1685
+	goto	u1745
 	movf	(_hotData),w
 	subwf	0+(??_workCtr+0)+0,w
-u1685:
+u1745:
 	skipnc
-	goto	u1681
-	goto	u1680
-u1681:
-	goto	l3328
-u1680:
-	line	660
+	goto	u1741
+	goto	u1740
+u1741:
+	goto	l3362
+u1740:
+	line	685
 	
-l3326:	
-;main.c: 659: {
-;main.c: 660: pwmOff();
+l3360:	
+;main.c: 684: {
+;main.c: 685: pwmOff();
 	fcall	_pwmOff
-	line	661
-;main.c: 661: }
-	goto	l3330
-	line	664
+	line	686
+;main.c: 686: }
+	goto	l3364
+	line	689
 	
-l3328:	
-;main.c: 662: else
-;main.c: 663: {
-;main.c: 664: pwmOn();
+l3362:	
+;main.c: 687: else
+;main.c: 688: {
+;main.c: 689: pwmOn();
 	fcall	_pwmOn
-	line	669
+	line	694
 	
-l3330:	
-;main.c: 665: }
-;main.c: 666: }
-;main.c: 669: if(count1s == 0)
+l3364:	
+;main.c: 690: }
+;main.c: 691: }
+;main.c: 694: if(count1s == 0)
 	bcf	status, 6	;RP1=0, select bank0
 	movf	((_count1s)),w
 	btfss	status,2
-	goto	u1691
-	goto	u1690
-u1691:
-	goto	l1063
-u1690:
-	line	671
+	goto	u1751
+	goto	u1750
+u1751:
+	goto	l1071
+u1750:
+	line	696
 	
-l3332:	
-;main.c: 670: {
-;main.c: 671: if(dlStep)
+l3366:	
+;main.c: 695: {
+;main.c: 696: if(dlStep)
 	movf	((_dlStep)),w
 	btfsc	status,2
-	goto	u1701
-	goto	u1700
-u1701:
-	goto	l3340
-u1700:
-	line	673
+	goto	u1761
+	goto	u1760
+u1761:
+	goto	l3374
+u1760:
+	line	698
 	
-l3334:	
-;main.c: 672: {
-;main.c: 673: if(++count900s >= 600)
+l3368:	
+;main.c: 697: {
+;main.c: 698: if(++count900s >= 600)
 	incf	(_count900s),f
 	skipnz
 	incf	(_count900s+1),f
@@ -1275,39 +1275,39 @@ l3334:
 	skipnz
 	subwf	((_count900s)),w
 	skipc
-	goto	u1711
-	goto	u1710
-u1711:
-	goto	l1063
-u1710:
-	line	675
+	goto	u1771
+	goto	u1770
+u1771:
+	goto	l1071
+u1770:
+	line	700
 	
-l3336:	
-;main.c: 674: {
-;main.c: 675: count900s = 0;
+l3370:	
+;main.c: 699: {
+;main.c: 700: count900s = 0;
 	clrf	(_count900s)
 	clrf	(_count900s+1)
-	line	676
-;main.c: 676: dlStep = 0;
+	line	701
+;main.c: 701: dlStep = 0;
 	clrf	(_dlStep)
-	line	677
+	line	702
 	
-l3338:	
-;main.c: 677: beepTime = 50;
+l3372:	
+;main.c: 702: beepTime = 50;
 	movlw	low(032h)
 	movwf	(_beepTime)
-	goto	l1063
-	line	682
+	goto	l1071
+	line	707
 	
-l3340:	
-;main.c: 680: else
-;main.c: 681: {
-;main.c: 682: count900s = 0;
+l3374:	
+;main.c: 705: else
+;main.c: 706: {
+;main.c: 707: count900s = 0;
 	clrf	(_count900s)
 	clrf	(_count900s+1)
-	line	686
+	line	711
 	
-l1063:	
+l1071:	
 	return
 	opt stack 0
 GLOBAL	__end_of_workCtr
@@ -1360,19 +1360,19 @@ _pwmOn:
 ; Regs used in _pwmOn: [wreg+status,2+status,0]
 	line	445
 	
-l2908:	
+l2930:	
 ;main.c: 445: if(chrgPWMFlag)
 	movf	((_chrgPWMFlag)),w
 	btfsc	status,2
-	goto	u951
-	goto	u950
-u951:
-	goto	l996
-u950:
-	goto	l997
+	goto	u981
+	goto	u980
+u981:
+	goto	l998
+u980:
+	goto	l999
 	line	448
 	
-l996:	
+l998:	
 	line	449
 ;main.c: 448: }
 ;main.c: 449: chrgPWMFlag = 1;
@@ -1380,41 +1380,41 @@ l996:
 	incf	(_chrgPWMFlag),f
 	line	450
 	
-l2912:	
+l2934:	
 ;main.c: 450: PWMTH = 0x00;
 	clrf	(24)	;volatile
 	line	451
 	
-l2914:	
+l2936:	
 ;main.c: 451: PWMT4L = 133;
 	movlw	low(085h)
 	movwf	(28)	;volatile
 	line	452
 	
-l2916:	
+l2938:	
 ;main.c: 452: PWMD4L = 100;
 	movlw	low(064h)
 	movwf	(27)	;volatile
 	line	453
 	
-l2918:	
+l2940:	
 ;main.c: 453: PWMCON1 = 0xC0;
 	movlw	low(0C0h)
 	movwf	(22)	;volatile
 	line	454
 	
-l2920:	
+l2942:	
 ;main.c: 454: PWMCON2 = 0x00;
 	clrf	(29)	;volatile
 	line	455
 	
-l2922:	
+l2944:	
 ;main.c: 455: PWMCON0 |= 0x70;
 	movlw	low(070h)
 	iorwf	(21),f	;volatile
 	line	456
 	
-l997:	
+l999:	
 	return
 	opt stack 0
 GLOBAL	__end_of_pwmOn
@@ -1468,17 +1468,17 @@ _pwmOff:
 ; Regs used in _pwmOff: [status,2]
 	line	460
 	
-l2924:	
+l2946:	
 ;main.c: 460: PWMD4L = 0;
 	clrf	(27)	;volatile
 	line	461
 	
-l2926:	
+l2948:	
 ;main.c: 461: PWMCON0 &= 0xEF;
 	bcf	(21)+(4/8),(4)&7	;volatile
 	line	462
 	
-l2928:	
+l2950:	
 ;main.c: 462: PORTA &= 0xEF;
 	bsf	status, 5	;RP0=1, select bank1
 	bcf	(134)^080h+(4/8),(4)&7	;volatile
@@ -1488,7 +1488,7 @@ l2928:
 	clrf	(_chrgPWMFlag)
 	line	464
 	
-l1000:	
+l1002:	
 	return
 	opt stack 0
 GLOBAL	__end_of_pwmOff
@@ -1541,7 +1541,7 @@ _checkJiecuAD:
 ; Regs used in _checkJiecuAD: [wreg+status,2+status,0+pclath+cstack]
 	line	431
 	
-l2902:	
+l2924:	
 ;main.c: 431: test_adc = ADC_Sample(15, 5);
 	movlw	low(05h)
 	movwf	(ADC_Sample@adldo)
@@ -1550,19 +1550,19 @@ l2902:
 	movwf	(_test_adc)	;volatile
 	line	432
 	
-l2904:	
+l2926:	
 ;main.c: 432: if (0xA5 == test_adc)
 		movlw	165
 	xorwf	((_test_adc)),w	;volatile
 	btfss	status,2
-	goto	u941
-	goto	u940
-u941:
-	goto	l993
-u940:
+	goto	u971
+	goto	u970
+u971:
+	goto	l995
+u970:
 	line	434
 	
-l2906:	
+l2928:	
 ;main.c: 433: {
 ;main.c: 434: hotData = adresult;
 	movf	(_adresult+1),w	;volatile
@@ -1571,7 +1571,7 @@ l2906:
 	movwf	(_hotData)
 	line	438
 	
-l993:	
+l995:	
 	return
 	opt stack 0
 GLOBAL	__end_of_checkJiecuAD
@@ -1581,7 +1581,7 @@ GLOBAL	__end_of_checkJiecuAD
 
 ;; *************** function ___wmul *****************
 ;; Defined at:
-;;		line 15 in file "C:\mcuproject\scm\SCMCU_IDE_V2.00.16_Beta5\SCMCU_IDE_V2.00.16_Beta5\data\sources\common\Umul16.c"
+;;		line 15 in file "C:\mcuproject\scm\SCMCU_IDE_V2.00.18_Beta3\data\sources\common\Umul16.c"
 ;; Parameters:    Size  Location     Type
 ;;  multiplier      2    2[COMMON] unsigned int 
 ;;  multiplicand    2    4[COMMON] unsigned int 
@@ -1610,12 +1610,12 @@ GLOBAL	__end_of_checkJiecuAD
 ;; This function uses a non-reentrant model
 ;;
 psect	text5,local,class=CODE,delta=2,merge=1,group=1
-	file	"C:\mcuproject\scm\SCMCU_IDE_V2.00.16_Beta5\SCMCU_IDE_V2.00.16_Beta5\data\sources\common\Umul16.c"
+	file	"C:\mcuproject\scm\SCMCU_IDE_V2.00.18_Beta3\data\sources\common\Umul16.c"
 	line	15
 global __ptext5
 __ptext5:	;psect for function ___wmul
 psect	text5
-	file	"C:\mcuproject\scm\SCMCU_IDE_V2.00.16_Beta5\SCMCU_IDE_V2.00.16_Beta5\data\sources\common\Umul16.c"
+	file	"C:\mcuproject\scm\SCMCU_IDE_V2.00.18_Beta3\data\sources\common\Umul16.c"
 	line	15
 	global	__size_of___wmul
 	__size_of___wmul	equ	__end_of___wmul-___wmul
@@ -1626,21 +1626,21 @@ ___wmul:
 ; Regs used in ___wmul: [wreg+status,2+status,0]
 	line	43
 	
-l2970:	
+l2992:	
 	clrf	(___wmul@product)
 	clrf	(___wmul@product+1)
 	line	45
 	
-l2972:	
+l2994:	
 	btfss	(___wmul@multiplier),(0)&7
-	goto	u1011
-	goto	u1010
-u1011:
-	goto	l2976
-u1010:
+	goto	u1041
+	goto	u1040
+u1041:
+	goto	l2998
+u1040:
 	line	46
 	
-l2974:	
+l2996:	
 	movf	(___wmul@multiplicand),w
 	addwf	(___wmul@product),f
 	skipnc
@@ -1649,37 +1649,37 @@ l2974:
 	addwf	(___wmul@product+1),f
 	line	47
 	
-l2976:	
+l2998:	
 	clrc
 	rlf	(___wmul@multiplicand),f
 	rlf	(___wmul@multiplicand+1),f
 	line	48
 	
-l2978:	
+l3000:	
 	clrc
 	rrf	(___wmul@multiplier+1),f
 	rrf	(___wmul@multiplier),f
 	line	49
 	
-l2980:	
+l3002:	
 	movf	((___wmul@multiplier)),w
 iorwf	((___wmul@multiplier+1)),w
 	btfss	status,2
-	goto	u1021
-	goto	u1020
-u1021:
-	goto	l2972
-u1020:
+	goto	u1051
+	goto	u1050
+u1051:
+	goto	l2994
+u1050:
 	line	52
 	
-l2982:	
+l3004:	
 	movf	(___wmul@product+1),w
 	movwf	(?___wmul+1)
 	movf	(___wmul@product),w
 	movwf	(?___wmul)
 	line	53
 	
-l1958:	
+l1968:	
 	return
 	opt stack 0
 GLOBAL	__end_of___wmul
@@ -1735,7 +1735,7 @@ _setMode:
 ; Regs used in _setMode: [wreg+status,2+status,0]
 	line	543
 	
-l3276:	
+l3310:	
 ;main.c: 543: if(zqTime < pwmTime)
 	movf	(setMode@pwmTime),w
 	movwf	(??_setMode+0)+0
@@ -1743,19 +1743,19 @@ l3276:
 	movf	1+(??_setMode+0)+0,w
 	subwf	(_zqTime+1),w
 	skipz
-	goto	u1575
+	goto	u1635
 	movf	0+(??_setMode+0)+0,w
 	subwf	(_zqTime),w
-u1575:
+u1635:
 	skipnc
-	goto	u1571
-	goto	u1570
-u1571:
-	goto	l3280
-u1570:
+	goto	u1631
+	goto	u1630
+u1631:
+	goto	l3314
+u1630:
 	line	546
 	
-l3278:	
+l3312:	
 ;main.c: 544: {
 ;main.c: 546: RB3 = 0;
 	bcf	(51/8),(51)&7	;volatile
@@ -1764,10 +1764,10 @@ l3278:
 	bcf	(52/8),(52)&7	;volatile
 	line	548
 ;main.c: 548: }
-	goto	l3304
+	goto	l3338
 	line	549
 	
-l3280:	
+l3314:	
 ;main.c: 549: else if(zqTime == pwmTime)
 	movf	(setMode@pwmTime),w
 	movwf	(??_setMode+0)+0
@@ -1775,20 +1775,20 @@ l3280:
 	movf	(_zqTime+1),w
 	xorwf	1+(??_setMode+0)+0,w
 	skipz
-	goto	u1585
+	goto	u1645
 	movf	(_zqTime),w
 	xorwf	0+(??_setMode+0)+0,w
-u1585:
+u1645:
 
 	skipz
-	goto	u1581
-	goto	u1580
-u1581:
-	goto	l3284
-u1580:
+	goto	u1641
+	goto	u1640
+u1641:
+	goto	l3318
+u1640:
 	line	552
 	
-l3282:	
+l3316:	
 ;main.c: 550: {
 ;main.c: 552: RB3 = 1;
 	bsf	(51/8),(51)&7	;volatile
@@ -1797,10 +1797,10 @@ l3282:
 	bcf	(52/8),(52)&7	;volatile
 	line	554
 ;main.c: 554: }
-	goto	l3304
+	goto	l3338
 	line	555
 	
-l3284:	
+l3318:	
 ;main.c: 555: else if(zqTime == (pwmTime+1))
 	movf	(setMode@pwmTime),w
 	addlw	low(01h)
@@ -1812,20 +1812,20 @@ l3284:
 	movf	(_zqTime+1),w
 	xorwf	1+(??_setMode+0)+0,w
 	skipz
-	goto	u1595
+	goto	u1655
 	movf	(_zqTime),w
 	xorwf	0+(??_setMode+0)+0,w
-u1595:
+u1655:
 
 	skipz
-	goto	u1591
-	goto	u1590
-u1591:
-	goto	l3288
-u1590:
+	goto	u1651
+	goto	u1650
+u1651:
+	goto	l3322
+u1650:
 	line	557
 	
-l3286:	
+l3320:	
 ;main.c: 556: {
 ;main.c: 557: RB3 = 0;
 	bcf	(51/8),(51)&7	;volatile
@@ -1834,28 +1834,28 @@ l3286:
 	bsf	(52/8),(52)&7	;volatile
 	line	559
 ;main.c: 559: }
-	goto	l3304
+	goto	l3338
 	line	560
 	
-l3288:	
+l3322:	
 ;main.c: 560: else if(zqTime < halfTime)
 	movf	(setMode@halfTime+1),w
 	subwf	(_zqTime+1),w
 	skipz
-	goto	u1605
+	goto	u1665
 	movf	(setMode@halfTime),w
 	subwf	(_zqTime),w
-u1605:
+u1665:
 	skipnc
-	goto	u1601
-	goto	u1600
-u1601:
-	goto	l3292
-u1600:
-	goto	l3278
+	goto	u1661
+	goto	u1660
+u1661:
+	goto	l3326
+u1660:
+	goto	l3312
 	line	565
 	
-l3292:	
+l3326:	
 ;main.c: 565: else if(zqTime < halfTime+pwmTime)
 	movf	(setMode@pwmTime),w
 	addwf	(setMode@halfTime),w
@@ -1867,20 +1867,20 @@ l3292:
 	movf	1+(??_setMode+0)+0,w
 	subwf	(_zqTime+1),w
 	skipz
-	goto	u1615
+	goto	u1675
 	movf	0+(??_setMode+0)+0,w
 	subwf	(_zqTime),w
-u1615:
+u1675:
 	skipnc
-	goto	u1611
-	goto	u1610
-u1611:
-	goto	l3296
-u1610:
-	goto	l3278
+	goto	u1671
+	goto	u1670
+u1671:
+	goto	l3330
+u1670:
+	goto	l3312
 	line	571
 	
-l3296:	
+l3330:	
 ;main.c: 571: else if(zqTime == (halfTime + pwmTime))
 	movf	(setMode@pwmTime),w
 	addwf	(setMode@halfTime),w
@@ -1892,21 +1892,21 @@ l3296:
 	movf	(_zqTime+1),w
 	xorwf	1+(??_setMode+0)+0,w
 	skipz
-	goto	u1625
+	goto	u1685
 	movf	(_zqTime),w
 	xorwf	0+(??_setMode+0)+0,w
-u1625:
+u1685:
 
 	skipz
-	goto	u1621
-	goto	u1620
-u1621:
-	goto	l3300
-u1620:
-	goto	l3286
+	goto	u1681
+	goto	u1680
+u1681:
+	goto	l3334
+u1680:
+	goto	l3320
 	line	577
 	
-l3300:	
+l3334:	
 ;main.c: 577: else if(zqTime == (halfTime + (pwmTime + 1)))
 	movf	(setMode@pwmTime),w
 	addwf	(setMode@halfTime),w
@@ -1926,21 +1926,21 @@ l3300:
 	movf	(_zqTime+1),w
 	xorwf	1+(??_setMode+2)+0,w
 	skipz
-	goto	u1635
+	goto	u1695
 	movf	(_zqTime),w
 	xorwf	0+(??_setMode+2)+0,w
-u1635:
+u1695:
 
 	skipz
-	goto	u1631
-	goto	u1630
-u1631:
-	goto	l3278
-u1630:
-	goto	l3282
+	goto	u1691
+	goto	u1690
+u1691:
+	goto	l3312
+u1690:
+	goto	l3316
 	line	588
 	
-l3304:	
+l3338:	
 ;main.c: 586: }
 ;main.c: 588: if(++zqTime >= zqMaxTime)
 	incf	(_zqTime),f
@@ -1949,25 +1949,25 @@ l3304:
 	movf	(setMode@zqMaxTime+1),w
 	subwf	((_zqTime+1)),w
 	skipz
-	goto	u1645
+	goto	u1705
 	movf	(setMode@zqMaxTime),w
 	subwf	((_zqTime)),w
-u1645:
+u1705:
 	skipc
-	goto	u1641
-	goto	u1640
-u1641:
-	goto	l1039
-u1640:
+	goto	u1701
+	goto	u1700
+u1701:
+	goto	l1041
+u1700:
 	line	590
 	
-l3306:	
+l3340:	
 ;main.c: 591: xdTime++;
 	clrf	(_zqTime)
 	clrf	(_zqTime+1)
 	line	593
 	
-l1039:	
+l1041:	
 	return
 	opt stack 0
 GLOBAL	__end_of_setMode
@@ -2018,148 +2018,241 @@ _ledCtr:
 ;incstack = 0
 	opt	stack 6
 ; Regs used in _ledCtr: [wreg+status,2+status,0]
-	line	597
+	line	598
 	
-l3126:	
-;main.c: 597: if(ledStep >= 3)
-	movlw	low(03h)
-	subwf	(_ledStep),w
-	skipc
-	goto	u1251
-	goto	u1250
-u1251:
-	goto	l1042
-u1250:
-	line	599
-	
-l3128:	
-;main.c: 598: {
-;main.c: 599: RC1 = 0;
-	bsf	status, 6	;RP1=1, select bank2
-	bcf	(2097/8)^0100h,(2097)&7	;volatile
-	line	600
-;main.c: 600: }
-	goto	l3130
-	line	601
-	
-l1042:	
-	line	603
-;main.c: 601: else
-;main.c: 602: {
-;main.c: 603: RC1 = 1;
-	bsf	status, 6	;RP1=1, select bank2
-	bsf	(2097/8)^0100h,(2097)&7	;volatile
-	line	605
-	
-l3130:	
-;main.c: 604: }
-;main.c: 605: if(ledStep >= 2)
-	movlw	low(02h)
-	subwf	(_ledStep),w
-	skipc
-	goto	u1261
-	goto	u1260
-u1261:
-	goto	l1044
-u1260:
-	line	607
-	
-l3132:	
-;main.c: 606: {
-;main.c: 607: RA0 = 0;
-	bsf	status, 5	;RP0=1, select bank1
-	bcf	status, 6	;RP1=0, select bank1
-	bcf	(1072/8)^080h,(1072)&7	;volatile
-	line	608
-;main.c: 608: }
-	goto	l3134
-	line	609
-	
-l1044:	
-	line	611
-;main.c: 609: else
-;main.c: 610: {
-;main.c: 611: RA0 = 1;
-	bsf	status, 5	;RP0=1, select bank1
-	bcf	status, 6	;RP1=0, select bank1
-	bsf	(1072/8)^080h,(1072)&7	;volatile
-	line	613
-	
-l3134:	
-;main.c: 612: }
-;main.c: 613: if(ledStep >= 1)
-	movf	((_ledStep)),w
-	btfsc	status,2
-	goto	u1271
-	goto	u1270
-u1271:
-	goto	l1046
-u1270:
-	line	615
-	
-l3136:	
-;main.c: 614: {
-;main.c: 615: RA1 = 0;
-	bcf	(1073/8)^080h,(1073)&7	;volatile
-	line	616
-;main.c: 616: }
-	goto	l3138
-	line	617
-	
-l1046:	
-	line	619
-;main.c: 617: else
-;main.c: 618: {
-;main.c: 619: RA1 = 1;
-	bsf	(1073/8)^080h,(1073)&7	;volatile
-	line	622
-	
-l3138:	
-;main.c: 620: }
-;main.c: 622: if(dlStep > 0)
+l3148:	
+;main.c: 598: if(dlStep > 0)
 	movf	((_dlStep)),w
 	btfsc	status,2
 	goto	u1281
 	goto	u1280
 u1281:
-	goto	l1048
+	goto	l3164
 u1280:
-	line	624
+	line	600
 	
-l3140:	
-;main.c: 623: {
-;main.c: 624: RB6 = 0;
-	bcf	status, 5	;RP0=0, select bank0
+l3150:	
+;main.c: 599: {
+;main.c: 600: RB6 = 0;
 	bcf	(54/8),(54)&7	;volatile
-	line	625
-;main.c: 625: RA2 = 0;
+	line	601
+;main.c: 601: RA2 = 0;
 	bsf	status, 5	;RP0=1, select bank1
 	bcf	(1074/8)^080h,(1074)&7	;volatile
-	line	626
-;main.c: 626: RA7 = 0;
+	line	602
+;main.c: 602: RA7 = 0;
 	bcf	(1079/8)^080h,(1079)&7	;volatile
-	line	627
-;main.c: 627: }
-	goto	l1050
-	line	628
+	line	603
 	
-l1048:	
+l3152:	
+;main.c: 603: if(ledStep == 3)
+		movlw	3
+	xorwf	((_ledStep)),w
+	btfss	status,2
+	goto	u1291
+	goto	u1290
+u1291:
+	goto	l1045
+u1290:
+	line	605
+	
+l3154:	
+;main.c: 604: {
+;main.c: 605: RC1 = 0;
+	bcf	status, 5	;RP0=0, select bank2
+	bsf	status, 6	;RP1=1, select bank2
+	bcf	(2097/8)^0100h,(2097)&7	;volatile
+	line	606
+;main.c: 606: }
+	goto	l3156
+	line	607
+	
+l1045:	
+	line	609
+;main.c: 607: else
+;main.c: 608: {
+;main.c: 609: RC1 = 1;
+	bcf	status, 5	;RP0=0, select bank2
+	bsf	status, 6	;RP1=1, select bank2
+	bsf	(2097/8)^0100h,(2097)&7	;volatile
+	line	611
+	
+l3156:	
+;main.c: 610: }
+;main.c: 611: if(ledStep == 2)
+		movlw	2
+	xorwf	((_ledStep)),w
+	btfss	status,2
+	goto	u1301
+	goto	u1300
+u1301:
+	goto	l1047
+u1300:
+	line	613
+	
+l3158:	
+;main.c: 612: {
+;main.c: 613: RA0 = 0;
+	bsf	status, 5	;RP0=1, select bank1
+	bcf	status, 6	;RP1=0, select bank1
+	bcf	(1072/8)^080h,(1072)&7	;volatile
+	line	614
+;main.c: 614: }
+	goto	l3160
+	line	615
+	
+l1047:	
+	line	617
+;main.c: 615: else
+;main.c: 616: {
+;main.c: 617: RA0 = 1;
+	bsf	status, 5	;RP0=1, select bank1
+	bcf	status, 6	;RP1=0, select bank1
+	bsf	(1072/8)^080h,(1072)&7	;volatile
+	line	619
+	
+l3160:	
+;main.c: 618: }
+;main.c: 619: if(ledStep == 1)
+		decf	((_ledStep)),w
+	btfss	status,2
+	goto	u1311
+	goto	u1310
+u1311:
+	goto	l1049
+u1310:
+	line	621
+	
+l3162:	
+;main.c: 620: {
+;main.c: 621: RA1 = 0;
+	bcf	(1073/8)^080h,(1073)&7	;volatile
+	line	622
+;main.c: 622: }
+	goto	l1058
+	line	623
+	
+l1049:	
+	line	625
+;main.c: 623: else
+;main.c: 624: {
+;main.c: 625: RA1 = 1;
+	bsf	(1073/8)^080h,(1073)&7	;volatile
+	goto	l1058
 	line	630
+	
+l3164:	
 ;main.c: 628: else
 ;main.c: 629: {
-;main.c: 630: RB6 = 1;
-	bcf	status, 5	;RP0=0, select bank0
-	bsf	(54/8),(54)&7	;volatile
-	line	631
-;main.c: 631: RA2 = 1;
-	bsf	status, 5	;RP0=1, select bank1
-	bsf	(1074/8)^080h,(1074)&7	;volatile
+;main.c: 630: if(ledStep >= 3)
+	movlw	low(03h)
+	subwf	(_ledStep),w
+	skipc
+	goto	u1321
+	goto	u1320
+u1321:
+	goto	l1052
+u1320:
 	line	632
-;main.c: 632: RA7 = 1;
-	bsf	(1079/8)^080h,(1079)&7	;volatile
+	
+l3166:	
+;main.c: 631: {
+;main.c: 632: RC1 = 0;
+	bsf	status, 6	;RP1=1, select bank2
+	bcf	(2097/8)^0100h,(2097)&7	;volatile
+	line	633
+;main.c: 633: }
+	goto	l3168
 	line	634
 	
-l1050:	
+l1052:	
+	line	636
+;main.c: 634: else
+;main.c: 635: {
+;main.c: 636: RC1 = 1;
+	bsf	status, 6	;RP1=1, select bank2
+	bsf	(2097/8)^0100h,(2097)&7	;volatile
+	line	638
+	
+l3168:	
+;main.c: 637: }
+;main.c: 638: if(ledStep >= 2)
+	movlw	low(02h)
+	subwf	(_ledStep),w
+	skipc
+	goto	u1331
+	goto	u1330
+u1331:
+	goto	l1054
+u1330:
+	line	640
+	
+l3170:	
+;main.c: 639: {
+;main.c: 640: RA0 = 0;
+	bsf	status, 5	;RP0=1, select bank1
+	bcf	status, 6	;RP1=0, select bank1
+	bcf	(1072/8)^080h,(1072)&7	;volatile
+	line	641
+;main.c: 641: }
+	goto	l3172
+	line	642
+	
+l1054:	
+	line	644
+;main.c: 642: else
+;main.c: 643: {
+;main.c: 644: RA0 = 1;
+	bsf	status, 5	;RP0=1, select bank1
+	bcf	status, 6	;RP1=0, select bank1
+	bsf	(1072/8)^080h,(1072)&7	;volatile
+	line	646
+	
+l3172:	
+;main.c: 645: }
+;main.c: 646: if(ledStep >= 1)
+	movf	((_ledStep)),w
+	btfsc	status,2
+	goto	u1341
+	goto	u1340
+u1341:
+	goto	l1056
+u1340:
+	line	648
+	
+l3174:	
+;main.c: 647: {
+;main.c: 648: RA1 = 0;
+	bcf	(1073/8)^080h,(1073)&7	;volatile
+	line	649
+;main.c: 649: }
+	goto	l1057
+	line	650
+	
+l1056:	
+	line	652
+;main.c: 650: else
+;main.c: 651: {
+;main.c: 652: RA1 = 1;
+	bsf	(1073/8)^080h,(1073)&7	;volatile
+	line	653
+	
+l1057:	
+	line	655
+;main.c: 653: }
+;main.c: 655: RB6 = 1;
+	bcf	status, 5	;RP0=0, select bank0
+	bsf	(54/8),(54)&7	;volatile
+	line	656
+;main.c: 656: RA2 = 1;
+	bsf	status, 5	;RP0=1, select bank1
+	bsf	(1074/8)^080h,(1074)&7	;volatile
+	line	657
+;main.c: 657: RA7 = 1;
+	bsf	(1079/8)^080h,(1079)&7	;volatile
+	line	659
+	
+l1058:	
 	return
 	opt stack 0
 GLOBAL	__end_of_ledCtr
@@ -2169,7 +2262,7 @@ GLOBAL	__end_of_ledCtr
 
 ;; *************** function _keyCtr *****************
 ;; Defined at:
-;;		line 768 in file "C:\mcuproject\scm\zdt\D385_SC8F073AD720NPR_\D385_SC8F073AD720NPR_\main.c"
+;;		line 793 in file "C:\mcuproject\scm\zdt\D385_SC8F073AD720NPR_\D385_SC8F073AD720NPR_\main.c"
 ;; Parameters:    Size  Location     Type
 ;;		None
 ;; Auto vars:     Size  Location     Type
@@ -2197,12 +2290,12 @@ GLOBAL	__end_of_ledCtr
 ;; This function uses a non-reentrant model
 ;;
 psect	text8,local,class=CODE,delta=2,merge=1,group=0
-	line	768
+	line	793
 global __ptext8
 __ptext8:	;psect for function _keyCtr
 psect	text8
 	file	"C:\mcuproject\scm\zdt\D385_SC8F073AD720NPR_\D385_SC8F073AD720NPR_\main.c"
-	line	768
+	line	793
 	global	__size_of_keyCtr
 	__size_of_keyCtr	equ	__end_of_keyCtr-_keyCtr
 	
@@ -2210,108 +2303,108 @@ _keyCtr:
 ;incstack = 0
 	opt	stack 5
 ; Regs used in _keyCtr: [wreg+status,2+status,0+pclath+cstack]
-	line	770
+	line	795
 	
-l3176:	
-;main.c: 770: char kclick = keyRead(0x20 & (~PORTA));
+l3210:	
+;main.c: 795: char kclick = keyRead(0x20 & (~PORTA));
 	bsf	status, 5	;RP0=1, select bank1
 	comf	(134)^080h,w	;volatile
 	andlw	020h
 	fcall	_keyRead
 	movwf	(keyCtr@kclick)
-	line	771
+	line	796
 	
-l3178:	
-;main.c: 771: if(kclick == 2)
+l3212:	
+;main.c: 796: if(kclick == 2)
 		movlw	2
 	xorwf	((keyCtr@kclick)),w
 	btfss	status,2
-	goto	u1361
-	goto	u1360
-u1361:
-	goto	l3186
-u1360:
-	line	773
+	goto	u1421
+	goto	u1420
+u1421:
+	goto	l3220
+u1420:
+	line	798
 	
-l3180:	
-;main.c: 772: {
-;main.c: 773: beepTime = 50;
+l3214:	
+;main.c: 797: {
+;main.c: 798: beepTime = 50;
 	movlw	low(032h)
 	movwf	(_beepTime)
-	line	774
+	line	799
 	
-l3182:	
-;main.c: 774: if(dlStep > 0)
+l3216:	
+;main.c: 799: if(dlStep > 0)
 	movf	((_dlStep)),w
 	btfsc	status,2
-	goto	u1371
-	goto	u1370
-u1371:
-	goto	l1091
-u1370:
-	line	776
+	goto	u1431
+	goto	u1430
+u1431:
+	goto	l1099
+u1430:
+	line	801
 	
-l3184:	
-;main.c: 775: {
-;main.c: 776: dlStep = 0;
+l3218:	
+;main.c: 800: {
+;main.c: 801: dlStep = 0;
 	clrf	(_dlStep)
-	line	777
-;main.c: 777: }
-	goto	l1096
-	line	778
+	line	802
+;main.c: 802: }
+	goto	l1104
+	line	803
 	
-l1091:	
-	line	780
-;main.c: 778: else
-;main.c: 779: {
-;main.c: 780: dlStep = 1;
+l1099:	
+	line	805
+;main.c: 803: else
+;main.c: 804: {
+;main.c: 805: dlStep = 1;
 	clrf	(_dlStep)
 	incf	(_dlStep),f
-	goto	l1096
-	line	783
+	goto	l1104
+	line	808
 	
-l3186:	
-;main.c: 783: else if(kclick == 1 && dlStep > 0)
+l3220:	
+;main.c: 808: else if(kclick == 1 && dlStep > 0)
 		decf	((keyCtr@kclick)),w
 	btfss	status,2
-	goto	u1381
-	goto	u1380
-u1381:
-	goto	l1096
-u1380:
+	goto	u1441
+	goto	u1440
+u1441:
+	goto	l1104
+u1440:
 	
-l3188:	
+l3222:	
 	movf	((_dlStep)),w
 	btfsc	status,2
-	goto	u1391
-	goto	u1390
-u1391:
-	goto	l1096
-u1390:
-	line	785
+	goto	u1451
+	goto	u1450
+u1451:
+	goto	l1104
+u1450:
+	line	810
 	
-l3190:	
-;main.c: 784: {
-;main.c: 785: beepTime = 50;
+l3224:	
+;main.c: 809: {
+;main.c: 810: beepTime = 50;
 	movlw	low(032h)
 	movwf	(_beepTime)
-	line	786
+	line	811
 	
-l3192:	
-;main.c: 786: if(++dlStep > 10)
+l3226:	
+;main.c: 811: if(++dlStep > 10)
 	movlw	low(0Bh)
 	incf	(_dlStep),f
 	subwf	((_dlStep)),w
 	skipc
-	goto	u1401
-	goto	u1400
-u1401:
-	goto	l1096
-u1400:
-	goto	l1091
-	line	792
+	goto	u1461
+	goto	u1460
+u1461:
+	goto	l1104
+u1460:
+	goto	l1099
+	line	817
 	
-l1096:	
+l1104:	
 	return
 	opt stack 0
 GLOBAL	__end_of_keyCtr
@@ -2321,7 +2414,7 @@ GLOBAL	__end_of_keyCtr
 
 ;; *************** function _keyRead *****************
 ;; Defined at:
-;;		line 689 in file "C:\mcuproject\scm\zdt\D385_SC8F073AD720NPR_\D385_SC8F073AD720NPR_\main.c"
+;;		line 714 in file "C:\mcuproject\scm\zdt\D385_SC8F073AD720NPR_\D385_SC8F073AD720NPR_\main.c"
 ;; Parameters:    Size  Location     Type
 ;;  keyStatus       1    wreg     unsigned char 
 ;; Auto vars:     Size  Location     Type
@@ -2349,12 +2442,12 @@ GLOBAL	__end_of_keyCtr
 ;; This function uses a non-reentrant model
 ;;
 psect	text9,local,class=CODE,delta=2,merge=1,group=0
-	line	689
+	line	714
 global __ptext9
 __ptext9:	;psect for function _keyRead
 psect	text9
 	file	"C:\mcuproject\scm\zdt\D385_SC8F073AD720NPR_\D385_SC8F073AD720NPR_\main.c"
-	line	689
+	line	714
 	global	__size_of_keyRead
 	__size_of_keyRead	equ	__end_of_keyRead-_keyRead
 	
@@ -2364,123 +2457,123 @@ _keyRead:
 ; Regs used in _keyRead: [wreg+status,2+status,0]
 ;keyRead@keyStatus stored from wreg
 	movwf	(keyRead@keyStatus)
-	line	691
+	line	716
 	
-l2930:	
-;main.c: 691: if(keyStatus)
+l2952:	
+;main.c: 716: if(keyStatus)
 	movf	((keyRead@keyStatus)),w
 	btfsc	status,2
-	goto	u961
-	goto	u960
-u961:
-	goto	l2946
-u960:
-	line	693
-	
-l2932:	
-;main.c: 692: {
-;main.c: 693: keyCount++;
-	bcf	status, 5	;RP0=0, select bank0
-	incf	(_keyCount),f
-	line	694
-	
-l2934:	
-;main.c: 694: if(keyCount >= 120)
-	movlw	low(078h)
-	subwf	(_keyCount),w
-	skipc
-	goto	u971
-	goto	u970
-u971:
-	goto	l2950
-u970:
-	line	696
-	
-l2936:	
-;main.c: 695: {
-;main.c: 696: keyCount = 120;
-	movlw	low(078h)
-	movwf	(_keyCount)
-	line	697
-	
-l2938:	
-;main.c: 697: if(longPressFlag == 0)
-	movf	((_longPressFlag)),w
-	btfss	status,2
-	goto	u981
-	goto	u980
-u981:
-	goto	l2950
-u980:
-	line	699
-	
-l2940:	
-;main.c: 698: {
-;main.c: 699: longPressFlag = 1;
-	clrf	(_longPressFlag)
-	incf	(_longPressFlag),f
-	line	700
-	
-l2942:	
-;main.c: 700: return 2;
-	movlw	low(02h)
-	goto	l1069
-	line	706
-	
-l2946:	
-;main.c: 704: else
-;main.c: 705: {
-;main.c: 706: if(keyCount >= 120)
-	movlw	low(078h)
-	bcf	status, 5	;RP0=0, select bank0
-	subwf	(_keyCount),w
-	skipc
 	goto	u991
 	goto	u990
 u991:
-	goto	l2956
+	goto	l2968
 u990:
-	line	708
+	line	718
 	
-l2948:	
-;main.c: 707: {
-;main.c: 708: keyCount = 0;
-	clrf	(_keyCount)
-	line	709
-;main.c: 709: longPressFlag = 0;
-	clrf	(_longPressFlag)
-	line	710
-	
-l2950:	
-;main.c: 710: return 0;
-	movlw	low(0)
-	goto	l1069
-	line	712
+l2954:	
+;main.c: 717: {
+;main.c: 718: keyCount++;
+	bcf	status, 5	;RP0=0, select bank0
+	incf	(_keyCount),f
+	line	719
 	
 l2956:	
-;main.c: 712: else if(keyCount >= 5)
-	movlw	low(05h)
+;main.c: 719: if(keyCount >= 120)
+	movlw	low(078h)
 	subwf	(_keyCount),w
 	skipc
 	goto	u1001
 	goto	u1000
 u1001:
-	goto	l2948
+	goto	l2972
 u1000:
-	line	714
-	
-l2958:	
-;main.c: 713: {
-;main.c: 714: keyCount = 0;
-	clrf	(_keyCount)
-	line	715
-	
-l2960:	
-;main.c: 715: return 1;
-	movlw	low(01h)
 	line	721
 	
-l1069:	
+l2958:	
+;main.c: 720: {
+;main.c: 721: keyCount = 120;
+	movlw	low(078h)
+	movwf	(_keyCount)
+	line	722
+	
+l2960:	
+;main.c: 722: if(longPressFlag == 0)
+	movf	((_longPressFlag)),w
+	btfss	status,2
+	goto	u1011
+	goto	u1010
+u1011:
+	goto	l2972
+u1010:
+	line	724
+	
+l2962:	
+;main.c: 723: {
+;main.c: 724: longPressFlag = 1;
+	clrf	(_longPressFlag)
+	incf	(_longPressFlag),f
+	line	725
+	
+l2964:	
+;main.c: 725: return 2;
+	movlw	low(02h)
+	goto	l1077
+	line	731
+	
+l2968:	
+;main.c: 729: else
+;main.c: 730: {
+;main.c: 731: if(keyCount >= 120)
+	movlw	low(078h)
+	bcf	status, 5	;RP0=0, select bank0
+	subwf	(_keyCount),w
+	skipc
+	goto	u1021
+	goto	u1020
+u1021:
+	goto	l2978
+u1020:
+	line	733
+	
+l2970:	
+;main.c: 732: {
+;main.c: 733: keyCount = 0;
+	clrf	(_keyCount)
+	line	734
+;main.c: 734: longPressFlag = 0;
+	clrf	(_longPressFlag)
+	line	735
+	
+l2972:	
+;main.c: 735: return 0;
+	movlw	low(0)
+	goto	l1077
+	line	737
+	
+l2978:	
+;main.c: 737: else if(keyCount >= 5)
+	movlw	low(05h)
+	subwf	(_keyCount),w
+	skipc
+	goto	u1031
+	goto	u1030
+u1031:
+	goto	l2970
+u1030:
+	line	739
+	
+l2980:	
+;main.c: 738: {
+;main.c: 739: keyCount = 0;
+	clrf	(_keyCount)
+	line	740
+	
+l2982:	
+;main.c: 740: return 1;
+	movlw	low(01h)
+	line	746
+	
+l1077:	
 	return
 	opt stack 0
 GLOBAL	__end_of_keyRead
@@ -2533,24 +2626,24 @@ _chrgCtr:
 ; Regs used in _chrgCtr: [wreg+status,2+status,0]
 	line	469
 	
-l3044:	
+l3066:	
 ;main.c: 469: if(0x04 & PORTB)
 	btfss	(6),(2)&7	;volatile
-	goto	u1061
-	goto	u1060
-u1061:
-	goto	l3070
-u1060:
+	goto	u1091
+	goto	u1090
+u1091:
+	goto	l3092
+u1090:
 	line	472
 	
-l3046:	
+l3068:	
 ;main.c: 470: {
 ;main.c: 472: chrgFlag = 1;
 	clrf	(_chrgFlag)
 	incf	(_chrgFlag),f
 	line	473
 	
-l3048:	
+l3070:	
 ;main.c: 473: dlStep = 0;
 	clrf	(_dlStep)
 	line	474
@@ -2558,113 +2651,113 @@ l3048:
 	clrf	(_lowBatTime)
 	line	476
 	
-l3050:	
+l3072:	
 ;main.c: 476: if(0x20 & PORTB)
 	btfss	(6),(5)&7	;volatile
-	goto	u1071
-	goto	u1070
-u1071:
-	goto	l3058
-u1070:
+	goto	u1101
+	goto	u1100
+u1101:
+	goto	l3080
+u1100:
 	line	478
 	
-l3052:	
+l3074:	
 ;main.c: 477: {
 ;main.c: 478: if(++chrgWaitTime > 200)
 	movlw	low(0C9h)
 	incf	(_chrgWaitTime),f
 	subwf	((_chrgWaitTime)),w
 	skipc
-	goto	u1081
-	goto	u1080
-u1081:
-	goto	l3060
-u1080:
+	goto	u1111
+	goto	u1110
+u1111:
+	goto	l3082
+u1110:
 	line	480
 	
-l3054:	
+l3076:	
 ;main.c: 479: {
 ;main.c: 480: chrgWaitTime = 0;
 	clrf	(_chrgWaitTime)
 	line	481
 	
-l3056:	
+l3078:	
 ;main.c: 481: chrgFullFlag = 1;
 	clrf	(_chrgFullFlag)
 	incf	(_chrgFullFlag),f
-	goto	l3060
+	goto	l3082
 	line	486
 	
-l3058:	
+l3080:	
 ;main.c: 484: else
 ;main.c: 485: {
 ;main.c: 486: chrgWaitTime = 0;
 	clrf	(_chrgWaitTime)
 	line	488
 	
-l3060:	
+l3082:	
 ;main.c: 487: }
 ;main.c: 488: if(chrgFullFlag)
 	movf	((_chrgFullFlag)),w
 	btfsc	status,2
-	goto	u1091
-	goto	u1090
-u1091:
-	goto	l3064
-u1090:
+	goto	u1121
+	goto	u1120
+u1121:
+	goto	l3086
+u1120:
 	line	490
 	
-l3062:	
+l3084:	
 ;main.c: 489: {
 ;main.c: 490: ledStep = 3;
 	movlw	low(03h)
 	movwf	(_ledStep)
 	line	491
 ;main.c: 491: }
-	goto	l1021
+	goto	l1023
 	line	492
 	
-l3064:	
+l3086:	
 ;main.c: 492: else if(count1s == 0)
 	movf	((_count1s)),w
 	btfss	status,2
-	goto	u1101
-	goto	u1100
-u1101:
-	goto	l1021
-u1100:
+	goto	u1131
+	goto	u1130
+u1131:
+	goto	l1023
+u1130:
 	line	494
 	
-l3066:	
+l3088:	
 ;main.c: 493: {
 ;main.c: 494: if(++ledStep > 3)
 	movlw	low(04h)
 	incf	(_ledStep),f
 	subwf	((_ledStep)),w
 	skipc
-	goto	u1111
-	goto	u1110
-u1111:
-	goto	l1008
-u1110:
+	goto	u1141
+	goto	u1140
+u1141:
+	goto	l1010
+u1140:
 	line	496
 	
-l3068:	
+l3090:	
 ;main.c: 495: {
 ;main.c: 496: ledStep = 1;
 	clrf	(_ledStep)
 	incf	(_ledStep),f
-	goto	l1021
+	goto	l1023
 	line	500
 	
-l1008:	
+l1010:	
 ;main.c: 497: }
 ;main.c: 498: }
 ;main.c: 500: }
-	goto	l1021
+	goto	l1023
 	line	504
 	
-l3070:	
+l3092:	
 ;main.c: 501: else
 ;main.c: 502: {
 ;main.c: 504: chrgWaitTime = 0;
@@ -2677,7 +2770,7 @@ l3070:
 	clrf	(_chrgFlag)
 	line	507
 	
-l3072:	
+l3094:	
 ;main.c: 507: if(tempData > 1638)
 	movlw	06h
 	subwf	(_tempData+1),w
@@ -2685,88 +2778,88 @@ l3072:
 	skipnz
 	subwf	(_tempData),w
 	skipc
-	goto	u1121
-	goto	u1120
-u1121:
-	goto	l3076
-u1120:
+	goto	u1151
+	goto	u1150
+u1151:
+	goto	l3098
+u1150:
 	line	509
 	
-l3074:	
+l3096:	
 ;main.c: 508: {
 ;main.c: 509: if(++lowBatTime > 200)
 	movlw	low(0C9h)
 	incf	(_lowBatTime),f
 	subwf	((_lowBatTime)),w
 	skipc
-	goto	u1131
-	goto	u1130
-u1131:
-	goto	l3080
-u1130:
+	goto	u1161
+	goto	u1160
+u1161:
+	goto	l3102
+u1160:
 	line	511
 	
-l3076:	
+l3098:	
 ;main.c: 512: lowBatFlag = 1;
 	clrf	(_lowBatTime)
 	line	519
 	
-l3080:	
+l3102:	
 ;main.c: 518: }
 ;main.c: 519: if(dlStep >= 7)
 	movlw	low(07h)
 	subwf	(_dlStep),w
 	skipc
-	goto	u1141
-	goto	u1140
-u1141:
+	goto	u1171
+	goto	u1170
+u1171:
+	goto	l3106
+u1170:
 	goto	l3084
-u1140:
-	goto	l3062
 	line	523
 	
-l3084:	
+l3106:	
 ;main.c: 523: else if(dlStep >= 4)
 	movlw	low(04h)
 	subwf	(_dlStep),w
 	skipc
-	goto	u1151
-	goto	u1150
-u1151:
-	goto	l3088
-u1150:
+	goto	u1181
+	goto	u1180
+u1181:
+	goto	l3110
+u1180:
 	line	525
 	
-l3086:	
+l3108:	
 ;main.c: 524: {
 ;main.c: 525: ledStep = 2;
 	movlw	low(02h)
 	movwf	(_ledStep)
 	line	526
 ;main.c: 526: }
-	goto	l1021
+	goto	l1023
 	line	527
 	
-l3088:	
+l3110:	
 ;main.c: 527: else if(dlStep >= 1)
 	movf	((_dlStep)),w
 	btfsc	status,2
-	goto	u1161
-	goto	u1160
-u1161:
-	goto	l3092
-u1160:
-	goto	l3068
+	goto	u1191
+	goto	u1190
+u1191:
+	goto	l3114
+u1190:
+	goto	l3090
 	line	533
 	
-l3092:	
+l3114:	
 ;main.c: 531: else
 ;main.c: 532: {
 ;main.c: 533: ledStep = 0;
 	clrf	(_ledStep)
 	line	537
 	
-l1021:	
+l1023:	
 	return
 	opt stack 0
 GLOBAL	__end_of_chrgCtr
@@ -2819,7 +2912,7 @@ _checkBatAD:
 ; Regs used in _checkBatAD: [wreg+status,2+status,0+pclath+cstack]
 	line	419
 	
-l3038:	
+l3060:	
 ;main.c: 419: test_adc = ADC_Sample(31, 0);
 	clrf	(ADC_Sample@adldo)
 	movlw	low(01Fh)
@@ -2827,19 +2920,19 @@ l3038:
 	movwf	(_test_adc)	;volatile
 	line	420
 	
-l3040:	
+l3062:	
 ;main.c: 420: if (0xA5 == test_adc)
 		movlw	165
 	xorwf	((_test_adc)),w	;volatile
 	btfss	status,2
-	goto	u1051
-	goto	u1050
-u1051:
-	goto	l989
-u1050:
+	goto	u1081
+	goto	u1080
+u1081:
+	goto	l991
+u1080:
 	line	422
 	
-l3042:	
+l3064:	
 ;main.c: 421: {
 ;main.c: 422: tempData = adresult;
 	movf	(_adresult+1),w	;volatile
@@ -2848,7 +2941,7 @@ l3042:
 	movwf	(_tempData)
 	line	427
 	
-l989:	
+l991:	
 	return
 	opt stack 0
 GLOBAL	__end_of_checkBatAD
@@ -2912,7 +3005,7 @@ _ADC_Sample:
 	movwf	(ADC_Sample@adch)
 	line	325
 	
-l2804:	
+l2826:	
 ;main.c: 325: volatile unsigned long adsum = 0;
 	clrf	(ADC_Sample@adsum)	;volatile
 	clrf	(ADC_Sample@adsum+1)	;volatile
@@ -2920,7 +3013,7 @@ l2804:
 	clrf	(ADC_Sample@adsum+3)	;volatile
 	line	326
 	
-l2806:	
+l2828:	
 ;main.c: 326: volatile unsigned int admin = 0, admax = 0;
 	clrf	(ADC_Sample@admin)	;volatile
 	clrf	(ADC_Sample@admin+1)	;volatile
@@ -2932,26 +3025,26 @@ l2806:
 	clrf	(ADC_Sample@ad_temp+1)	;volatile
 	line	329
 	
-l2808:	
+l2830:	
 ;main.c: 329: if ((!LDO_EN) && (adldo & 0x04) )
 	bsf	status, 5	;RP0=1, select bank1
 	btfsc	(1202/8)^080h,(1202)&7	;volatile
-	goto	u791
-	goto	u790
-u791:
-	goto	l2814
-u790:
+	goto	u821
+	goto	u820
+u821:
+	goto	l2836
+u820:
 	
-l2810:	
+l2832:	
 	btfss	(ADC_Sample@adldo),(2)&7
-	goto	u801
-	goto	u800
-u801:
-	goto	l2814
-u800:
+	goto	u831
+	goto	u830
+u831:
+	goto	l2836
+u830:
 	line	332
 	
-l2812:	
+l2834:	
 ;main.c: 330: {
 ;main.c: 332: ADCON1 = adldo;
 	movf	(ADC_Sample@adldo),w
@@ -2962,70 +3055,70 @@ l2812:
 opt asmopt_off
 	movlw	66
 movwf	((??_ADC_Sample+0)+0),f
-	u1837:
+	u1897:
 decfsz	(??_ADC_Sample+0)+0,f
-	goto	u1837
+	goto	u1897
 	nop
 opt asmopt_pop
 
 	line	334
 ;main.c: 334: }
-	goto	l2816
+	goto	l2838
 	line	336
 	
-l2814:	
+l2836:	
 ;main.c: 335: else
 ;main.c: 336: ADCON1 = adldo;
 	movf	(ADC_Sample@adldo),w
 	movwf	(150)^080h	;volatile
 	line	338
 	
-l2816:	
+l2838:	
 ;main.c: 338: if(adch & 0x10)
 	bcf	status, 5	;RP0=0, select bank0
 	bcf	status, 6	;RP1=0, select bank0
 	btfss	(ADC_Sample@adch),(4)&7
-	goto	u811
-	goto	u810
-u811:
-	goto	l2822
-u810:
+	goto	u841
+	goto	u840
+u841:
+	goto	l2844
+u840:
 	line	340
 	
-l2818:	
+l2840:	
 ;main.c: 339: {
 ;main.c: 340: CHS4 = 1;
 	bsf	status, 5	;RP0=1, select bank1
 	bsf	(1206/8)^080h,(1206)&7	;volatile
 	line	341
 	
-l2820:	
+l2842:	
 ;main.c: 341: adch &= 0x0f;
 	movlw	low(0Fh)
 	bcf	status, 5	;RP0=0, select bank0
 	andwf	(ADC_Sample@adch),f
 	line	343
 	
-l2822:	
+l2844:	
 	line	344
 	
-l2824:	
+l2846:	
 ;main.c: 344: for (i = 0; i < 10; i++)
 	clrf	(ADC_Sample@i)
 	line	346
 	
-l2830:	
+l2852:	
 ;main.c: 345: {
 ;main.c: 346: ADCON0 = (unsigned char)(0X41 | (adch << 2));
 	movf	(ADC_Sample@adch),w
 	movwf	(??_ADC_Sample+0)+0
 	movlw	(02h)-1
-u825:
+u855:
 	clrc
 	rlf	(??_ADC_Sample+0)+0,f
 	addlw	-1
 	skipz
-	goto	u825
+	goto	u855
 	clrc
 	rlf	(??_ADC_Sample+0)+0,w
 	iorlw	041h
@@ -3046,22 +3139,22 @@ nop ;#
 psect	text12
 	line	351
 	
-l2832:	
+l2854:	
 ;main.c: 351: GODONE = 1;
 	bsf	status, 5	;RP0=1, select bank1
 	bcf	status, 6	;RP1=0, select bank1
 	bsf	(1193/8)^080h,(1193)&7	;volatile
 	line	353
 	
-l2834:	
+l2856:	
 ;main.c: 353: unsigned char j = 0;
 	bcf	status, 5	;RP0=0, select bank0
 	clrf	(ADC_Sample@j)
 	line	354
 ;main.c: 354: while (GODONE)
-	goto	l968
+	goto	l970
 	
-l969:	
+l971:	
 	line	356
 ;main.c: 355: {
 ;main.c: 356: _delay((unsigned long)((2)*(8000000/4000000.0)));
@@ -3076,31 +3169,31 @@ l969:
 	bcf	status, 5	;RP0=0, select bank0
 	bcf	status, 6	;RP1=0, select bank0
 	decfsz	(ADC_Sample@j),f
-	goto	u831
-	goto	u830
-u831:
-	goto	l968
-u830:
+	goto	u861
+	goto	u860
+u861:
+	goto	l970
+u860:
 	line	359
 	
-l2836:	
+l2858:	
 ;main.c: 359: return 0;
 	movlw	low(0)
-	goto	l971
+	goto	l973
 	line	360
 	
-l968:	
+l970:	
 	line	354
 	bsf	status, 5	;RP0=1, select bank1
 	btfsc	(1193/8)^080h,(1193)&7	;volatile
-	goto	u841
-	goto	u840
-u841:
-	goto	l969
-u840:
+	goto	u871
+	goto	u870
+u871:
+	goto	l971
+u870:
 	line	362
 	
-l2840:	
+l2862:	
 ;main.c: 360: }
 ;main.c: 362: ad_temp = (unsigned int)((ADRESH << 4) + (ADRESL >> 4));
 	movf	(153)^080h,w	;volatile
@@ -3117,7 +3210,7 @@ l2840:
 	movlw	0f0h
 	andwf	(ADC_Sample@ad_temp),f	;volatile
 	
-l2842:	
+l2864:	
 	bsf	status, 5	;RP0=1, select bank1
 	swapf	(152)^080h,w	;volatile
 	andlw	(0ffh shr 4) & 0ffh
@@ -3127,19 +3220,19 @@ l2842:
 	incf	(ADC_Sample@ad_temp+1),f	;volatile
 	line	364
 	
-l2844:	
+l2866:	
 ;main.c: 364: if (0 == admax)
 	movf	((ADC_Sample@admax)),w	;volatile
 iorwf	((ADC_Sample@admax+1)),w	;volatile
 	btfss	status,2
-	goto	u851
-	goto	u850
-u851:
-	goto	l2848
-u850:
+	goto	u881
+	goto	u880
+u881:
+	goto	l2870
+u880:
 	line	366
 	
-l2846:	
+l2868:	
 ;main.c: 365: {
 ;main.c: 366: admax = ad_temp;
 	movf	(ADC_Sample@ad_temp+1),w	;volatile
@@ -3154,53 +3247,53 @@ l2846:
 	movwf	(ADC_Sample@admin)	;volatile
 	line	368
 ;main.c: 368: }
-	goto	l974
+	goto	l976
 	line	369
 	
-l2848:	
+l2870:	
 ;main.c: 369: else if (ad_temp > admax)
 	movf	(ADC_Sample@ad_temp+1),w	;volatile
 	subwf	(ADC_Sample@admax+1),w	;volatile
 	skipz
-	goto	u865
+	goto	u895
 	movf	(ADC_Sample@ad_temp),w	;volatile
 	subwf	(ADC_Sample@admax),w	;volatile
-u865:
+u895:
 	skipnc
-	goto	u861
-	goto	u860
-u861:
-	goto	l2852
-u860:
+	goto	u891
+	goto	u890
+u891:
+	goto	l2874
+u890:
 	line	370
 	
-l2850:	
+l2872:	
 ;main.c: 370: admax = ad_temp;
 	movf	(ADC_Sample@ad_temp+1),w	;volatile
 	movwf	(ADC_Sample@admax+1)	;volatile
 	movf	(ADC_Sample@ad_temp),w	;volatile
 	movwf	(ADC_Sample@admax)	;volatile
-	goto	l974
+	goto	l976
 	line	371
 	
-l2852:	
+l2874:	
 ;main.c: 371: else if (ad_temp < admin)
 	movf	(ADC_Sample@admin+1),w	;volatile
 	subwf	(ADC_Sample@ad_temp+1),w	;volatile
 	skipz
-	goto	u875
+	goto	u905
 	movf	(ADC_Sample@admin),w	;volatile
 	subwf	(ADC_Sample@ad_temp),w	;volatile
-u875:
+u905:
 	skipnc
-	goto	u871
-	goto	u870
-u871:
-	goto	l974
-u870:
+	goto	u901
+	goto	u900
+u901:
+	goto	l976
+u900:
 	line	372
 	
-l2854:	
+l2876:	
 ;main.c: 372: admin = ad_temp;
 	movf	(ADC_Sample@ad_temp+1),w	;volatile
 	movwf	(ADC_Sample@admin+1)	;volatile
@@ -3208,7 +3301,7 @@ l2854:
 	movwf	(ADC_Sample@admin)	;volatile
 	line	374
 	
-l974:	
+l976:	
 ;main.c: 374: adsum += ad_temp;
 	movf	(ADC_Sample@ad_temp),w	;volatile
 	movwf	((??_ADC_Sample+0)+0)
@@ -3223,43 +3316,43 @@ l974:
 	skipnc
 	addlw	1
 	skipnz
-	goto	u881
+	goto	u911
 	addwf	(ADC_Sample@adsum+1),f	;volatile
-u881:
+u911:
 	movf	2+(??_ADC_Sample+0)+0,w
 	clrz
 	skipnc
 	addlw	1
 	skipnz
-	goto	u882
+	goto	u912
 	addwf	(ADC_Sample@adsum+2),f	;volatile
-u882:
+u912:
 	movf	3+(??_ADC_Sample+0)+0,w
 	clrz
 	skipnc
 	addlw	1
 	skipnz
-	goto	u883
+	goto	u913
 	addwf	(ADC_Sample@adsum+3),f	;volatile
-u883:
+u913:
 
 	line	344
 	
-l2856:	
+l2878:	
 	incf	(ADC_Sample@i),f
 	
-l2858:	
+l2880:	
 	movlw	low(0Ah)
 	subwf	(ADC_Sample@i),w
 	skipc
-	goto	u891
-	goto	u890
-u891:
-	goto	l2830
-u890:
+	goto	u921
+	goto	u920
+u921:
+	goto	l2852
+u920:
 	line	376
 	
-l2860:	
+l2882:	
 ;main.c: 375: }
 ;main.c: 376: adsum -= admax;
 	movf	(ADC_Sample@admax),w	;volatile
@@ -3273,27 +3366,27 @@ l2860:
 	movf	1+(??_ADC_Sample+0)+0,w
 	skipc
 	incfsz	1+(??_ADC_Sample+0)+0,w
-	goto	u905
-	goto	u906
-u905:
+	goto	u935
+	goto	u936
+u935:
 	subwf	(ADC_Sample@adsum+1),f	;volatile
-u906:
+u936:
 	movf	2+(??_ADC_Sample+0)+0,w
 	skipc
 	incfsz	2+(??_ADC_Sample+0)+0,w
-	goto	u907
-	goto	u908
-u907:
+	goto	u937
+	goto	u938
+u937:
 	subwf	(ADC_Sample@adsum+2),f	;volatile
-u908:
+u938:
 	movf	3+(??_ADC_Sample+0)+0,w
 	skipc
 	incfsz	3+(??_ADC_Sample+0)+0,w
-	goto	u909
-	goto	u900
-u909:
+	goto	u939
+	goto	u930
+u939:
 	subwf	(ADC_Sample@adsum+3),f	;volatile
-u900:
+u930:
 
 	line	377
 ;main.c: 377: if (adsum >= admin)
@@ -3306,27 +3399,27 @@ u900:
 	movf	3+(??_ADC_Sample+0)+0,w
 	subwf	(ADC_Sample@adsum+3),w	;volatile
 	skipz
-	goto	u915
+	goto	u945
 	movf	2+(??_ADC_Sample+0)+0,w
 	subwf	(ADC_Sample@adsum+2),w	;volatile
 	skipz
-	goto	u915
+	goto	u945
 	movf	1+(??_ADC_Sample+0)+0,w
 	subwf	(ADC_Sample@adsum+1),w	;volatile
 	skipz
-	goto	u915
+	goto	u945
 	movf	0+(??_ADC_Sample+0)+0,w
 	subwf	(ADC_Sample@adsum),w	;volatile
-u915:
+u945:
 	skipc
-	goto	u911
-	goto	u910
-u911:
-	goto	l978
-u910:
+	goto	u941
+	goto	u940
+u941:
+	goto	l980
+u940:
 	line	378
 	
-l2862:	
+l2884:	
 ;main.c: 378: adsum -= admin;
 	movf	(ADC_Sample@admin),w	;volatile
 	movwf	((??_ADC_Sample+0)+0)
@@ -3339,32 +3432,32 @@ l2862:
 	movf	1+(??_ADC_Sample+0)+0,w
 	skipc
 	incfsz	1+(??_ADC_Sample+0)+0,w
-	goto	u925
-	goto	u926
-u925:
+	goto	u955
+	goto	u956
+u955:
 	subwf	(ADC_Sample@adsum+1),f	;volatile
-u926:
+u956:
 	movf	2+(??_ADC_Sample+0)+0,w
 	skipc
 	incfsz	2+(??_ADC_Sample+0)+0,w
-	goto	u927
-	goto	u928
-u927:
+	goto	u957
+	goto	u958
+u957:
 	subwf	(ADC_Sample@adsum+2),f	;volatile
-u928:
+u958:
 	movf	3+(??_ADC_Sample+0)+0,w
 	skipc
 	incfsz	3+(??_ADC_Sample+0)+0,w
-	goto	u929
-	goto	u920
-u929:
+	goto	u959
+	goto	u950
+u959:
 	subwf	(ADC_Sample@adsum+3),f	;volatile
-u920:
+u950:
 
-	goto	l2864
+	goto	l2886
 	line	379
 	
-l978:	
+l980:	
 	line	380
 ;main.c: 379: else
 ;main.c: 380: adsum = 0;
@@ -3374,7 +3467,7 @@ l978:
 	clrf	(ADC_Sample@adsum+3)	;volatile
 	line	382
 	
-l2864:	
+l2886:	
 ;main.c: 382: adresult = adsum >> 3;
 	movf	(ADC_Sample@adsum),w	;volatile
 	movwf	(??_ADC_Sample+0)+0
@@ -3385,23 +3478,23 @@ l2864:
 	movf	(ADC_Sample@adsum+3),w	;volatile
 	movwf	((??_ADC_Sample+0)+0+3)
 	movlw	03h
-u935:
+u965:
 	clrc
 	rrf	(??_ADC_Sample+0)+3,f
 	rrf	(??_ADC_Sample+0)+2,f
 	rrf	(??_ADC_Sample+0)+1,f
 	rrf	(??_ADC_Sample+0)+0,f
-u930:
+u960:
 	addlw	-1
 	skipz
-	goto	u935
+	goto	u965
 	movf	1+(??_ADC_Sample+0)+0,w
 	movwf	(_adresult+1)	;volatile
 	movf	0+(??_ADC_Sample+0)+0,w
 	movwf	(_adresult)	;volatile
 	line	384
 	
-l2866:	
+l2888:	
 ;main.c: 384: adsum = 0;
 	clrf	(ADC_Sample@adsum)	;volatile
 	clrf	(ADC_Sample@adsum+1)	;volatile
@@ -3409,24 +3502,24 @@ l2866:
 	clrf	(ADC_Sample@adsum+3)	;volatile
 	line	385
 	
-l2868:	
+l2890:	
 ;main.c: 385: admin = 0;
 	clrf	(ADC_Sample@admin)	;volatile
 	clrf	(ADC_Sample@admin+1)	;volatile
 	line	386
 	
-l2870:	
+l2892:	
 ;main.c: 386: admax = 0;
 	clrf	(ADC_Sample@admax)	;volatile
 	clrf	(ADC_Sample@admax+1)	;volatile
 	line	387
 	
-l2872:	
+l2894:	
 ;main.c: 387: return 0xA5;
 	movlw	low(0A5h)
 	line	389
 	
-l971:	
+l973:	
 	return
 	opt stack 0
 GLOBAL	__end_of_ADC_Sample
@@ -3479,7 +3572,7 @@ _Sleep_Mode:
 ; Regs used in _Sleep_Mode: [wreg+status,2+status,0+pclath+cstack]
 	line	257
 	
-l2986:	
+l3008:	
 ;main.c: 257: INTCON = 0;
 	clrf	(11)	;volatile
 	line	259
@@ -3487,39 +3580,39 @@ l2986:
 	clrf	(1)	;volatile
 	line	261
 	
-l2988:	
+l3010:	
 ;main.c: 261: TRISA = 0x60;
 	movlw	low(060h)
 	bsf	status, 5	;RP0=1, select bank1
 	movwf	(133)^080h	;volatile
 	line	262
 	
-l2990:	
+l3012:	
 ;main.c: 262: PORTA = 0x87;
 	movlw	low(087h)
 	movwf	(134)^080h	;volatile
 	line	263
 	
-l2992:	
+l3014:	
 ;main.c: 263: WPUA = 0x20;
 	movlw	low(020h)
 	movwf	(136)^080h	;volatile
 	line	264
 	
-l2994:	
+l3016:	
 ;main.c: 264: TRISB = 0xA4;
 	movlw	low(0A4h)
 	bcf	status, 5	;RP0=0, select bank0
 	movwf	(5)	;volatile
 	line	265
 	
-l2996:	
+l3018:	
 ;main.c: 265: PORTB = 0x40;
 	movlw	low(040h)
 	movwf	(6)	;volatile
 	line	266
 	
-l2998:	
+l3020:	
 ;main.c: 266: WPUB = 0x20;
 	movlw	low(020h)
 	movwf	(8)	;volatile
@@ -3529,25 +3622,25 @@ l2998:
 	clrf	(261)^0100h	;volatile
 	line	268
 	
-l3000:	
+l3022:	
 ;main.c: 268: PORTC = 0x02;
 	movlw	low(02h)
 	movwf	(262)^0100h	;volatile
 	line	270
 	
-l3002:	
+l3024:	
 ;main.c: 270: ADCON0 = 0;
 	bsf	status, 5	;RP0=1, select bank1
 	bcf	status, 6	;RP1=0, select bank1
 	clrf	(149)^080h	;volatile
 	line	271
 	
-l3004:	
+l3026:	
 ;main.c: 271: ADCON1 = 0;
 	clrf	(150)^080h	;volatile
 	line	273
 	
-l3006:	
+l3028:	
 ;main.c: 273: PWMCON0 = 0;
 	bcf	status, 5	;RP0=0, select bank0
 	clrf	(21)	;volatile
@@ -3557,63 +3650,63 @@ l3006:
 	movwf	(20)	;volatile
 	line	276
 	
-l3008:	
+l3030:	
 ;main.c: 276: T2CON = 0;
 	clrf	(19)	;volatile
 	line	277
 	
-l3010:	
+l3032:	
 ;main.c: 277: IOCA = 0B00100000;
 	movlw	low(020h)
 	bsf	status, 5	;RP0=1, select bank1
 	movwf	(137)^080h	;volatile
 	line	278
 	
-l3012:	
+l3034:	
 ;main.c: 278: IOCB = 0B00100100;
 	movlw	low(024h)
 	bcf	status, 5	;RP0=0, select bank0
 	movwf	(9)	;volatile
 	line	280
 	
-l3014:	
+l3036:	
 ;main.c: 280: RAIE = 1;
 	bsf	(115/8),(115)&7	;volatile
 	line	281
 	
-l3016:	
+l3038:	
 ;main.c: 281: RBIE = 1;
 	bsf	(91/8),(91)&7	;volatile
 	line	282
 	
-l3018:	
+l3040:	
 ;main.c: 282: PEIE = 1;
 	bsf	(94/8),(94)&7	;volatile
 	line	284
 	
-l3020:	
+l3042:	
 ;main.c: 284: GIE = 0;
 	bcf	(95/8),(95)&7	;volatile
 	line	287
 	
-l3022:	
+l3044:	
 ;main.c: 287: PORTA;
 	bsf	status, 5	;RP0=1, select bank1
 	movf	(134)^080h,w	;volatile
 	line	288
 	
-l3024:	
+l3046:	
 ;main.c: 288: RAIF = 0;
 	bcf	status, 5	;RP0=0, select bank0
 	bcf	(107/8),(107)&7	;volatile
 	line	289
 	
-l3026:	
+l3048:	
 ;main.c: 289: RBIF = 0;
 	bcf	(88/8),(88)&7	;volatile
 	line	290
 	
-l3028:	
+l3050:	
 ;main.c: 290: PORTB;
 	movf	(6),w	;volatile
 	line	292
@@ -3631,40 +3724,40 @@ clrwdt ;#
 psect	text13
 	line	298
 	
-l3030:	
+l3052:	
 ;main.c: 298: if(RAIF) RAIF = 0;
 	bcf	status, 5	;RP0=0, select bank0
 	bcf	status, 6	;RP1=0, select bank0
 	btfss	(107/8),(107)&7	;volatile
-	goto	u1031
-	goto	u1030
-u1031:
-	goto	l958
-u1030:
+	goto	u1061
+	goto	u1060
+u1061:
+	goto	l960
+u1060:
 	
-l3032:	
+l3054:	
 	bcf	(107/8),(107)&7	;volatile
 	
-l958:	
+l960:	
 	line	299
 ;main.c: 299: if(RBIF) RBIF = 0;
 	btfss	(88/8),(88)&7	;volatile
-	goto	u1041
-	goto	u1040
-u1041:
-	goto	l3036
-u1040:
+	goto	u1071
+	goto	u1070
+u1071:
+	goto	l3058
+u1070:
 	
-l3034:	
+l3056:	
 	bcf	(88/8),(88)&7	;volatile
 	line	300
 	
-l3036:	
+l3058:	
 ;main.c: 300: Init_System();
 	fcall	_Init_System
 	line	301
 	
-l960:	
+l962:	
 	return
 	opt stack 0
 GLOBAL	__end_of_Sleep_Mode
@@ -3718,7 +3811,7 @@ _Init_System:
 ; Regs used in _Init_System: [wreg+status,2]
 	line	158
 	
-l2876:	
+l2898:	
 # 158 "C:\mcuproject\scm\zdt\D385_SC8F073AD720NPR_\D385_SC8F073AD720NPR_\main.c"
 nop ;# 
 	line	159
@@ -3727,12 +3820,12 @@ clrwdt ;#
 psect	text14
 	line	160
 	
-l2878:	
+l2900:	
 ;main.c: 160: INTCON = 0;
 	clrf	(11)	;volatile
 	line	161
 	
-l2880:	
+l2902:	
 ;main.c: 161: OSCCON = 0X72;
 	movlw	low(072h)
 	bcf	status, 5	;RP0=0, select bank0
@@ -3740,7 +3833,7 @@ l2880:
 	movwf	(20)	;volatile
 	line	162
 	
-l2882:	
+l2904:	
 ;main.c: 162: OPTION_REG = 0;
 	clrf	(1)	;volatile
 	line	168
@@ -3771,61 +3864,61 @@ l2882:
 	movwf	(8)	;volatile
 	line	174
 	
-l2884:	
+l2906:	
 ;main.c: 174: TRISC = 0x00;
 	bsf	status, 6	;RP1=1, select bank2
 	clrf	(261)^0100h	;volatile
 	line	175
 	
-l2886:	
+l2908:	
 ;main.c: 175: PORTC = 0x02;
 	movlw	low(02h)
 	movwf	(262)^0100h	;volatile
 	line	177
 	
-l2888:	
+l2910:	
 ;main.c: 177: PIE1 = 2;
 	movlw	low(02h)
 	bcf	status, 6	;RP1=0, select bank0
 	movwf	(14)	;volatile
 	line	178
 	
-l2890:	
+l2912:	
 ;main.c: 178: PR2 = 100;
 	movlw	low(064h)
 	movwf	(17)	;volatile
 	line	180
 	
-l2892:	
+l2914:	
 ;main.c: 180: T2CON = 5;
 	movlw	low(05h)
 	movwf	(19)	;volatile
 	line	181
 	
-l2894:	
+l2916:	
 ;main.c: 181: INTCON = 0XC0;
 	movlw	low(0C0h)
 	movwf	(11)	;volatile
 	line	182
 	
-l2896:	
+l2918:	
 ;main.c: 182: ADCON0 = 0X41;
 	movlw	low(041h)
 	bsf	status, 5	;RP0=1, select bank1
 	movwf	(149)^080h	;volatile
 	line	183
 	
-l2898:	
+l2920:	
 ;main.c: 183: ADON = 1;
 	bsf	(1192/8)^080h,(1192)&7	;volatile
 	line	184
 	
-l2900:	
+l2922:	
 ;main.c: 184: ADCON1 = 0x00;
 	clrf	(150)^080h	;volatile
 	line	185
 	
-l939:	
+l941:	
 	return
 	opt stack 0
 GLOBAL	__end_of_Init_System
@@ -3891,19 +3984,19 @@ interrupt_function:
 psect	text15
 	line	211
 	
-i1l3196:	
+i1l3230:	
 ;main.c: 211: if(TMR2IF)
 	bcf	status, 5	;RP0=0, select bank0
 	bcf	status, 6	;RP1=0, select bank0
 	btfss	(105/8),(105)&7	;volatile
-	goto	u141_21
-	goto	u141_20
-u141_21:
-	goto	i1l3218
-u141_20:
+	goto	u147_21
+	goto	u147_20
+u147_21:
+	goto	i1l3252
+u147_20:
 	line	213
 	
-i1l3198:	
+i1l3232:	
 ;main.c: 212: {
 ;main.c: 213: TMR2IF = 0;
 	bcf	(105/8),(105)&7	;volatile
@@ -3913,37 +4006,37 @@ i1l3198:
 	incf	(_count100us),f
 	line	215
 	
-i1l3200:	
+i1l3234:	
 ;main.c: 215: if(++intCount10 >= 3)
 	movlw	low(03h)
 	incf	(_intCount10),f
 	subwf	((_intCount10)),w
 	skipc
-	goto	u142_21
-	goto	u142_20
-u142_21:
-	goto	i1l3208
-u142_20:
+	goto	u148_21
+	goto	u148_20
+u148_21:
+	goto	i1l3242
+u148_20:
 	line	217
 	
-i1l3202:	
+i1l3236:	
 ;main.c: 216: {
 ;main.c: 217: intCount10 = 0;
 	clrf	(_intCount10)
 	line	219
 	
-i1l3204:	
+i1l3238:	
 ;main.c: 219: if(beepTime > 0)
 	movf	((_beepTime)),w
 	btfsc	status,2
-	goto	u143_21
-	goto	u143_20
-u143_21:
-	goto	i1l950
-u143_20:
+	goto	u149_21
+	goto	u149_20
+u149_21:
+	goto	i1l952
+u149_20:
 	line	221
 	
-i1l3206:	
+i1l3240:	
 ;main.c: 220: {
 ;main.c: 221: PORTA ^= 0x08;
 	movlw	low(08h)
@@ -3951,10 +4044,10 @@ i1l3206:
 	xorwf	(134)^080h,f	;volatile
 	line	222
 ;main.c: 222: }
-	goto	i1l3208
+	goto	i1l3242
 	line	223
 	
-i1l950:	
+i1l952:	
 	line	225
 ;main.c: 223: else
 ;main.c: 224: {
@@ -3963,7 +4056,7 @@ i1l950:
 	bcf	(134)^080h+(3/8),(3)&7	;volatile
 	line	229
 	
-i1l3208:	
+i1l3242:	
 ;main.c: 226: }
 ;main.c: 227: }
 ;main.c: 229: if(++MainTime >= 100)
@@ -3972,52 +4065,52 @@ i1l3208:
 	incf	(_MainTime),f	;volatile
 	subwf	((_MainTime)),w	;volatile
 	skipc
-	goto	u144_21
-	goto	u144_20
-u144_21:
-	goto	i1l955
-u144_20:
+	goto	u150_21
+	goto	u150_20
+u150_21:
+	goto	i1l957
+u150_20:
 	line	231
 	
-i1l3210:	
+i1l3244:	
 ;main.c: 230: {
 ;main.c: 231: MainTime = 0;
 	clrf	(_MainTime)	;volatile
 	line	232
 	
-i1l3212:	
+i1l3246:	
 ;main.c: 232: B_MainLoop = 1;
 	bsf	(_B_MainLoop/8),(_B_MainLoop)&7	;volatile
 	line	233
 	
-i1l3214:	
+i1l3248:	
 ;main.c: 233: if(++count1s >= 100)
 	movlw	low(064h)
 	incf	(_count1s),f
 	subwf	((_count1s)),w
 	skipc
-	goto	u145_21
-	goto	u145_20
-u145_21:
-	goto	i1l955
-u145_20:
+	goto	u151_21
+	goto	u151_20
+u151_21:
+	goto	i1l957
+u151_20:
 	line	235
 	
-i1l3216:	
+i1l3250:	
 ;main.c: 234: {
 ;main.c: 235: count1s = 0;
 	clrf	(_count1s)
-	goto	i1l955
+	goto	i1l957
 	line	243
 	
-i1l3218:	
+i1l3252:	
 ;main.c: 241: else
 ;main.c: 242: {
 ;main.c: 243: PIR1 = 0;
 	clrf	(13)	;volatile
 	line	246
 	
-i1l955:	
+i1l957:	
 	movf	(??_Isr_Timer+1),w
 	movwf	pclath
 	swapf	(??_Isr_Timer+0)^0FFFFFF80h,w

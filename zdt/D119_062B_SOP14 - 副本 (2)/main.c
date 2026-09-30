@@ -4,6 +4,7 @@ AD检测范例程序
 #pragma warning disable 752
 #pragma warning disable 373			//屏蔽掉编译的1个警告
 #include <sc.h>
+#include <math.h>
 
 #ifndef _XTAL_FREQ
 #define _XTAL_FREQ 16000000			//16MHz,使用内置延时函数必须定义主频，

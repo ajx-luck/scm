@@ -5,7 +5,7 @@ opt pagewidth 120
 	opt pm
 
 	processor	SC8F083
-opt include "C:\mcuproject\scm\SCMCU_IDE_V2.00.16_Beta5\SCMCU_IDE_V2.00.16_Beta5\data\include\sc8f083.cgen.inc"
+opt include "C:\mcuproject\scm\SCMCU_IDE_V2.00.18_Beta3\data\include\sc8f083.cgen.inc"
 clrc	macro
 	bcf	3,0
 	endm
@@ -2039,7 +2039,7 @@ GLOBAL	__end_of_pwmInit
 
 ;; *************** function ___lwtoft *****************
 ;; Defined at:
-;;		line 28 in file "C:\mcuproject\scm\SCMCU_IDE_V2.00.16_Beta5\SCMCU_IDE_V2.00.16_Beta5\data\sources\common\lwtoft.c"
+;;		line 28 in file "C:\mcuproject\scm\SCMCU_IDE_V2.00.18_Beta3\data\sources\common\lwtoft.c"
 ;; Parameters:    Size  Location     Type
 ;;  c               2    8[BANK0 ] unsigned int 
 ;; Auto vars:     Size  Location     Type
@@ -2067,12 +2067,12 @@ GLOBAL	__end_of_pwmInit
 ;; This function uses a non-reentrant model
 ;;
 psect	text4,local,class=CODE,delta=2,merge=1,group=2
-	file	"C:\mcuproject\scm\SCMCU_IDE_V2.00.16_Beta5\SCMCU_IDE_V2.00.16_Beta5\data\sources\common\lwtoft.c"
+	file	"C:\mcuproject\scm\SCMCU_IDE_V2.00.18_Beta3\data\sources\common\lwtoft.c"
 	line	28
 global __ptext4
 __ptext4:	;psect for function ___lwtoft
 psect	text4
-	file	"C:\mcuproject\scm\SCMCU_IDE_V2.00.16_Beta5\SCMCU_IDE_V2.00.16_Beta5\data\sources\common\lwtoft.c"
+	file	"C:\mcuproject\scm\SCMCU_IDE_V2.00.18_Beta3\data\sources\common\lwtoft.c"
 	line	28
 	global	__size_of___lwtoft
 	__size_of___lwtoft	equ	__end_of___lwtoft-___lwtoft
@@ -2111,7 +2111,7 @@ GLOBAL	__end_of___lwtoft
 
 ;; *************** function ___fttol *****************
 ;; Defined at:
-;;		line 44 in file "C:\mcuproject\scm\SCMCU_IDE_V2.00.16_Beta5\SCMCU_IDE_V2.00.16_Beta5\data\sources\common\fttol.c"
+;;		line 44 in file "C:\mcuproject\scm\SCMCU_IDE_V2.00.18_Beta3\data\sources\common\fttol.c"
 ;; Parameters:    Size  Location     Type
 ;;  f1              3   26[BANK0 ] float 
 ;; Auto vars:     Size  Location     Type
@@ -2141,12 +2141,12 @@ GLOBAL	__end_of___lwtoft
 ;; This function uses a non-reentrant model
 ;;
 psect	text5,local,class=CODE,delta=2,merge=1,group=2
-	file	"C:\mcuproject\scm\SCMCU_IDE_V2.00.16_Beta5\SCMCU_IDE_V2.00.16_Beta5\data\sources\common\fttol.c"
+	file	"C:\mcuproject\scm\SCMCU_IDE_V2.00.18_Beta3\data\sources\common\fttol.c"
 	line	44
 global __ptext5
 __ptext5:	;psect for function ___fttol
 psect	text5
-	file	"C:\mcuproject\scm\SCMCU_IDE_V2.00.16_Beta5\SCMCU_IDE_V2.00.16_Beta5\data\sources\common\fttol.c"
+	file	"C:\mcuproject\scm\SCMCU_IDE_V2.00.18_Beta3\data\sources\common\fttol.c"
 	line	44
 	global	__size_of___fttol
 	__size_of___fttol	equ	__end_of___fttol-___fttol
@@ -2352,7 +2352,7 @@ GLOBAL	__end_of___fttol
 
 ;; *************** function ___ftdiv *****************
 ;; Defined at:
-;;		line 56 in file "C:\mcuproject\scm\SCMCU_IDE_V2.00.16_Beta5\SCMCU_IDE_V2.00.16_Beta5\data\sources\common\ftdiv.c"
+;;		line 56 in file "C:\mcuproject\scm\SCMCU_IDE_V2.00.18_Beta3\data\sources\common\ftdiv.c"
 ;; Parameters:    Size  Location     Type
 ;;  f2              3   11[BANK0 ] float 
 ;;  f1              3   14[BANK0 ] float 
@@ -2384,12 +2384,12 @@ GLOBAL	__end_of___fttol
 ;; This function uses a non-reentrant model
 ;;
 psect	text6,local,class=CODE,delta=2,merge=1,group=2
-	file	"C:\mcuproject\scm\SCMCU_IDE_V2.00.16_Beta5\SCMCU_IDE_V2.00.16_Beta5\data\sources\common\ftdiv.c"
+	file	"C:\mcuproject\scm\SCMCU_IDE_V2.00.18_Beta3\data\sources\common\ftdiv.c"
 	line	56
 global __ptext6
 __ptext6:	;psect for function ___ftdiv
 psect	text6
-	file	"C:\mcuproject\scm\SCMCU_IDE_V2.00.16_Beta5\SCMCU_IDE_V2.00.16_Beta5\data\sources\common\ftdiv.c"
+	file	"C:\mcuproject\scm\SCMCU_IDE_V2.00.18_Beta3\data\sources\common\ftdiv.c"
 	line	56
 	global	__size_of___ftdiv
 	__size_of___ftdiv	equ	__end_of___ftdiv-___ftdiv
@@ -2602,7 +2602,7 @@ GLOBAL	__end_of___ftdiv
 
 ;; *************** function ___ftpack *****************
 ;; Defined at:
-;;		line 62 in file "C:\mcuproject\scm\SCMCU_IDE_V2.00.16_Beta5\SCMCU_IDE_V2.00.16_Beta5\data\sources\common\float.c"
+;;		line 62 in file "C:\mcuproject\scm\SCMCU_IDE_V2.00.18_Beta3\data\sources\common\float.c"
 ;; Parameters:    Size  Location     Type
 ;;  arg             3    0[BANK0 ] unsigned um
 ;;  exp             1    3[BANK0 ] unsigned char 
@@ -2633,12 +2633,12 @@ GLOBAL	__end_of___ftdiv
 ;; This function uses a non-reentrant model
 ;;
 psect	text7,local,class=CODE,delta=2,merge=1,group=2
-	file	"C:\mcuproject\scm\SCMCU_IDE_V2.00.16_Beta5\SCMCU_IDE_V2.00.16_Beta5\data\sources\common\float.c"
+	file	"C:\mcuproject\scm\SCMCU_IDE_V2.00.18_Beta3\data\sources\common\float.c"
 	line	62
 global __ptext7
 __ptext7:	;psect for function ___ftpack
 psect	text7
-	file	"C:\mcuproject\scm\SCMCU_IDE_V2.00.16_Beta5\SCMCU_IDE_V2.00.16_Beta5\data\sources\common\float.c"
+	file	"C:\mcuproject\scm\SCMCU_IDE_V2.00.18_Beta3\data\sources\common\float.c"
 	line	62
 	global	__size_of___ftpack
 	__size_of___ftpack	equ	__end_of___ftpack-___ftpack
@@ -3874,7 +3874,7 @@ GLOBAL	__end_of_setBatStep
 
 ;; *************** function ___lwdiv *****************
 ;; Defined at:
-;;		line 6 in file "C:\mcuproject\scm\SCMCU_IDE_V2.00.16_Beta5\SCMCU_IDE_V2.00.16_Beta5\data\sources\common\lwdiv.c"
+;;		line 6 in file "C:\mcuproject\scm\SCMCU_IDE_V2.00.18_Beta3\data\sources\common\lwdiv.c"
 ;; Parameters:    Size  Location     Type
 ;;  divisor         2    0[BANK0 ] unsigned int 
 ;;  dividend        2    2[BANK0 ] unsigned int 
@@ -3904,12 +3904,12 @@ GLOBAL	__end_of_setBatStep
 ;; This function uses a non-reentrant model
 ;;
 psect	text10,local,class=CODE,delta=2,merge=1,group=2
-	file	"C:\mcuproject\scm\SCMCU_IDE_V2.00.16_Beta5\SCMCU_IDE_V2.00.16_Beta5\data\sources\common\lwdiv.c"
+	file	"C:\mcuproject\scm\SCMCU_IDE_V2.00.18_Beta3\data\sources\common\lwdiv.c"
 	line	6
 global __ptext10
 __ptext10:	;psect for function ___lwdiv
 psect	text10
-	file	"C:\mcuproject\scm\SCMCU_IDE_V2.00.16_Beta5\SCMCU_IDE_V2.00.16_Beta5\data\sources\common\lwdiv.c"
+	file	"C:\mcuproject\scm\SCMCU_IDE_V2.00.18_Beta3\data\sources\common\lwdiv.c"
 	line	6
 	global	__size_of___lwdiv
 	__size_of___lwdiv	equ	__end_of___lwdiv-___lwdiv
@@ -4513,7 +4513,7 @@ GLOBAL	__end_of_showBatLed
 
 ;; *************** function ___lbmod *****************
 ;; Defined at:
-;;		line 4 in file "C:\mcuproject\scm\SCMCU_IDE_V2.00.16_Beta5\SCMCU_IDE_V2.00.16_Beta5\data\sources\common\lbmod.c"
+;;		line 4 in file "C:\mcuproject\scm\SCMCU_IDE_V2.00.18_Beta3\data\sources\common\lbmod.c"
 ;; Parameters:    Size  Location     Type
 ;;  dividend        1    wreg     unsigned char 
 ;;  divisor         1    0[BANK0 ] unsigned char 
@@ -4545,12 +4545,12 @@ GLOBAL	__end_of_showBatLed
 ;; This function uses a non-reentrant model
 ;;
 psect	text14,local,class=CODE,delta=2,merge=1,group=2
-	file	"C:\mcuproject\scm\SCMCU_IDE_V2.00.16_Beta5\SCMCU_IDE_V2.00.16_Beta5\data\sources\common\lbmod.c"
+	file	"C:\mcuproject\scm\SCMCU_IDE_V2.00.18_Beta3\data\sources\common\lbmod.c"
 	line	4
 global __ptext14
 __ptext14:	;psect for function ___lbmod
 psect	text14
-	file	"C:\mcuproject\scm\SCMCU_IDE_V2.00.16_Beta5\SCMCU_IDE_V2.00.16_Beta5\data\sources\common\lbmod.c"
+	file	"C:\mcuproject\scm\SCMCU_IDE_V2.00.18_Beta3\data\sources\common\lbmod.c"
 	line	4
 	global	__size_of___lbmod
 	__size_of___lbmod	equ	__end_of___lbmod-___lbmod
@@ -4632,7 +4632,7 @@ GLOBAL	__end_of___lbmod
 
 ;; *************** function ___lbdiv *****************
 ;; Defined at:
-;;		line 4 in file "C:\mcuproject\scm\SCMCU_IDE_V2.00.16_Beta5\SCMCU_IDE_V2.00.16_Beta5\data\sources\common\lbdiv.c"
+;;		line 4 in file "C:\mcuproject\scm\SCMCU_IDE_V2.00.18_Beta3\data\sources\common\lbdiv.c"
 ;; Parameters:    Size  Location     Type
 ;;  dividend        1    wreg     unsigned char 
 ;;  divisor         1    0[BANK0 ] unsigned char 
@@ -4664,12 +4664,12 @@ GLOBAL	__end_of___lbmod
 ;; This function uses a non-reentrant model
 ;;
 psect	text15,local,class=CODE,delta=2,merge=1,group=2
-	file	"C:\mcuproject\scm\SCMCU_IDE_V2.00.16_Beta5\SCMCU_IDE_V2.00.16_Beta5\data\sources\common\lbdiv.c"
+	file	"C:\mcuproject\scm\SCMCU_IDE_V2.00.18_Beta3\data\sources\common\lbdiv.c"
 	line	4
 global __ptext15
 __ptext15:	;psect for function ___lbdiv
 psect	text15
-	file	"C:\mcuproject\scm\SCMCU_IDE_V2.00.16_Beta5\SCMCU_IDE_V2.00.16_Beta5\data\sources\common\lbdiv.c"
+	file	"C:\mcuproject\scm\SCMCU_IDE_V2.00.18_Beta3\data\sources\common\lbdiv.c"
 	line	4
 	global	__size_of___lbdiv
 	__size_of___lbdiv	equ	__end_of___lbdiv-___lbdiv
@@ -4901,8 +4901,8 @@ l4839:
 	line	259
 	
 l4841:	
-;main.c: 259: TRISB = 0x0F;
-	movlw	low(0Fh)
+;main.c: 259: TRISB = 0x01;
+	movlw	low(01h)
 	bcf	status, 5	;RP0=0, select bank0
 	movwf	(5)	;volatile
 	line	260
@@ -5913,8 +5913,8 @@ l4749:
 	movlw	low(03h)
 	movwf	(134)^080h	;volatile
 	line	103
-;main.c: 103: TRISB = 0x0F;
-	movlw	low(0Fh)
+;main.c: 103: TRISB = 0x01;
+	movlw	low(01h)
 	bcf	status, 5	;RP0=0, select bank0
 	movwf	(5)	;volatile
 	line	104
@@ -6096,7 +6096,7 @@ u5461:
 u5460:
 	
 l5059:	
-	movlw	low(04h)
+	movlw	low(02h)
 	bcf	status, 5	;RP0=0, select bank0
 	bcf	status, 6	;RP1=0, select bank0
 	subwf	(_KeyCounter),w

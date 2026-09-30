@@ -1,0 +1,1 @@
+ main.d  main.p1:  C:/mcuproject/scm/zdt/E052_8F083_SOP16_/E052_8F083_SOP16_/main.c C:/mcuproject/scm/zdt/E052_8F083_SOP16_/E052_8F083_SOP16_/TouchKeyConst.h C:/mcuproject/scm/zdt/E052_8F083_SOP16_/E052_8F083_SOP16_/Touch_Kscan_Library.h

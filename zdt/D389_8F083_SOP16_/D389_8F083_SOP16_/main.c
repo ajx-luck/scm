@@ -100,7 +100,7 @@ void Init_System()
 	//DelayXms(200);
 	TRISA = 0x08;
 	PORTA = 0x03;
-	TRISB = 0x0F;
+	TRISB = 0x01;
 	PORTB = 0;
 	WPUB = 0x01;
 	TRISC = 0;
@@ -256,7 +256,7 @@ void WorkSleep()
 		//进入休眠前,必须固定口线电平,这儿全部输出低电平,并关闭所有上拉电阻
 		TRISA = 0x08;
 		PORTA = 0x03;
-		TRISB = 0x0F;
+		TRISB = 0x01;
 		PORTB = 0;
 
 		

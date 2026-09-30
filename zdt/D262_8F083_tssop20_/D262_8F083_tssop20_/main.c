@@ -827,11 +827,11 @@ void workCtr()
 			{
 				PORTA |= 0x03;
 			}
-			if(hotStep == 2 && hotData > 650)
+			if(hotStep == 2 && hotData > 660)
 			{
 				PORTA |= 0x03;
 			}
-			if(hotStep == 3 && hotData > 600)
+			if(hotStep == 3 && hotData > 630)
 			{
 				PORTA |= 0x03;
 			}
